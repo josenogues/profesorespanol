@@ -44,19 +44,24 @@ with sync_playwright() as p:
     print('═══ el panel ═══')
     pg.goto('http://localhost:8947/panel-profesor.html'); pg.wait_for_timeout(2500)
     pg.locator('tr', has_text='anna@x.com').first.click(); pg.wait_for_timeout(900)
-    filas=pg.locator('.fi-row')
-    ok(filas.count()==4, 'la ficha enseña sus clases y los repasos ya puestos')
-    ok(pg.locator('.fi-repaso').count()==2, 'cada clase del catálogo trae su botón de Repaso, y el repaso no')
-    # repaso de «El presente»
-    fila=pg.locator('.fi-row:has(.fi-repaso)', has_text='El presente').first
-    fila.locator('.fi-repaso').click(); pg.wait_for_timeout(1200)
-    ok(pg.locator('.fi-row').count()==5, 'al pulsar Repaso aparece una clase más')
-    nueva=pg.locator('.fi-row', has_text='Repaso:').last
-    ok(nueva.count()>0, 'y se llama «Repaso: ...»')
-    print('   fila:', nueva.inner_text().replace('\n',' | ')[:150])
-    f=nueva.locator('.fi-fecha').input_value()
-    ok(bool(f), 'con fecha puesta: '+repr(f))
-    ok(nueva.locator('.fi-repaso').count()==0, 'de un repaso no se hace repaso')
+    pg.locator('[data-fdver="dado"]').click(); pg.wait_for_timeout(300)
+    filas=pg.locator('#ficha-lista .fi-row')
+    ok(filas.count()==3, 'con «Lo dado», sus clases y el repaso suelto van cada uno en su fila de la clase (%d)' % filas.count())
+    pres=pg.locator('#ficha-lista .fi-row[data-clase="presente"]')
+    ok(pres.locator('.fi-hija.puesta').count()==1 and '2 nov' in pres.locator('.fi-hija.puesta').inner_text(),
+       'el repaso ya puesto sale en verde dentro de su clase, con su fecha')
+    ok(pres.locator('.fi-hija.puesta a').get_attribute('href')=='ejercicios-it.html?repaso=presente',
+       'y se abre como lo ve ella')
+    # ponerle los ejercicios de «To be»
+    tobe=pg.locator('#ficha-lista .fi-row[data-clase="to-be"]')
+    antes=len(pg.evaluate("window.__DB['anna@x.com'].clases"))
+    tobe.locator('[data-repaso]').click(); pg.wait_for_timeout(1200)
+    guard=pg.evaluate("window.__DB['anna@x.com'].clases")
+    nueva=[c for c in guard if c.get('rapida',{}).get('repasoDe')=='to-be']
+    ok(len(guard)==antes+1 and len(nueva)==1, 'el + guarda un repaso de esa clase')
+    ok(bool(nueva and nueva[0].get('fecha')), 'con fecha puesta: '+repr(nueva and nueva[0].get('fecha')))
+    ok(tobe.locator('.fi-hija.puesta').count()==1 and tobe.locator('[data-repaso]').count()==0,
+       'y el botón pasa a verde, sin otro +')
     ok(not errs, 'sin errores de JS en el panel: %s' % errs)
     pg.close()
 

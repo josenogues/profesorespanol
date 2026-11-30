@@ -118,6 +118,9 @@ with sync_playwright() as p:
     print("\n═══ llegar a sus clases ═══")
     pg.locator('tr[data-ficha="anna@x.com"] .al-vercl').click(); pg.wait_for_timeout(700)
     comprueba(ficha_de(pg) == "Anna", "el botón de la fila abre la ficha de ESE alumno")
+    comprueba(pg.locator("#ficha-lista .fi-row").count() > 30,
+              "«Lo que hemos dado» enseña el catálogo entero, no solo lo suyo")
+    pg.locator('[data-fdver="dado"]').click(); pg.wait_for_timeout(300)
     enlaces = {a.inner_text().strip(): a.get_attribute("href")
                for a in pg.locator("#ficha-lista .fi-tit a").all()}
     comprueba(len(enlaces) == 2, "las dos del catálogo llevan enlace y la rápida no (%d)" % len(enlaces))
@@ -130,8 +133,10 @@ with sync_playwright() as p:
 
     print("\n═══ ponerle una clase ═══")
     antes = pg.evaluate("window.__DB['anna@x.com'].clases.length")
+    comprueba(pg.locator("#ficha-lista .fi-row").count() == 3, "con «Lo dado» solo salen sus tres")
+    pg.locator('[data-fdver="todo"]').click(); pg.wait_for_timeout(300)
     pg.fill("#ficha-busca", "350")
-    comprueba(pg.locator("#ficha-cat .fc-row").count() == 1, "se busca en el catálogo de la ficha por número")
+    comprueba(pg.locator("#ficha-lista .fi-row").count() == 1, "se busca en la lista por número")
     pg.fill("#ficha-busca", "")
     pg.fill("#ficha-fecha", mas(3))
     pg.locator('[data-anade="sobre-ti"]').click(); pg.wait_for_timeout(900)
@@ -261,13 +266,13 @@ with sync_playwright() as p:
     print("\n═══ el orden de la ficha ═══")
     bloques = [h.inner_text().strip().split("\n")[0].upper()
                for h in pg.locator("#ficha .fi-bh, #ficha .ficha-h3").all()]
-    comprueba(bloques[0].startswith("PARA LA PRÓXIMA") and bloques[1].startswith("PONERLE") and
-              bloques[2].startswith("LO QUE HEMOS DADO") and bloques[3].startswith("SUS DATOS"),
-              "primero lo que harás, luego ponerle una clase, luego lo dado y al final sus datos (%s)" % bloques)
+    comprueba(bloques[0].startswith("PARA LA PRÓXIMA") and bloques[1].startswith("LO QUE HEMOS DADO") and
+              bloques[2].startswith("SUS DATOS") and not any(b.startswith("PONERLE") for b in bloques),
+              "primero lo que harás, luego lo dado (que ya sirve para ponerle clases) y al final sus datos (%s)" % bloques)
     comprueba(pg.locator("#ficha-dadas").evaluate("e => e.open"), "«Lo que hemos dado» abre desplegado")
     pg.locator("#ficha-dadas > summary").click(); pg.wait_for_timeout(300)
     comprueba(not pg.locator("#ficha-lista").is_visible() and
-              "(3)" in pg.locator("#ficha-dadas > summary").inner_text(),
+              "3 dadas" in pg.locator("#ficha-dadas > summary").inner_text(),
               "con un clic se pliega, y el título dice cuántas son")
     pg.locator("#ficha-dadas > summary").click(); pg.wait_for_timeout(300)
     comprueba(pg.locator("#ficha-lista").is_visible(), "y con otro vuelve a abrirse")
@@ -278,7 +283,7 @@ with sync_playwright() as p:
     est = pg.evaluate("""() => {
         const q = s => document.querySelector(s);
         const r = e => { const c = getComputedStyle(e); return { izq: c.borderLeftWidth, rad: c.borderRadius, pos: c.position }; };
-        return { ficha: r(q('#ficha')), fila: r(q('#ficha .fi-row')), poner: r(q('#ficha .fi-poner')),
+        return { ficha: r(q('#ficha')), fila: r(q('#ficha .fi-row')), poner: r(q('#ficha-dadas')),
                  box: q('#ficha').getBoundingClientRect().toJSON(), ancho: innerWidth };
     }""")
     comprueba(all(est[k]["izq"] in ("0px", "1px") for k in ("ficha", "fila", "poner")),
@@ -310,6 +315,7 @@ with sync_playwright() as p:
               "sin mover su «última actividad», que es del alumno")
 
     print("\n═══ lo que hemos dado: por fecha o por número ═══")
+    pg.locator('[data-fdver="dado"]').click(); pg.wait_for_timeout(300)
     def fechas():
         return [i.input_value() for i in pg.locator("#ficha-lista .fi-fecha").all()]
     comprueba(fechas() == [mas(4), mas(-2), mas(-7)], "de salida, por fecha y la última primero (%s)" % fechas())
@@ -322,6 +328,10 @@ with sync_playwright() as p:
     comprueba("RÁPIDA" in pg.locator("#ficha-lista .fi-row").last.inner_text().upper(),
               "y la clase rápida, que no tiene número, va detrás")
     pg.select_option("#ficha-orden", "fecha-desc"); pg.wait_for_timeout(300)
+    pg.locator('[data-fdver="todo"]').click(); pg.wait_for_timeout(300)
+    comprueba(fechas() == [mas(4), mas(-2), mas(-7)] and
+              pg.locator("#ficha-lista .fi-row").nth(3).locator("[data-anade]").count() == 1,
+              "con «Todo», lo dado va arriba por fecha y detrás lo que falta por dar")
 
     print("\n═══ la ficha compacta ═══")
     comprueba(pg.locator("#ficha .fi-nota").count() == 0 and "Nota para ti" not in pg.locator("#ficha").inner_html(),
@@ -345,39 +355,53 @@ with sync_playwright() as p:
               "y volver a pulsar las recoge en una línea")
     sec = pg.evaluate("""() => [...document.querySelectorAll('#ficha .fi-bloque')].map(e => {
         const c = getComputedStyle(e); return [c.borderTopWidth, c.borderRadius, c.backgroundColor]; })""")
-    comprueba(len(sec) == 4 and all(x[0] == "1px" and x[1] == "6px" and x[2] != "rgba(0, 0, 0, 0)" for x in sec),
+    comprueba(len(sec) == 3 and all(x[0] == "1px" and x[1] == "6px" and x[2] != "rgba(0, 0, 0, 0)" for x in sec),
               "cada sección es una tarjeta con su marco y su fondo, que se distingue de las demás (%s)" % sec[:1])
 
     print("\n═══ cada sección se pliega ═══")
-    ids = ["sec-prox", "sec-poner", "ficha-dadas", "sec-datos", "sec-borrar"]
+    ids = ["sec-prox", "ficha-dadas", "sec-datos", "sec-borrar"]
     estado = {i: pg.locator("#" + i).evaluate("e => e.open") for i in ids}
-    comprueba(estado == {"sec-prox": True, "sec-poner": True, "ficha-dadas": True, "sec-datos": True, "sec-borrar": False},
+    comprueba(estado == {"sec-prox": True, "ficha-dadas": True, "sec-datos": True, "sec-borrar": False},
               "las de uso diario están abiertas, «Sus datos» la abrimos antes y «Borrar» sigue plegada (%s)" % estado)
-    for i in ["sec-prox", "sec-poner"]:
+    for i in ["sec-prox", "ficha-dadas"]:
         pg.locator("#%s > summary" % i).click()
     pg.wait_for_timeout(300)
-    comprueba(not pg.locator("#fi-proxima").is_visible() and not pg.locator("#ficha-cat").is_visible(),
-              "al pulsar el título se pliega «Para la próxima clase» y «Ponerle una clase»")
+    comprueba(not pg.locator("#fi-proxima").is_visible() and not pg.locator("#ficha-lista").is_visible(),
+              "al pulsar el título se pliega «Para la próxima clase» y «Lo que hemos dado»")
     comprueba(pg.evaluate("localStorage.getItem('jn_panel_sec_sec-prox')") == "0",
               "y se acuerda de cómo las dejaste")
-    for i in ["sec-prox", "sec-poner"]:
+    for i in ["sec-prox", "ficha-dadas"]:
         pg.locator("#%s > summary" % i).click()
     pg.wait_for_timeout(300)
-    comprueba(pg.locator("#fi-proxima").is_visible() and pg.locator("#ficha-cat").is_visible(), "y se vuelven a abrir")
+    comprueba(pg.locator("#fi-proxima").is_visible() and pg.locator("#ficha-lista").is_visible(), "y se vuelven a abrir")
     comprueba(not pg.locator("#fi-borrar").is_visible(), "el botón de borrar no se ve hasta abrir «Borrar a este alumno»")
 
     print("\n═══ elegir clase: lo que ya tiene va con ✓ ═══")
-    con = pg.locator("#ficha-cat .fc-row.ya").count()
+    ya = "#ficha-lista .fi-row.ya[data-clase]"
+    con = pg.locator(ya).count()
     comprueba(con == 2, "las dos del catálogo que ya tiene llevan ✓ (%d)" % con)
     comprueba(pg.locator('[data-anade="sobre-ti"]').count() == 1 and
-              pg.locator("#ficha-cat .fc-row.ya [data-anade]").count() == 0,
+              pg.locator(ya + " [data-anade]").count() == 0,
               "y las que no tiene llevan su botón «Añadir», las que sí no")
-    comprueba(all("✓" in n.inner_text() for n in pg.locator("#ficha-cat .fc-row.ya .cat-num").all()),
+    comprueba(all("✓" in n.inner_text() for n in pg.locator(ya + " .cat-num").all()),
               "el ✓ va delante del número de las que ya tiene, donde se ve al recorrer la lista")
-    pg.select_option("#ficha-cat-orden", "reciente"); pg.wait_for_timeout(300)
-    comprueba(pg.locator("#ficha-cat .cat-num").first.inner_text().replace("✓", "").strip() == "#180",
-              "el catálogo de la ficha también se ordena por fecha")
-    pg.select_option("#ficha-cat-orden", "num"); pg.wait_for_timeout(300)
+    pg.locator('[data-fdver="sindar"]').click(); pg.wait_for_timeout(300)
+    comprueba(pg.locator("#ficha-lista .fi-row.ya").count() == 0 and pg.locator("#ficha-lista .fi-row").count() > 30,
+              "«Sin dar» deja solo lo que falta")
+    pg.locator('[data-fdver="todo"]').click()
+    pg.locator('[data-fdcon="lec"]').click(); pg.wait_for_timeout(300)
+    ids_lec = pg.evaluate("[...document.querySelectorAll('#ficha-lista .fi-row')].map(r => r.dataset.clase)")
+    comprueba(len(ids_lec) >= 1 and all(pg.evaluate("id => !!window.jnLecturaDe(id)", i) for i in ids_lec),
+              "«Con lectura» deja solo las clases que tienen lectura (%s)" % ids_lec)
+    comprueba(pg.locator("#ficha-lista .fi-hija a[href*='lectura-it.html?clase=']").count() == len(ids_lec),
+              "y cada una lleva su enlace a la lectura, en su idioma")
+    pg.locator('[data-fdcon="lec"]').click()
+    pg.locator('[data-fdnivel="A1"]').click(); pg.wait_for_timeout(300)
+    niv = pg.evaluate("[...document.querySelectorAll('#ficha-lista .fi-tit small')].map(e => e.textContent)")
+    comprueba(niv and all("A1" in n for n in niv), "el filtro de nivel deja solo ese nivel")
+    pg.locator('[data-fdnivel="A1"]').click(); pg.wait_for_timeout(300)
+    comprueba(pg.locator("#ficha-lista .fi-hija a[href^='ejercicios-it.html?repaso=']").count() > 10,
+              "las clases con temas llevan su enlace a los ejercicios, en su idioma")
     pg.locator("#ficha-cerrar").click(); pg.wait_for_timeout(300)
 
     comprueba(pg.locator("details.deberes[open]").count() == 0 and not pg.locator("#link-url").is_visible(),
@@ -392,7 +416,7 @@ with sync_playwright() as p:
 
     print("\n═══ el catálogo ═══")
     pg.locator("#cat-toggle").click(); pg.wait_for_timeout(600)
-    rotulos = [g.inner_text().split("\n")[0] for g in pg.locator(".cat-fgrupo").all()]
+    rotulos = [g.inner_text().split("\n")[0] for g in pg.locator("#cat-filtros .cat-fgrupo").all()]
     comprueba(rotulos == ["NIVEL", "IDIOMA"] or rotulos == ["Nivel", "Idioma"],
               "quedan dos filtros, nivel e idioma: «para quién» fuera (%s)" % rotulos)
     comprueba(pg.locator('.cat-fbtn[data-valor=""]').count() == 0,

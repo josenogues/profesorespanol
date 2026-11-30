@@ -256,6 +256,34 @@ tbody tr.al-fila:hover .al-vercl{background:var(--primary);border-color:var(--pr
 #ficha .cat-row{background:var(--card-bg);border:1px solid var(--ficha-bd)}
 .fi-botones{grid-column:3;grid-row:1/3;align-self:center;display:flex;gap:6px}
 .fi-lectura:disabled{opacity:.5;cursor:default}
+/* «Lo que hemos dado»: el catálogo entero, con lo dado marcado */
+.fd-filtros{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+.fd-filtros .cat-buscar{width:100%;box-sizing:border-box}
+#fd-botones{display:flex;flex-wrap:wrap;gap:8px 18px}
+.fd-fila{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.fd-fila input[type=date]{font-weight:400}
+.fd-ok{color:#1c6b38}
+[data-theme="dark"] .fd-ok{color:#7fd6a0}
+.fd-cuenta{font-size:13px;color:var(--muted);margin:0 0 4px}
+#ficha .fi-row.ya .cat-num{color:#1c6b38}
+[data-theme="dark"] #ficha .fi-row.ya .cat-num{color:#7fd6a0}
+#ficha .fi-row.nodada .fi-tit{font-weight:500;color:var(--muted)}
+#ficha .fi-row.nodada .fi-tit a{color:var(--muted)}
+.fi-tit small{font-family:var(--font-body);font-size:12px;font-weight:700;color:var(--muted);margin-left:8px}
+.fi-anade{grid-column:1;grid-row:1/3;align-self:start;justify-self:start}
+/* el título a lo ancho; ejercicios y lectura, en la segunda línea */
+#ficha .fi-tit{grid-column:2/4}
+#ficha .fi-botones{grid-column:3;grid-row:2;align-self:center}
+.fi-hija{display:inline-flex;align-items:stretch;border:1px solid var(--border);border-radius:6px;background:var(--card-bg);overflow:hidden;white-space:nowrap}
+.fi-hija a,.fi-hija button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:5px 9px;font-family:var(--font-body);font-size:13.5px;font-weight:600;color:var(--primary-dark);text-decoration:none;cursor:pointer}
+.fi-hija a:hover,.fi-hija button:hover{background:var(--tint)}
+.fi-hija button{border-left:1px solid var(--border);font-size:15px;font-weight:800;padding:5px 9px}
+.fi-hija.puesta{border-color:#9fcdb0;background:#eef8f1}
+.fi-hija.puesta a{color:#1c6b38}
+[data-theme="dark"] .fi-hija.puesta{border-color:#2f6b45;background:#17291e}
+[data-theme="dark"] .fi-hija.puesta a{color:#7fd6a0}
+.fi-hija.puesta button{color:var(--muted)}
+.fi-hija small{font-weight:400;color:var(--muted)}
 /* lo que ha escrito el alumno en una lectura, plegado */
 .fi-escrito{grid-column:2/-1;margin:4px 0 2px;font-size:13.5px}
 .fi-escrito summary{cursor:pointer;color:#5B4FB8;font-weight:700}
@@ -279,17 +307,6 @@ tbody tr.al-fila:hover .al-vercl{background:var(--primary);border-color:var(--pr
 .fi-check span{display:block;margin:3px 0 0 24px;font-size:13.5px;color:var(--muted);line-height:1.5}
 .pie-nota{display:block;font-weight:400;font-size:13px;margin-top:2px}
 
-.fc-lista{max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--ficha-bd);border-radius:6px;margin:12px 0;background:var(--card-bg)}
-.fc-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--ficha-bd)}
-.fc-row:first-child{border-top:0}
-.fc-row.ya{background:var(--tint)}
-.fc-row.ya .fc-tit{color:var(--muted)}
-.fc-row.ya .cat-num{color:#1c6b38}
-[data-theme="dark"] .fc-row.ya .cat-num{color:#7fd6a0}
-.fc-tit{font-weight:600;line-height:1.3}
-.fc-tit small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
-.fc-ya{font-size:13px;font-weight:700;color:#1c6b38;white-space:nowrap}
-[data-theme="dark"] .fc-ya{color:#7fd6a0}
 /* el foco del teclado se ve en todo el panel */
 .pn-tab:focus-visible,.button:focus-visible,.al-fbtn:focus-visible,.cat-fbtn:focus-visible,.al-vercl:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[data-eco-hoy]:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 
@@ -351,14 +368,15 @@ body{padding:20px 12px}
 #ficha .fi-quitar{grid-column:2;grid-row:1;align-self:start}
 #ficha .fi-chiprow{grid-column:1/-1;grid-row:2}
 #ficha .fi-fecha{grid-column:1;grid-row:3;width:100%;max-width:190px;min-height:40px}
-#ficha .fi-botones{grid-column:2;grid-row:3;align-self:center;justify-self:end}
-#ficha .fi-escrito{grid-column:1/-1;grid-row:4}
+#ficha .fi-botones{grid-column:1/-1;grid-row:4;justify-self:start;flex-wrap:wrap}
+#ficha .fi-anade{grid-column:2;grid-row:1;align-self:start}
+.fi-hija a,.fi-hija button{min-height:40px}
+#ficha .fi-escrito{grid-column:1/-1;grid-row:5}
 #ficha > .ficha-cab{flex-wrap:nowrap;align-items:center;margin:0 -12px 14px;padding:10px 12px}
 #ficha > .ficha-cab p{font-size:13px;line-height:1.35}
 #ficha > .ficha-cab h2{font-size:18px}
 .fi-fecha,.fi-prox,.al-buscar input,.eco-in,.cat-buscar,.rap-inp,#link-url,.pn-sel{font-size:16px !important;min-height:44px;box-sizing:border-box}
 .fi-quitar{min-width:44px;min-height:44px}
-.fc-row .button{min-height:40px}
 #ficha-busca{font-size:16px}
 .fi-repaso{min-height:40px}
 .al-fbtn,.cat-fbtn{min-height:40px}
@@ -475,34 +493,25 @@ body{padding:20px 12px}
 <p class="fi-como">Se guarda sola mientras escribes. Es solo para ti.</p>
 </details>
 
-<details class="fi-bloque fi-poner" id="sec-poner" open>
-<summary><h3 class="fi-bh">Ponerle una clase</h3></summary>
-<p class="fi-como">Busca en el catálogo, ponle el día y pulsa <b>Añadir</b> en la clase que quieras. Aparece debajo, en «Lo que hemos dado», y él la ve al momento en su «Mis clases». Las que ya tiene van con ✓.</p>
-<div class="ficha-alta">
-<label>Buscar<input type="search" id="ficha-busca" placeholder="número, título o etiqueta..." autocomplete="off"></label>
-<label>Fecha <span class="ficha-op">déjala vacía si no te acuerdas</span>
-<input type="date" id="ficha-fecha"></label>
-<label class="fi-ordena">Ordenar
-<select id="ficha-cat-orden" class="pn-sel">
-<option value="num">Por número</option>
-<option value="reciente">Por fecha, la última dada primero</option>
-<option value="antigua">Por fecha, sin dar y las más antiguas primero</option>
-</select></label>
-</div>
-<div class="fc-lista" id="ficha-cat"></div>
-<button class="button button-secondary" id="rap-abrir3"><i class="ti ti-bolt" aria-hidden="true"></i> Clase rápida para este alumno</button>
-</details>
-
 <details class="fi-bloque fi-dadas" id="ficha-dadas" open>
 <summary><h3 class="fi-bh">Lo que hemos dado <span class="ficha-op" id="ficha-dadas-n"></span></h3></summary>
+<p class="fi-como">Todo el catálogo: lo que ya tiene va con <b class="fd-ok">✓</b>. Pulsa <b>Añadir</b> y la ve al momento en su «Mis clases». El título, «Ejercicios» y «Lectura» abren lo que ve él; el <b>+</b> se los pone.</p>
+<div class="fd-filtros">
+<input type="search" id="ficha-busca" class="cat-buscar" placeholder="número, título o etiqueta..." autocomplete="off">
+<div id="fd-botones"></div>
+<div class="fd-fila">
 <label class="fi-ordena">Ordenar
 <select id="ficha-orden" class="pn-sel">
 <option value="fecha-desc">Por fecha, la última primero</option>
 <option value="fecha-asc">Por fecha, la primera primero</option>
 <option value="num">Por número del catálogo</option>
 </select></label>
-<p class="fi-como" style="margin:8px 0">Pulsa el título para abrir la clase como la ve él.</p>
+<label class="fi-ordena">Fecha de lo que añadas
+<input type="date" id="ficha-fecha" class="pn-sel"></label>
+</div>
+</div>
 <div id="ficha-lista"></div>
+<button class="button button-secondary" id="rap-abrir3"><i class="ti ti-bolt" aria-hidden="true"></i> Clase rápida para este alumno</button>
 </details>
 <p class="ficha-estado" id="ficha-estado"></p>
 
@@ -806,6 +815,6 @@ Si solo quieres que deje de entrar, ponle «No entra» en «¿Ve la web?» ahí 
 <script src="lecturas.js?v=7338cd88af"></script>
 <script src="temas.js?v=29497494e8"></script>
 <script type="module" src="firebase-sync.js?v=34c910e4bb"></script>
-<script type="module" src="firebase-panel.js?v=20be773828"></script>
+<script type="module" src="firebase-panel.js?v=19acc50d41"></script>
 </body>
 </html>

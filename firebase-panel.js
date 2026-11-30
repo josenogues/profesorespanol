@@ -589,108 +589,204 @@ function ajustaChips(){
 }
 window.addEventListener('resize', ajustaChips);
 
+// «Lo que hemos dado»: una sola lista con el catálogo entero. Lo que ya
+// tiene el alumno va con ✓ y su fecha; lo demás, con «Añadir». En la misma
+// fila, sus ejercicios (el repaso) y su lectura: se abren para verlos y con
+// el + se le ponen. Antes eran dos bloques (ponerle una clase y lo dado) y
+// había que ir de uno a otro.
 let fcQ = '';
-function pintaPicker(){
-  const caja = document.getElementById('ficha-cat');
+// qué se ve: todo, lo dado o lo que falta; y si solo las que tienen lectura
+// o ejercicios, o de ciertos niveles. Se recuerda entre alumnos.
+let fdVer = 'todo';
+let fdCon = [];
+let fdNivel = [];
+try {
+  const g = JSON.parse(localStorage.getItem('jn_panel_fd') || '{}');
+  if(['todo', 'dado', 'sindar'].indexOf(g.ver) >= 0) fdVer = g.ver;
+  if(Array.isArray(g.con)) fdCon = g.con.filter(x => x === 'lec' || x === 'ejer');
+  if(Array.isArray(g.nivel)) fdNivel = g.nivel.filter(x => typeof x === 'string');
+} catch(e) {}
+function guardaFd(){
+  try { localStorage.setItem('jn_panel_fd', JSON.stringify({ ver: fdVer, con: fdCon, nivel: fdNivel })); } catch(e) {}
+}
+
+function idiomaAbierto(){
+  const l = (porEmail.get(emailAbierto) || {}).idioma;
+  return ['es', 'it', 'en'].indexOf(l) >= 0 ? l : 'es';
+}
+function urlEjercicios(id){
+  return 'ejercicios-' + idiomaAbierto() + '.html?repaso=' + encodeURIComponent(id);
+}
+function urlLectura(id){
+  return 'lectura-' + idiomaAbierto() + '.html?clase=' + encodeURIComponent(id);
+}
+
+function pintaBotonesFd(){
+  const caja = document.getElementById('fd-botones');
   if(!caja) return;
-  const ya = new Set(clasesAbiertas.filter(c => c.id).map(c => c.id));
-  const q = normaliza(fcQ).trim();
-  const lista = ordenaCat(porNumero().filter(c => !q ||
-    normaliza([numDe(c), String(c.num || ''), c.titulo.es].concat(c.etiquetas || []).join(' ')).includes(q)));
-  const sel = document.getElementById('ficha-cat-orden');
-  if(sel) sel.value = catOrden;
-  caja.innerHTML = lista.length ? lista.map(c => {
-    const marca = [c.nivel, (c.pistas || []).join('/').toUpperCase()].filter(Boolean).join(' · ');
-    const tiene = ya.has(c.id);
-    return `<div class="fc-row${tiene ? ' ya' : ''}"><span class="cat-num">${tiene ? '✓ ' : ''}${esc(numDe(c))}</span>
-      <span class="fc-tit">${esc(c.titulo.es)}<small>${esc(marca)}</small></span>${tiene
-        ? '<span class="fc-ya">✓ ya la tiene</span>'
-        : `<button type="button" class="button button-secondary button-sm" data-anade="${esc(c.id)}"><i class="ti ti-plus"></i> Añadir</button>`}</div>`;
-  }).join('') : '<p class="panel-empty" style="padding:10px 12px">Ninguna clase con eso.</p>';
+  function grupo(rotulo, opciones){
+    return `<div class="cat-fgrupo"><span class="cat-frot">${esc(rotulo)}</span>` +
+      opciones.map(([attr, v, etq, on]) =>
+        `<button type="button" class="cat-fbtn${on ? ' on' : ''}" ${attr}="${esc(v)}">${esc(etq)}</button>`).join('') +
+      '</div>';
+  }
+  caja.innerHTML =
+    grupo('Mostrar', [['data-fdver', 'todo', 'Todo', fdVer === 'todo'],
+                      ['data-fdver', 'dado', '✓ Lo dado', fdVer === 'dado'],
+                      ['data-fdver', 'sindar', 'Sin dar', fdVer === 'sindar']]) +
+    grupo('Con', [['data-fdcon', 'ejer', 'Ejercicios', fdCon.indexOf('ejer') >= 0],
+                  ['data-fdcon', 'lec', 'Lectura', fdCon.indexOf('lec') >= 0]]) +
+    grupo('Nivel', ['A1', 'A2', 'B1', 'B2', 'C1'].map(n => ['data-fdnivel', n, n, fdNivel.indexOf(n) >= 0]));
+}
+
+// Las filas: una por clase del catálogo, con lo que el alumno tenga de ella
+// (la clase, sus repasos, su lectura), y detrás las clases rápidas sueltas.
+function filasFicha(){
+  const filas = [];
+  const porId = new Map();
+  porNumero().forEach(c => {
+    const f = { cat: c, i: -1, reps: [], lec: -1, rapida: false };
+    porId.set(c.id, f);
+    filas.push(f);
+  });
+  clasesAbiertas.forEach((a, i) => {
+    const r = a.rapida;
+    const base = r ? (r.repasoDe || r.lecturaDe) : a.id;
+    const f = base && porId.get(base);
+    if(f && !r){ if(f.i < 0) f.i = i; return; }
+    if(f && r.repasoDe){ f.reps.push(i); return; }
+    if(f && r.lecturaDe){ if(f.lec < 0) f.lec = i; return; }
+    // una clase rápida, o algo de una clase que ya no está en el catálogo
+    filas.push({ cat: null, i: i, reps: [], lec: -1, rapida: true });
+  });
+  filas.forEach(f => {
+    const idx = [f.i, f.lec].concat(f.reps).filter(i => i >= 0);
+    f.dada = idx.length > 0;
+    // la fecha de la fila es la de la clase; si no tiene, la más reciente
+    // de lo que cuelga de ella
+    f.fecha = (f.i >= 0 && clasesAbiertas[f.i].fecha) ||
+      idx.map(i => clasesAbiertas[i].fecha || '').sort().pop() || '';
+  });
+  return filas;
 }
 
 function pintaFicha(){
   if(!fLista) return;
   const hoy = hoyISO();
-  // Por fecha, las sin fecha siempre al final. Por número del catálogo, las
-  // clases rápidas —que no tienen número— van detrás, de la más reciente a la
-  // más antigua.
-  const numDeAsig = c => {
-    const cat = (!c.rapida && window.jnClasePorId) ? window.jnClasePorId(c.id) : null;
-    return cat && cat.num ? cat.num : null;
-  };
-  const porFecha = (a, b, desc) => {
-    if(!a.c.fecha && !b.c.fecha) return 0;
-    if(!a.c.fecha) return 1;
-    if(!b.c.fecha) return -1;
-    return desc ? b.c.fecha.localeCompare(a.c.fecha) : a.c.fecha.localeCompare(b.c.fecha);
-  };
-  const orden = clasesAbiertas.map((c, i) => ({ c, i }))
-    .sort((a, b) => {
-      if(ordenFicha === 'num'){
-        const na = numDeAsig(a.c), nb = numDeAsig(b.c);
-        if(na !== null && nb !== null) return na - nb;
-        if(na !== null) return -1;
-        if(nb !== null) return 1;
-        return porFecha(a, b, true);
-      }
-      return porFecha(a, b, ordenFicha === 'fecha-desc');
-    });
+  const q = normaliza(fcQ).trim();
+  const todas = filasFicha();
+  const lista = todas.filter(f => {
+    if(fdVer === 'dado' && !f.dada) return false;
+    if(fdVer === 'sindar' && f.dada) return false;
+    const c = f.cat;
+    if(fdCon.length || fdNivel.length){
+      if(!c) return false;
+      if(fdCon.indexOf('ejer') >= 0 && !(c.temas || []).length) return false;
+      if(fdCon.indexOf('lec') >= 0 && !(window.jnLecturaDe && window.jnLecturaDe(c.id))) return false;
+      if(fdNivel.length && !fdNivel.some(n => String(c.nivel || '').indexOf(n) >= 0)) return false;
+    }
+    if(q){
+      const texto = c
+        ? [numDe(c), String(c.num || ''), c.titulo.es].concat(c.etiquetas || []).join(' ')
+        : [tituloDe(clasesAbiertas[f.i])].concat(etiquetasDe(clasesAbiertas[f.i])).join(' ');
+      if(!normaliza(texto).includes(q)) return false;
+    }
+    return true;
+  });
+  // Por fecha: primero lo que tiene fecha, luego lo dado sin fecha y al
+  // final lo que no se ha dado, por número. Por número, las clases rápidas
+  // —que no tienen— van detrás, la más reciente primero.
+  const num = f => f.cat && f.cat.num ? f.cat.num : 9999;
+  lista.sort((a, b) => {
+    if(ordenFicha === 'num'){
+      if(a.rapida !== b.rapida) return a.rapida ? 1 : -1;
+      if(a.rapida) return (b.fecha || '').localeCompare(a.fecha || '');
+      return num(a) - num(b);
+    }
+    const ra = a.fecha ? 0 : a.dada ? 1 : 2, rb = b.fecha ? 0 : b.dada ? 1 : 2;
+    if(ra !== rb) return ra - rb;
+    if(ra === 0 && a.fecha !== b.fecha){
+      return ordenFicha === 'fecha-desc' ? b.fecha.localeCompare(a.fecha) : a.fecha.localeCompare(b.fecha);
+    }
+    return num(a) - num(b);
+  });
   const selOrden = document.getElementById('ficha-orden');
   if(selOrden) selOrden.value = ordenFicha;
-  pintaPicker();
+  pintaBotonesFd();
 
-  fLista.innerHTML = orden.length ? orden.map(({ c, i }) => {
-    const chips = etiquetasDe(c).map(t => `<span class="panel-course-chip">${esc(t)}</span>`).join('');
-    const pend = c.fecha && c.fecha > hoy;
-    // el título abre la clase tal y como la ve el alumno, en otra pestaña:
-    // antes había que ir al catálogo y buscarla a mano
-    const url = paginaDeClase(c, (porEmail.get(emailAbierto) || {}).idioma || 'es');
-    const cat = (!c.rapida && window.jnClasePorId) ? window.jnClasePorId(c.id) : null;
-    const nm = cat ? `<span class="cat-num">${esc(numDe(cat))}</span>` : '';
-    // «Repaso»: le pone otra clase, fechada hoy, que son los ejercicios de
-    // los temas de ESTA. De un repaso no se hace repaso, y de una clase
-    // rápida tampoco: sus temas los eligió él a mano y ya los tiene.
-    const rep = (cat && (cat.temas || []).length)
-      ? `<button class="fi-repaso" data-repaso="${i}" title="Ponerle un repaso de esta clase: solo ejercicios">Repaso</button>`
-      : '';
-    // «Lectura»: lo mismo con la lectura de esta clase (lecturas.js), si la
-    // tiene. Una sola por clase: si ya se la has puesto, el botón lo dice.
-    const yaLec = cat && clasesAbiertas.some(x => x.rapida && x.rapida.lecturaDe === cat.id);
-    const lec = (cat && window.jnLecturaDe && window.jnLecturaDe(cat.id))
-      ? `<button class="fi-repaso fi-lectura" data-lectura="${i}"${yaLec ? ' disabled' : ''} title="${
-          yaLec ? 'Ya tiene la lectura de esta clase' : 'Ponerle la lectura de esta clase: texto, preguntas y escritura'}">Lectura</button>`
-      : '';
-    // lo que ha escrito el alumno en una lectura, plegado para no ocupar
+  const fechaInput = i => `<input type="date" class="fi-fecha" data-i="${i}" value="${esc(clasesAbiertas[i].fecha || '')}">`;
+  const quitar = i => `<button class="fi-quitar" data-quitar="${i}" title="Quitar de su lista">×</button>`;
+  const chipsDe = et => `<div class="fi-chiprow"><div class="fi-chips">${
+    et.map(t => `<span class="panel-course-chip">${esc(t)}</span>`).join('')
+    }</div><button type="button" class="fi-mas" data-mas hidden title="Ver todas las etiquetas">+</button></div>`;
+
+  const html = lista.map(f => {
+    if(f.rapida){
+      const c = clasesAbiertas[f.i];
+      const url = paginaDeClase(c, idiomaAbierto());
+      const tipo = c.rapida ? (c.rapida.repasoDe ? 'ejercicios' : c.rapida.lecturaDe ? 'lectura' : 'clase rápida') : 'ya no está en el catálogo';
+      const tit = url
+        ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(tituloDe(c))}<i class="ti ti-external-link"></i></a>`
+        : esc(tituloDe(c));
+      return `<div class="fi-row ya${c.fecha && c.fecha > hoy ? ' pend' : ''}">
+        ${fechaInput(f.i)}
+        <div class="fi-tit">${tit}<span class="fi-rap">${esc(tipo)}</span></div>
+        ${chipsDe(etiquetasDe(c))}${quitar(f.i)}
+      </div>`;
+    }
+    const c = f.cat;
+    const ya = f.i >= 0;
+    const url = paginaDeClase({ id: c.id }, idiomaAbierto());
+    const nm = `<span class="cat-num">${ya ? '✓ ' : ''}${esc(numDe(c))}</span>`;
+    const tit = url
+      ? `${nm}<a href="${esc(url)}" target="_blank" rel="noopener" title="Abrir la clase como la ve él">${
+          esc(c.titulo.es)}<i class="ti ti-external-link"></i></a>`
+      : nm + esc(c.titulo.es);
+    // ejercicios (el repaso) y lectura: se abren siempre; el + los pone, la ×
+    // los quita. Si ya los tiene, salen en verde con su fecha.
+    const hijas = [];
+    if((c.temas || []).length){
+      if(f.reps.length){
+        f.reps.forEach(i => hijas.push(`<span class="fi-hija puesta"><a href="${esc(urlEjercicios(c.id))}" target="_blank" rel="noopener" title="Abrir los ejercicios como los ve él"><i class="ti ti-pencil" aria-hidden="true"></i> Ejercicios <small>${
+          esc(fechaCorta(clasesAbiertas[i].fecha) || 'sin fecha')}</small></a><button type="button" data-quitar="${i}" title="Quitarle estos ejercicios">×</button></span>`));
+      } else {
+        hijas.push(`<span class="fi-hija"><a href="${esc(urlEjercicios(c.id))}" target="_blank" rel="noopener" title="Ver los ejercicios de esta clase"><i class="ti ti-pencil" aria-hidden="true"></i> Ejercicios</a><button type="button" data-repaso="${esc(c.id)}" title="Ponerle los ejercicios de esta clase">+</button></span>`);
+      }
+    }
+    if(window.jnLecturaDe && window.jnLecturaDe(c.id)){
+      hijas.push(f.lec >= 0
+        ? `<span class="fi-hija puesta"><a href="${esc(urlLectura(c.id))}" target="_blank" rel="noopener" title="Abrir la lectura como la ve él"><i class="ti ti-book" aria-hidden="true"></i> Lectura <small>${
+            esc(fechaCorta(clasesAbiertas[f.lec].fecha) || 'sin fecha')}</small></a><button type="button" data-quitar="${f.lec}" title="Quitarle la lectura">×</button></span>`
+        : `<span class="fi-hija"><a href="${esc(urlLectura(c.id))}" target="_blank" rel="noopener" title="Ver la lectura de esta clase"><i class="ti ti-book" aria-hidden="true"></i> Lectura</a><button type="button" data-lectura="${esc(c.id)}" title="Ponerle la lectura de esta clase">+</button></span>`);
+    }
+    // lo que ha escrito el alumno en la lectura, plegado para no ocupar
     let escrito = '';
-    if(c.rapida && c.rapida.lecturaDe){
-      const ap = ((porEmail.get(emailAbierto) || {}).apuntes || {})['lectura-' + c.rapida.lecturaDe];
+    if(f.lec >= 0){
+      const ap = ((porEmail.get(emailAbierto) || {}).apuntes || {})['lectura-' + c.id];
       const txt = (ap && typeof ap.t === 'string') ? ap.t.trim() : '';
       const nPal = txt ? txt.split(/\s+/).length : 0;
       escrito = txt
-        ? `<details class="fi-escrito"><summary>Lo que ha escrito (${nPal} ${nPal === 1 ? 'palabra' : 'palabras'})</summary>` +
+        ? `<details class="fi-escrito"><summary>Lo que ha escrito en la lectura (${nPal} ${nPal === 1 ? 'palabra' : 'palabras'})</summary>` +
           `<div class="fi-escrito-txt" lang="es">${esc(txt)}</div></details>`
         : '<p class="fi-escrito vacio">Todavía no ha escrito nada en la lectura.</p>';
     }
-    const tit = url
-      ? `${nm}<a href="${esc(url)}" target="_blank" rel="noopener" title="Abrir la clase en otra pestaña">${
-          esc(tituloDe(c))}<i class="ti ti-external-link"></i></a>`
-      : nm + esc(tituloDe(c)) + (c.rapida
-          ? '<span class="fi-rap">' + (c.rapida.repasoDe ? 'repaso' : c.rapida.lecturaDe ? 'lectura' : 'clase rápida') + '</span>'
-          : '');
-    return `<div class="fi-row${pend ? ' pend' : ''}">
-      <input type="date" class="fi-fecha" data-i="${i}" value="${esc(c.fecha || '')}">
-      <div class="fi-tit">${tit}</div>
-      <div class="fi-chiprow"><div class="fi-chips">${chips}</div><button type="button" class="fi-mas" data-mas hidden title="Ver todas las etiquetas">+</button></div>
-      ${(rep || lec) ? '<div class="fi-botones">' + rep + lec + '</div>' : ''}<button class="fi-quitar" data-quitar="${i}" title="Quitar de su lista">×</button>
+    const pend = ya && clasesAbiertas[f.i].fecha && clasesAbiertas[f.i].fecha > hoy;
+    return `<div class="fi-row${ya ? ' ya' : ''}${f.dada ? '' : ' nodada'}${pend ? ' pend' : ''}" data-clase="${esc(c.id)}">
+      ${ya ? fechaInput(f.i)
+           : `<button type="button" class="button button-secondary button-sm fi-anade" data-anade="${esc(c.id)}"><i class="ti ti-plus"></i> Añadir</button>`}
+      <div class="fi-tit">${tit}<small>${esc(c.nivel || '')}</small></div>
+      ${chipsDe(c.etiquetas || [])}
+      ${hijas.length ? '<div class="fi-botones">' + hijas.join('') + '</div>' : ''}${ya ? quitar(f.i) : ''}
       ${escrito}
     </div>`;
-  }).join('') : '<p class="panel-empty">Todavía no le has dado ninguna clase.</p>';
+  }).join('');
+  fLista.innerHTML = html || '<p class="panel-empty">Nada con estos filtros.</p>';
 
-  const n = clasesAbiertas.length;
   ajustaChips();
+  const nDadas = todas.filter(f => f.dada).length;
   const cnt = document.getElementById('ficha-dadas-n');
-  if(cnt) cnt.textContent = '(' + n + ')';
+  if(cnt) cnt.textContent = '(' + nDadas + ' dadas · ' + lista.length + ' en la lista)';
+  const n = clasesAbiertas.length;
   // el email va aquí: el título de la ficha ya lleva su nombre, pero el email
   // es con lo que entra en la web y hay que poder verlo
   if(fResumen){
@@ -900,8 +996,7 @@ document.addEventListener('click', function(e){
 
   const rep = e.target.closest('[data-repaso]');
   if(rep){
-    const base = clasesAbiertas[parseInt(rep.dataset.repaso, 10)];
-    const cat = window.jnClasePorId && window.jnClasePorId(base && base.id);
+    const cat = window.jnClasePorId && window.jnClasePorId(rep.dataset.repaso);
     if(!cat) return;
     // Se guarda como clase rápida —el alumno ya sabe verlas— con el id de la
     // clase repasada dentro. Los temas NO se copian aquí: se leen de
@@ -924,6 +1019,21 @@ document.addEventListener('click', function(e){
     return;
   }
 
+  const fdv = e.target.closest('[data-fdver]');
+  if(fdv){ fdVer = fdv.dataset.fdver; guardaFd(); pintaFicha(); return; }
+  const fdc = e.target.closest('[data-fdcon]');
+  if(fdc){
+    const k = fdc.dataset.fdcon, j = fdCon.indexOf(k);
+    if(j >= 0) fdCon.splice(j, 1); else fdCon.push(k);
+    guardaFd(); pintaFicha(); return;
+  }
+  const fdn = e.target.closest('[data-fdnivel]');
+  if(fdn){
+    const k = fdn.dataset.fdnivel, j = fdNivel.indexOf(k);
+    if(j >= 0) fdNivel.splice(j, 1); else fdNivel.push(k);
+    guardaFd(); pintaFicha(); return;
+  }
+
   const mas = e.target.closest('[data-mas]');
   if(mas){
     mas.parentNode.querySelector('.fi-chips').classList.toggle('abierto');
@@ -933,8 +1043,7 @@ document.addEventListener('click', function(e){
 
   const lecB = e.target.closest('[data-lectura]');
   if(lecB){
-    const base = clasesAbiertas[parseInt(lecB.dataset.lectura, 10)];
-    const cat = window.jnClasePorId && window.jnClasePorId(base && base.id);
+    const cat = window.jnClasePorId && window.jnClasePorId(lecB.dataset.lectura);
     if(!cat || !window.jnLecturaDe || !window.jnLecturaDe(cat.id)) return;
     if(clasesAbiertas.some(x => x.rapida && x.rapida.lecturaDe === cat.id)) return;
     // como el repaso: una clase rápida con el id de la clase dentro. El
@@ -1463,18 +1572,17 @@ document.addEventListener('click', function(e){
 });
 
 document.addEventListener('input', function(e){
-  if(e.target && e.target.id === 'ficha-busca'){ fcQ = e.target.value; pintaPicker(); return; }
+  if(e.target && e.target.id === 'ficha-busca'){ fcQ = e.target.value; pintaFicha(); return; }
   if(e.target && e.target.id === 'cat-buscar'){ catFiltro.q = e.target.value; pintaCatalogo(); }
 });
 
 document.addEventListener('change', function(e){
-  if(e.target && (e.target.id === 'cat-orden' || e.target.id === 'ficha-cat-orden')){
+  if(e.target && e.target.id === 'cat-orden'){
     catOrden = e.target.value;
     try { localStorage.setItem('jn_panel_orden_cat', catOrden); } catch(err) {}
     const o = document.getElementById('cat-orden');
     if(o) o.value = catOrden;
     pintaCatalogo();
-    pintaPicker();
   }
 });
 

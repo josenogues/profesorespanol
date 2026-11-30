@@ -61,19 +61,20 @@ with sync_playwright() as p:
     pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(URL + 'panel-profesor.html'); pg.wait_for_timeout(2500)
     pg.locator('tr', has_text='marco@x.com').first.click(); pg.wait_for_timeout(900)
-    fila540 = pg.locator('#ficha .fi-row', has_text='#540')
-    fila440 = pg.locator('#ficha .fi-row', has_text='#440')
-    ok(fila540.locator('.fi-lectura').count() == 1, 'la clase 540 trae su botón «Lectura»')
-    ok(fila440.locator('.fi-lectura').count() == 0, 'una clase sin lectura escrita no lo trae')
-    fila540.locator('.fi-lectura').click(); pg.wait_for_timeout(1200)
-    nueva = pg.locator('#ficha .fi-row', has_text='Lectura: Si tuviera')
-    ok(nueva.count() == 1, 'al pulsarlo aparece «Lectura: Si tuviera dinero…»')
-    ok(nueva.locator('.fi-fecha').input_value() != '', 'con fecha puesta')
-    href = nueva.locator('.fi-tit a').first.get_attribute('href')
-    ok(href == 'lectura-en.html?clase=si-tuviera', 'su título abre la lectura como la ve él: %s' % href)
-    ok(pg.locator('#ficha .fi-row', has_text='#540').locator('.fi-lectura').is_disabled(),
-       'y el botón se apaga: una lectura por clase')
-    ok(nueva.locator('.fi-escrito.vacio').count() == 1, 'si no ha escrito nada, lo dice sin desplegable')
+    fila540 = pg.locator('#ficha .fi-row[data-clase="si-tuviera"]')
+    fila510 = pg.locator('#ficha .fi-row[data-clase="tres-pasados"]')
+    ok(fila540.locator('[data-lectura]').count() == 1, 'la clase 540 trae su botón «Lectura» con +')
+    ok(fila510.locator('.fi-hija', has_text='Lectura').count() == 0, 'una clase sin lectura escrita no lo trae')
+    ok(fila540.locator('.fi-hija a', has_text='Lectura').get_attribute('href') == 'lectura-en.html?clase=si-tuviera',
+       'la lectura se puede abrir antes de ponérsela, como la verá él')
+    fila540.locator('[data-lectura]').click(); pg.wait_for_timeout(1200)
+    guard = pg.evaluate("window.__DB['marco@x.com'].clases")
+    nueva = [c for c in guard if c.get('rapida', {}).get('lecturaDe') == 'si-tuviera']
+    ok(len(nueva) == 1, 'al pulsarlo se le pone la lectura de la 540')
+    ok(bool(nueva and nueva[0].get('fecha')), 'con fecha puesta')
+    ok(fila540.locator('.fi-hija.puesta', has_text='Lectura').count() == 1 and fila540.locator('[data-lectura]').count() == 0,
+       'y el botón pasa a verde, sin otro +: una lectura por clase')
+    ok(fila540.locator('.fi-escrito.vacio').count() == 1, 'si no ha escrito nada, lo dice sin desplegable')
     pg.goto(URL + 'panel-profesor.html'); pg.wait_for_timeout(2500)
     pg.locator('tr', has_text='anna@x.com').first.click(); pg.wait_for_timeout(900)
     esc = pg.locator('#ficha .fi-escrito').first
