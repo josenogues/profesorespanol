@@ -55,12 +55,14 @@ with sync_playwright() as p:
     # ponerle los ejercicios de «To be»
     tobe=pg.locator('#ficha-lista .fi-row[data-clase="to-be"]')
     antes=len(pg.evaluate("window.__DB['anna@x.com'].clases"))
-    tobe.locator('[data-repaso]').click(); pg.wait_for_timeout(1200)
+    tobe.locator('[data-pide="repaso"]').click(); pg.wait_for_timeout(300)
+    ok(len(pg.evaluate("window.__DB['anna@x.com'].clases"))==antes, 'el + primero pregunta el día')
+    tobe.locator('.fi-pide [data-repaso]').click(); pg.wait_for_timeout(1200)
     guard=pg.evaluate("window.__DB['anna@x.com'].clases")
     nueva=[c for c in guard if c.get('rapida',{}).get('repasoDe')=='to-be']
     ok(len(guard)==antes+1 and len(nueva)==1, 'el + guarda un repaso de esa clase')
     ok(bool(nueva and nueva[0].get('fecha')), 'con fecha puesta: '+repr(nueva and nueva[0].get('fecha')))
-    ok(tobe.locator('.fi-hija.puesta').count()==1 and tobe.locator('[data-repaso]').count()==0,
+    ok(tobe.locator('.fi-hija.puesta').count()==1 and tobe.locator('[data-pide="repaso"]').count()==0,
        'y el botón pasa a verde, sin otro +')
     ok(not errs, 'sin errores de JS en el panel: %s' % errs)
     pg.close()

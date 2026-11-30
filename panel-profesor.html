@@ -271,6 +271,11 @@ tbody tr.al-fila:hover .al-vercl{background:var(--primary);border-color:var(--pr
 #ficha .fi-row.nodada .fi-tit a{color:var(--muted)}
 .fi-tit small{font-family:var(--font-body);font-size:12px;font-weight:700;color:var(--muted);margin-left:8px}
 .fi-anade{grid-column:1;grid-row:1/3;align-self:start;justify-self:start}
+/* el día de lo que vas a poner, preguntado en la misma fila */
+.fi-pide{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:6px 0 2px;padding:10px 12px;border:1px solid var(--ficha-bd);border-radius:6px;background:var(--tint)}
+.fi-pide .fi-pide-si{background:var(--primary);border-color:var(--primary);color:#fff}
+.fi-pide label{font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+.fi-pide input{padding:7px 9px;border-radius:6px;border:1px solid var(--border);background:var(--card-bg);color:var(--text);font-family:var(--font-body);font-size:15px}
 /* el título a lo ancho; ejercicios y lectura, en la segunda línea */
 #ficha .fi-tit{grid-column:2/4}
 #ficha .fi-botones{grid-column:3;grid-row:2;align-self:center}
@@ -371,7 +376,9 @@ body{padding:20px 12px}
 #ficha .fi-botones{grid-column:1/-1;grid-row:4;justify-self:start;flex-wrap:wrap}
 #ficha .fi-anade{grid-column:2;grid-row:1;align-self:start}
 .fi-hija a,.fi-hija button{min-height:40px}
-#ficha .fi-escrito{grid-column:1/-1;grid-row:5}
+#ficha .fi-escrito{grid-column:1/-1;grid-row:6}
+#ficha .fi-pide{grid-row:5}
+.fi-pide input{font-size:16px;min-height:44px}
 #ficha > .ficha-cab{flex-wrap:nowrap;align-items:center;margin:0 -12px 14px;padding:10px 12px}
 #ficha > .ficha-cab p{font-size:13px;line-height:1.35}
 #ficha > .ficha-cab h2{font-size:18px}
@@ -495,7 +502,7 @@ body{padding:20px 12px}
 
 <details class="fi-bloque fi-dadas" id="ficha-dadas" open>
 <summary><h3 class="fi-bh">Lo que hemos dado <span class="ficha-op" id="ficha-dadas-n"></span></h3></summary>
-<p class="fi-como">Todo el catálogo: lo que ya tiene va con <b class="fd-ok">✓</b>. Pulsa <b>Añadir</b> y la ve al momento en su «Mis clases». El título, «Ejercicios» y «Lectura» abren lo que ve él; el <b>+</b> se los pone.</p>
+<p class="fi-como">Todo el catálogo: lo que ya tiene va con <b class="fd-ok">✓</b>. Pulsa <b>Añadir</b>, elige el día y la ve al momento en su «Mis clases». El título, «Ejercicios» y «Lectura» abren lo que ve él; el <b>+</b> se los pone.</p>
 <div class="fd-filtros">
 <input type="search" id="ficha-busca" class="cat-buscar" placeholder="número, título o etiqueta..." autocomplete="off">
 <div id="fd-botones"></div>
@@ -506,8 +513,6 @@ body{padding:20px 12px}
 <option value="fecha-asc">Por fecha, la primera primero</option>
 <option value="num">Por número del catálogo</option>
 </select></label>
-<label class="fi-ordena">Fecha de lo que añadas
-<input type="date" id="ficha-fecha" class="pn-sel"></label>
 </div>
 </div>
 <div id="ficha-lista"></div>
@@ -815,6 +820,6 @@ Si solo quieres que deje de entrar, ponle «No entra» en «¿Ve la web?» ahí 
 <script src="lecturas.js?v=7338cd88af"></script>
 <script src="temas.js?v=29497494e8"></script>
 <script type="module" src="firebase-sync.js?v=34c910e4bb"></script>
-<script type="module" src="firebase-panel.js?v=19acc50d41"></script>
+<script type="module" src="firebase-panel.js?v=4999c1fda6"></script>
 </body>
 </html>

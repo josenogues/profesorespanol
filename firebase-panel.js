@@ -505,7 +505,6 @@ async function guardaDinero(email, el){
 const ficha = document.getElementById('ficha');
 const fQuien = document.getElementById('ficha-quien');
 const fResumen = document.getElementById('ficha-resumen');
-const fFecha = document.getElementById('ficha-fecha');
 const fLista = document.getElementById('ficha-lista');
 const fEstado = document.getElementById('ficha-estado');
 // sus datos: nombre, idioma, nivel y si puede entrar o no
@@ -595,6 +594,12 @@ window.addEventListener('resize', ajustaChips);
 // el + se le ponen. Antes eran dos bloques (ponerle una clase y lo dado) y
 // había que ir de uno a otro.
 let fcQ = '';
+// lo que se está a punto de poner, esperando el día: {tipo, id, fecha}
+let pide = null;
+function fechaPedida(){
+  const el = document.getElementById('fi-pide-fecha');
+  return el ? el.value : hoyISO();
+}
 // qué se ve: todo, lo dado o lo que falta; y si solo las que tienen lectura
 // o ejercicios, o de ciertos niveles. Se recuerda entre alumnos.
 let fdVer = 'todo';
@@ -750,14 +755,14 @@ function pintaFicha(){
         f.reps.forEach(i => hijas.push(`<span class="fi-hija puesta"><a href="${esc(urlEjercicios(c.id))}" target="_blank" rel="noopener" title="Abrir los ejercicios como los ve él"><i class="ti ti-pencil" aria-hidden="true"></i> Ejercicios <small>${
           esc(fechaCorta(clasesAbiertas[i].fecha) || 'sin fecha')}</small></a><button type="button" data-quitar="${i}" title="Quitarle estos ejercicios">×</button></span>`));
       } else {
-        hijas.push(`<span class="fi-hija"><a href="${esc(urlEjercicios(c.id))}" target="_blank" rel="noopener" title="Ver los ejercicios de esta clase"><i class="ti ti-pencil" aria-hidden="true"></i> Ejercicios</a><button type="button" data-repaso="${esc(c.id)}" title="Ponerle los ejercicios de esta clase">+</button></span>`);
+        hijas.push(`<span class="fi-hija"><a href="${esc(urlEjercicios(c.id))}" target="_blank" rel="noopener" title="Ver los ejercicios de esta clase"><i class="ti ti-pencil" aria-hidden="true"></i> Ejercicios</a><button type="button" data-pide="repaso" data-id="${esc(c.id)}" title="Ponerle los ejercicios de esta clase">+</button></span>`);
       }
     }
     if(window.jnLecturaDe && window.jnLecturaDe(c.id)){
       hijas.push(f.lec >= 0
         ? `<span class="fi-hija puesta"><a href="${esc(urlLectura(c.id))}" target="_blank" rel="noopener" title="Abrir la lectura como la ve él"><i class="ti ti-book" aria-hidden="true"></i> Lectura <small>${
             esc(fechaCorta(clasesAbiertas[f.lec].fecha) || 'sin fecha')}</small></a><button type="button" data-quitar="${f.lec}" title="Quitarle la lectura">×</button></span>`
-        : `<span class="fi-hija"><a href="${esc(urlLectura(c.id))}" target="_blank" rel="noopener" title="Ver la lectura de esta clase"><i class="ti ti-book" aria-hidden="true"></i> Lectura</a><button type="button" data-lectura="${esc(c.id)}" title="Ponerle la lectura de esta clase">+</button></span>`);
+        : `<span class="fi-hija"><a href="${esc(urlLectura(c.id))}" target="_blank" rel="noopener" title="Ver la lectura de esta clase"><i class="ti ti-book" aria-hidden="true"></i> Lectura</a><button type="button" data-pide="lectura" data-id="${esc(c.id)}" title="Ponerle la lectura de esta clase">+</button></span>`);
     }
     // lo que ha escrito el alumno en la lectura, plegado para no ocupar
     let escrito = '';
@@ -770,17 +775,28 @@ function pintaFicha(){
           `<div class="fi-escrito-txt" lang="es">${esc(txt)}</div></details>`
         : '<p class="fi-escrito vacio">Todavía no ha escrito nada en la lectura.</p>';
     }
+    // al pulsar Añadir (o el + de ejercicios o lectura) se pregunta el día
+    // ahí mismo, con hoy ya puesto: antes iba arriba y se olvidaba
+    const QUE = { clase: ['Añadir la clase', 'data-anade'], repaso: ['Ponerle los ejercicios', 'data-repaso'],
+                  lectura: ['Ponerle la lectura', 'data-lectura'] };
+    const pidiendo = (pide && pide.id === c.id) ? `<div class="fi-pide">
+        <label>¿Qué día? <input type="date" id="fi-pide-fecha" value="${esc(pide.fecha)}"></label>
+        <button type="button" class="button button-sm fi-pide-si" ${QUE[pide.tipo][1]}="${esc(c.id)}"><i class="ti ti-check"></i> ${QUE[pide.tipo][0]}</button>
+        <button type="button" class="button button-secondary button-sm" data-pide-no>Cancelar</button>
+      </div>` : '';
     const pend = ya && clasesAbiertas[f.i].fecha && clasesAbiertas[f.i].fecha > hoy;
     return `<div class="fi-row${ya ? ' ya' : ''}${f.dada ? '' : ' nodada'}${pend ? ' pend' : ''}" data-clase="${esc(c.id)}">
       ${ya ? fechaInput(f.i)
-           : `<button type="button" class="button button-secondary button-sm fi-anade" data-anade="${esc(c.id)}"><i class="ti ti-plus"></i> Añadir</button>`}
+           : `<button type="button" class="button button-secondary button-sm fi-anade" data-pide="clase" data-id="${esc(c.id)}"><i class="ti ti-plus"></i> Añadir</button>`}
       <div class="fi-tit">${tit}<small>${esc(c.nivel || '')}</small></div>
       ${chipsDe(c.etiquetas || [])}
       ${hijas.length ? '<div class="fi-botones">' + hijas.join('') + '</div>' : ''}${ya ? quitar(f.i) : ''}
-      ${escrito}
+      ${pidiendo}${escrito}
     </div>`;
   }).join('');
   fLista.innerHTML = html || '<p class="panel-empty">Nada con estos filtros.</p>';
+  const pf = document.getElementById('fi-pide-fecha');
+  if(pf && pide && pide.foco){ pide.foco = false; pf.focus(); }
 
   ajustaChips();
   const nDadas = todas.filter(f => f.dada).length;
@@ -953,7 +969,7 @@ function abreFicha(email){
   const fb = document.getElementById('ficha-busca');
   if(fb) fb.value = '';
   quitada = null;
-  if(fFecha) fFecha.value = hoyISO();
+  pide = null;
   avisa('');
   pintaFicha();
   ficha.style.display = 'block';
@@ -981,6 +997,15 @@ document.addEventListener('click', function(e){
   if(e.target.closest('#fi-borrar-no')){ preguntaBorrar(false); return; }
   if(e.target.closest('#fi-borrar-si')){ borraAlumno(); return; }
 
+  const pb = e.target.closest('[data-pide]');
+  if(pb){
+    const mismo = pide && pide.id === pb.dataset.id && pide.tipo === pb.dataset.pide;
+    pide = mismo ? null : { tipo: pb.dataset.pide, id: pb.dataset.id, fecha: hoyISO(), foco: true };
+    pintaFicha();
+    return;
+  }
+  if(e.target.closest('[data-pide-no]')){ pide = null; pintaFicha(); return; }
+
   const add = e.target.closest('[data-anade]');
   if(add){
     const id = add.dataset.anade;
@@ -988,7 +1013,8 @@ document.addEventListener('click', function(e){
       avisa('Esa clase ya está en su lista.', 'mal');
       return;
     }
-    clasesAbiertas.push({ id: id, fecha: (fFecha && fFecha.value) || '', nota: '' });
+    clasesAbiertas.push({ id: id, fecha: fechaPedida() || '', nota: '' });
+    pide = null;
     pintaFicha();
     guarda();
     return;
@@ -1011,9 +1037,10 @@ document.addEventListener('click', function(e){
         extra: [],
         deberes: ''
       },
-      fecha: (fFecha && fFecha.value) || hoyISO(),
+      fecha: fechaPedida(),
       nota: ''
     });
+    pide = null;
     pintaFicha();
     guarda();
     return;
@@ -1057,9 +1084,10 @@ document.addEventListener('click', function(e){
         extra: [],
         deberes: ''
       },
-      fecha: (fFecha && fFecha.value) || hoyISO(),
+      fecha: fechaPedida(),
       nota: ''
     });
+    pide = null;
     pintaFicha();
     guarda();
     return;
@@ -1091,6 +1119,10 @@ document.addEventListener('click', function(e){
 // la fecha, la nota y los datos del alumno se guardan al salir del campo,
 // no en cada tecla
 document.addEventListener('keydown', function(e){
+  if(e.target && e.target.id === 'fi-pide-fecha'){
+    if(e.key === 'Enter'){ e.preventDefault(); const b = e.target.closest('.fi-pide').querySelector('[data-anade],[data-repaso],[data-lectura]'); if(b) b.click(); return; }
+    if(e.key === 'Escape'){ pide = null; pintaFicha(); return; }
+  }
   if(e.key === 'Escape' && ficha && ficha.style.display === 'block'){
     ficha.style.display = 'none'; emailAbierto = null;
   }

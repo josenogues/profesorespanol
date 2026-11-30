@@ -138,8 +138,18 @@ with sync_playwright() as p:
     pg.fill("#ficha-busca", "350")
     comprueba(pg.locator("#ficha-lista .fi-row").count() == 1, "se busca en la lista por número")
     pg.fill("#ficha-busca", "")
-    pg.fill("#ficha-fecha", mas(3))
-    pg.locator('[data-anade="sobre-ti"]').click(); pg.wait_for_timeout(900)
+    comprueba(pg.locator("#ficha-fecha").count() == 0, "ya no hay fecha arriba: se pregunta al añadir")
+    pg.locator('[data-pide="clase"][data-id="sobre-ti"]').click(); pg.wait_for_timeout(300)
+    comprueba(pg.locator("#fi-pide-fecha").input_value() == HOY and
+              pg.evaluate("document.activeElement.id") == "fi-pide-fecha",
+              "al pulsar «Añadir» pregunta el día, con hoy ya puesto")
+    comprueba(pg.evaluate("window.__DB['anna@x.com'].clases.length") == antes, "y todavía no guarda nada")
+    pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+    comprueba(pg.locator("#fi-pide-fecha").count() == 0 and pg.locator("#ficha").is_visible(),
+              "Esc cancela la pregunta sin cerrar la ficha")
+    pg.locator('[data-pide="clase"][data-id="sobre-ti"]').click(); pg.wait_for_timeout(300)
+    pg.fill("#fi-pide-fecha", mas(3))
+    pg.locator('.fi-pide [data-anade="sobre-ti"]').click(); pg.wait_for_timeout(900)
     guardadas = pg.evaluate("window.__DB['anna@x.com'].clases.map(c => c.id || 'rapida')")
     comprueba(len(guardadas) == antes + 1 and "sobre-ti" in guardadas,
               "la clase se guarda en su ficha de verdad (%s)" % guardadas)
@@ -330,7 +340,7 @@ with sync_playwright() as p:
     pg.select_option("#ficha-orden", "fecha-desc"); pg.wait_for_timeout(300)
     pg.locator('[data-fdver="todo"]').click(); pg.wait_for_timeout(300)
     comprueba(fechas() == [mas(4), mas(-2), mas(-7)] and
-              pg.locator("#ficha-lista .fi-row").nth(3).locator("[data-anade]").count() == 1,
+              pg.locator("#ficha-lista .fi-row").nth(3).locator(".fi-anade").count() == 1,
               "con «Todo», lo dado va arriba por fecha y detrás lo que falta por dar")
 
     print("\n═══ la ficha compacta ═══")
@@ -380,8 +390,8 @@ with sync_playwright() as p:
     ya = "#ficha-lista .fi-row.ya[data-clase]"
     con = pg.locator(ya).count()
     comprueba(con == 2, "las dos del catálogo que ya tiene llevan ✓ (%d)" % con)
-    comprueba(pg.locator('[data-anade="sobre-ti"]').count() == 1 and
-              pg.locator(ya + " [data-anade]").count() == 0,
+    comprueba(pg.locator('[data-pide="clase"][data-id="sobre-ti"]').count() == 1 and
+              pg.locator(ya + " .fi-anade").count() == 0,
               "y las que no tiene llevan su botón «Añadir», las que sí no")
     comprueba(all("✓" in n.inner_text() for n in pg.locator(ya + " .cat-num").all()),
               "el ✓ va delante del número de las que ya tiene, donde se ve al recorrer la lista")
