@@ -223,11 +223,17 @@ bueno; lo pequeño y claro, hacerlo.
   dirección en la que esté el alumno. **Ojo:** Cloudflare sirve las páginas
   sin «.html» (`clase-motor-it`): todo lo que lea el idioma de la dirección
   tiene que aceptar las dos formas (se arregló el 23 nov: el botón de idioma
-  no cambiaba de página). **Pendiente** (la lleva «Web», con
-  calma y sin prisa): avisar a los alumnos por WhatsApp, pasar el repositorio
-  a privado (ojo: Cloudflare publica todo lo que está en git, incluidos
-  `CLAUDE.md` y `herramientas/`) y dejar la dirección vieja reenviando a la
-  nueva; antes de privatizar hay que comprobar cómo quedaría ese reenvío.
+  no cambiaba de página). Alumnos avisados por WhatsApp
+  (José, nov 2026) y, desde el 1 dic, **cada página abierta en github.io
+  salta a la misma en hablaconjose.com** (una línea al principio del `<head>`
+  de todas las páginas; las nuevas tienen que llevarla). **Pendiente** (la
+  lleva «Web», sin prisa): cuando Cloudflare muestre que entran por la nueva,
+  apagar GitHub Pages y pasar el repositorio a privado (al privatizar, la
+  dirección vieja deja de responder y el reenvío con ella; **no borrar el
+  repositorio**: Cloudflare publica desde él, incluidos `CLAUDE.md` y
+  `herramientas/`).
+- **Visitas**: Cloudflare Web Analytics (sin cookies), activo desde el 20 nov
+  y contado en «Privacidad». El gráfico del dominio cuenta también robots.
 
 ## Cómo se reparte el trabajo (noviembre 2026)
 José llegó a tener 9 conversaciones abiertas a la vez y se pisaban. Ahora son
