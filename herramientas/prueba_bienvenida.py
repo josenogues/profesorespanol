@@ -148,10 +148,12 @@ with sync_playwright() as p:
     comprueba(pg.evaluate("document.documentElement.classList.contains('bv-vivo')"), "con pantalla de sobra, el bloc pasa las hojas")
     comprueba(pg.locator('#reservar img[src$="lucia.svg"]').count() == 1 and pg.locator('#reservar img[src$="javi.svg"]').count() == 1,
               "el cierre lleva a Lucía y Javi")
-    comprueba("18" in pg.locator("#reservar .bv-precio").inner_text() and "15" in pg.locator("#reservar .bv-precio").inner_text() and "18" in pg.locator("#reservar .bv-precio-sub").inner_text()
-              and "25" not in pg.locator("#reservar").inner_text() and pg.locator("#reservar .bv-pago li").count() == 3
-              and "14,50" in pg.locator("#reservar .bv-grupo").inner_text() and pg.locator("#reservar .bv-grupo li").count() == 4 and "sin pagar" not in pg.locator("#reservar").inner_text(),
-              "el cierre dice el precio (18 € o 15 £ la clase, el grupo a 14,50 € o 12 £; la primera abre la web para siempre) y que se paga al reservar")
+    comprueba("per sempre" in pg.locator("#reservar .bv-precio").inner_text()
+              and pg.locator("#reservar .bv-pago li").count() == 4 and pg.locator("#reservar .bv-plan").count() == 2
+              and "18" in pg.locator("#reservar .bv-plan-ind").inner_text() and "15" in pg.locator("#reservar .bv-plan-ind").inner_text()
+              and "14,50" in pg.locator("#reservar .bv-plan-gru").inner_text().replace("\xa0"," ") and "25" not in pg.locator("#reservar").inner_text()
+              and "paghi" not in pg.locator("#reservar").inner_text(),
+              "el cierre: la primera abre la web para siempre, cuatro pasos sin «pagas» y dos planes iguales (18 € / 15 £ y 14,50 € / 12 £)")
     comprueba(pg.locator(".bv-paso .bv-nota").count() == 3 and pg.locator(".bv-marco > .bv-posit").count() == 5
               and pg.locator(".bv-separa .bv-lema").count() == 3 and pg.locator(".bv-tapa .bv-tapa-logo").count() == 1,
               "lo escrito a mano: tres notas, cinco pósits pegados a su pantalla, una frase por separador y el logo en la tapa")

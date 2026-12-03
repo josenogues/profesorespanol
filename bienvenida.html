@@ -388,18 +388,24 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 [data-theme="dark"] .bv-fin-cta h2{color:#b3a9ff}
 .bv-fin-cta p{margin:0 auto 28px;font-size:19px;line-height:1.5;color:var(--text-secondary);max-width:40ch}
 .bv-fin-cta .bv-botones{justify-content:center}
-.bv-precio{margin:6px auto 6px!important;font-size:23px!important;line-height:1.4!important;color:var(--text)!important;font-weight:700;max-width:26ch!important}
+.bv-precio{margin:6px auto 22px!important;font-size:23px!important;line-height:1.4!important;color:var(--text)!important;font-weight:700;max-width:26ch!important}
 .bv-precio mark.bv-m{font:700 1.7em/1 'Caveat',cursive;background:none;color:var(--c-ejer-d);padding:0 .05em;white-space:nowrap}
 [data-theme="dark"] .bv-precio mark.bv-m{color:var(--gold)}
-.bv-grupo{max-width:470px;margin:44px auto 0;padding:24px 28px 26px;text-align:left;background:var(--card-bg);border:1px solid var(--border);border-radius:6px}
-.bv-grupo h3{margin:0 0 12px;font:800 21px/1.25 var(--font-head);color:var(--text)}
-.bv-grupo ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px}
-.bv-grupo li{position:relative;padding-left:20px;font-size:16.5px;line-height:1.45;color:var(--text-secondary)}
-.bv-grupo li::before{content:"";position:absolute;left:3px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--c-clases)}
-.bv-btn-grupo{background:transparent;color:var(--c-clases-d);border:2px solid var(--c-clases)}
-.bv-btn-grupo:hover{background:var(--c-clases-t)}
-[data-theme="dark"] .bv-btn-grupo{color:#cfc9ff;border-color:#8f84ff}
-[data-theme="dark"] .bv-btn-grupo:hover{background:#2a2850}
+.bv-navidad{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:0 auto 26px;padding:14px 24px 13px;background:#ffe46b;color:#2b2716;border-radius:3px;transform:rotate(-2.5deg);box-shadow:0 10px 22px rgba(20,18,10,.18),0 2px 4px rgba(20,18,10,.12)}
+.bv-navidad[hidden]{display:none}
+.bv-nav-t{font:700 27px/1.1 'Caveat',cursive}
+.bv-nav-cod{font:800 21px/1.2 var(--font-head);letter-spacing:.08em;padding:3px 10px;border:2px dashed #2b2716;border-radius:4px;margin:6px 0 3px;user-select:all}
+.bv-nav-s{font:600 13.5px var(--font-body);color:#5a5131}
+.bv-planes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px -110px 0;text-align:left}
+.bv-plan{display:flex;flex-direction:column;padding:24px 24px 26px;background:var(--card-bg);border:1px solid var(--border);border-radius:6px}
+.bv-plan h3{margin:0 0 4px;font:800 21px/1.25 var(--font-head);color:var(--text)}
+.bv-fin-cta .bv-plan-precio{margin:0 0 14px;max-width:none;font:700 34px/1.1 'Caveat',cursive;color:var(--c-ejer-d);white-space:nowrap}
+[data-theme="dark"] .bv-fin-cta .bv-plan-precio{color:var(--gold)}
+.bv-plan-precio small{font:600 15px var(--font-body);color:var(--muted)}
+.bv-plan ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px;flex:1;align-content:start}
+.bv-plan li{position:relative;padding-left:20px;font-size:16px;line-height:1.45;color:var(--text-secondary)}
+.bv-plan li::before{content:"";position:absolute;left:3px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--c-clases)}
+.bv-plan .bv-btn{justify-content:center}
 .bv-precio-sub{margin:0 auto 24px!important;font-size:18px!important;color:var(--muted)!important}
 .bv-pago{list-style:none;counter-reset:paso;margin:0 auto 30px;padding:0;display:grid;gap:10px;text-align:left;max-width:380px}
 .bv-pago li{counter-increment:paso;display:grid;grid-template-columns:34px 1fr;align-items:center;font-size:16.5px;color:var(--text-secondary)}
@@ -466,6 +472,7 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
   .bv-gratis .bv-globo{display:none}
   .bv-fin-cta{padding:110px 0 0;margin:64px auto 56px}
   .bv-fin-cta h2{font-size:58px}
+  .bv-planes{grid-template-columns:1fr;margin:8px 0 0}
   .bv-pj{width:84px;top:0}
   .bv-pj-lucia{left:16%}
   .bv-pj-javi{right:16%;top:10px}
@@ -728,28 +735,41 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <img class="bv-pj bv-pj-lucia" src="bienvenida/lucia.svg" alt="" width="148" height="144">
 <img class="bv-pj bv-pj-javi" src="bienvenida/javi.svg" alt="" width="152" height="148">
 <h2 class="bv-mano i18n" data-es="¿Empezamos?" data-it="Cominciamo?" data-en="Shall we start?">¿Empezamos?</h2>
-<p class="i18n bv-precio" data-html data-es="Desbloquea todo el contenido con tu primera clase, por &lt;mark class=&quot;bv-m&quot;&gt;18&#160;€&lt;/mark&gt;&#160;o&#160;&lt;mark class=&quot;bv-m&quot;&gt;15&#160;£&lt;/mark&gt;." data-it="Sblocca tutti i contenuti con la tua prima lezione, a &lt;mark class=&quot;bv-m&quot;&gt;18&#160;€&lt;/mark&gt;&#160;o&#160;&lt;mark class=&quot;bv-m&quot;&gt;15&#160;£&lt;/mark&gt;." data-en="Unlock all the content with your first lesson, for &lt;mark class=&quot;bv-m&quot;&gt;€18&lt;/mark&gt;&#160;or&#160;&lt;mark class=&quot;bv-m&quot;&gt;£15&lt;/mark&gt;.">Desbloquea todo el contenido con tu primera clase, por <mark class="bv-m">18&#160;€</mark>&#160;o&#160;<mark class="bv-m">15&#160;£</mark>.</p>
-<p class="i18n bv-precio-sub" data-es="La web queda abierta para siempre. ¿Más clases? 18 € o 15 £ cada una." data-it="Il sito resta aperto per sempre. Altre lezioni? 18 € o 15 £ l’una." data-en="The website stays open for good. More lessons? €18 or £15 each.">La web queda abierta para siempre. ¿Más clases? 18 € o 15 £ cada una.</p>
+<p class="i18n bv-precio" data-es="Con tu primera clase desbloqueas todo el contenido, para siempre." data-it="Con la tua prima lezione sblocchi tutti i contenuti, per sempre." data-en="Your first lesson unlocks all the content, for good.">Con tu primera clase desbloqueas todo el contenido, para siempre.</p>
 <ol class="bv-pago">
-<li><span class="i18n" data-es="Eliges día y hora en mi calendario y pagas al reservar." data-it="Scegli giorno e ora nel mio calendario e paghi quando prenoti." data-en="Pick a day and time in my calendar and pay when you book.">Eliges día y hora en mi calendario y pagas al reservar.</span></li>
-<li><span class="i18n" data-es="Damos la clase por videollamada." data-it="Facciamo lezione in videochiamata." data-en="We have the lesson on a video call.">Damos la clase por videollamada.</span></li>
-<li><span class="i18n" data-es="Al terminar, te abro tu sección de la web." data-it="Alla fine, ti apro la tua sezione del sito." data-en="Afterwards, I open your section of the website.">Al terminar, te abro tu sección de la web.</span></li>
+<li class="i18n" data-es="Reserva en mi calendario con uno de los botones de abajo." data-it="Prenota nel mio calendario con uno dei pulsanti qui sotto." data-en="Book in my calendar with one of the buttons below.">Reserva en mi calendario con uno de los botones de abajo.</li>
+<li class="i18n" data-es="Damos la primera clase, la de bienvenida." data-it="Facciamo la prima lezione, quella di benvenuto." data-en="We have the first lesson, the welcome one.">Damos la primera clase, la de bienvenida.</li>
+<li class="i18n" data-es="Te enseño la web." data-it="Ti mostro il sito." data-en="I show you the website.">Te enseño la web.</li>
+<li class="i18n" data-es="Sigues practicando a tu ritmo. ¿Más clases? Vuelve al paso 1, sin permanencia." data-it="Continui a esercitarti al tuo ritmo. Altre lezioni? Torna al passo 1, senza vincoli." data-en="You keep practising at your own pace. More lessons? Back to step 1, no commitment.">Sigues practicando a tu ritmo. ¿Más clases? Vuelve al paso 1, sin permanencia.</li>
 </ol>
-<div class="bv-botones">
-<div class="bv-cta-opcion">
-<a class="bv-btn bv-btn-oro" href="https://tidycal.com/josenogues" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Reserva tu primera clase" data-it="Prenota la tua prima lezione" data-en="Book your first lesson">Reserva tu primera clase</span></a>
-<span class="bv-donde i18n" data-es="Eliges día y hora en mi calendario" data-it="Scegli giorno e ora nel mio calendario" data-en="Pick a day and time in my calendar">Eliges día y hora en mi calendario</span>
+<div class="bv-navidad" role="note">
+<span class="i18n bv-nav-t" data-es="¡Navidad! −50&#160;% en tu primera clase" data-it="Natale! −50&#160;% sulla tua prima lezione" data-en="Christmas! 50% off your first lesson">¡Navidad! −50&#160;% en tu primera clase</span>
+<b class="bv-nav-cod">NAVIDAD50</b>
+<span class="i18n bv-nav-s" data-es="Solo en diciembre. Escribe el código al reservar." data-it="Solo a dicembre. Inserisci il codice quando prenoti." data-en="December only. Enter the code when you book.">Solo en diciembre. Escribe el código al reservar.</span>
 </div>
-</div>
-<div class="bv-grupo">
-<h3 class="i18n" data-es="¿Y en grupo?" data-it="E in gruppo?" data-en="What about a group?">¿Y en grupo?</h3>
+<script>/* el descuento de Navidad (NAVIDAD50) vale solo en diciembre de 2026: desde el 1 de enero se esconde solo */
+(function(){var n=document.querySelector('.bv-navidad');if(n&&Date.now()>=Date.UTC(2026,11,31,23,0))n.hidden=true;})();</script>
+<div class="bv-planes">
+<div class="bv-plan bv-plan-ind">
+<h3 class="i18n" data-es="Clase individual" data-it="Lezione individuale" data-en="One-to-one lesson">Clase individual</h3>
+<p class="bv-plan-precio"><span class="i18n" data-es="18 € / 15 £" data-it="18 € / 15 £" data-en="€18 / £15">18 € / 15 £</span></p>
 <ul>
-<li class="i18n" data-es="Hasta 4 personas, una hora, por videollamada: 14,50 € o 12 £ cada uno." data-it="Fino a 4 persone, un’ora, in videochiamata: 14,50 € o 12 £ a testa." data-en="Up to 4 people, one hour, on a video call: €14.50 or £12 each.">Hasta 4 personas, una hora, por videollamada: 14,50 € o 12 £ cada uno.</li>
-<li class="i18n" data-es="Hablas casi todo el rato: en parejas, por turnos y con papeles." data-it="Parli quasi sempre tu: in coppia, a turni e con dei ruoli." data-en="You talk most of the time: in pairs, taking turns and role-playing.">Hablas casi todo el rato: en parejas, por turnos y con papeles.</li>
-<li class="i18n" data-es="La primera clase en grupo también te abre la web para siempre." data-it="Anche la prima lezione di gruppo ti apre il sito per sempre." data-en="Your first group lesson also opens the website for good.">La primera clase en grupo también te abre la web para siempre.</li>
-<li class="i18n" data-es="Si al final no se apunta nadie más, la cancelo y te devuelvo el dinero." data-it="Se alla fine non si iscrive nessun altro, la annullo e ti restituisco i soldi." data-en="If nobody else signs up, I cancel it and give you your money back.">Si al final no se apunta nadie más, la cancelo y te devuelvo el dinero.</li>
+<li class="i18n" data-es="50 minutos, por videollamada." data-it="50 minuti, in videochiamata." data-en="50 minutes, on a video call.">50 minutos, por videollamada.</li>
+<li class="i18n" data-es="Solo tú y yo: la clase se adapta a ti." data-it="Solo io e te: la lezione si adatta a te." data-en="Just you and me: the lesson fits you.">Solo tú y yo: la clase se adapta a ti.</li>
+<li class="i18n" data-es="Conversación, gramática o español para el trabajo: tú eliges." data-it="Conversazione, grammatica o spagnolo per il lavoro: scegli tu." data-en="Conversation, grammar or Spanish for work: you choose.">Conversación, gramática o español para el trabajo: tú eliges.</li>
 </ul>
-<a class="bv-btn bv-btn-grupo" href="https://tidycal.com/josenogues" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Reserva en grupo" data-it="Prenota in gruppo" data-en="Book a group lesson">Reserva en grupo</span></a>
+<a class="bv-btn bv-btn-oro" href="https://tidycal.com/josenogues" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Clase individual" data-it="Lezione individuale" data-en="One-to-one lesson">Clase individual</span></a>
+</div>
+<div class="bv-plan bv-plan-gru">
+<h3 class="i18n" data-es="Clase grupal" data-it="Lezione di gruppo" data-en="Group lesson">Clase grupal</h3>
+<p class="bv-plan-precio"><span class="i18n" data-es="14,50 € / 12 £" data-it="14,50 € / 12 £" data-en="€14.50 / £12">14,50 € / 12 £</span> <small class="i18n" data-es="por persona" data-it="a persona" data-en="per person">por persona</small></p>
+<ul>
+<li class="i18n" data-es="Una hora, hasta 4 personas, por videollamada." data-it="Un’ora, fino a 4 persone, in videochiamata." data-en="One hour, up to 4 people, on a video call.">Una hora, hasta 4 personas, por videollamada.</li>
+<li class="i18n" data-es="Hablas casi todo el rato: en parejas, por turnos y con papeles." data-it="Parli quasi sempre tu: in coppia, a turni e con dei ruoli." data-en="You talk most of the time: in pairs, taking turns and role-playing.">Hablas casi todo el rato: en parejas, por turnos y con papeles.</li>
+<li class="i18n" data-es="Si no se apunta nadie más, la cancelo y te devuelvo el dinero." data-it="Se non si iscrive nessun altro, la annullo e ti restituisco i soldi." data-en="If nobody else signs up, I cancel it and give you your money back.">Si no se apunta nadie más, la cancelo y te devuelvo el dinero.</li>
+</ul>
+<a class="bv-btn bv-btn-oro" href="https://tidycal.com/josenogues" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Clase grupal" data-it="Lezione di gruppo" data-en="Group lesson">Clase grupal</span></a>
+</div>
 </div>
 <p class="bv-ya"><span class="i18n" data-es="¿Ya eres alumno?" data-it="Sei già studente?" data-en="Already a student?">¿Ya eres alumno?</span> <a href="index.html?entrar"><span class="i18n" data-es="Entra en tu cuaderno" data-it="Entra nel tuo quaderno" data-en="Go to your notebook">Entra en tu cuaderno</span> →</a></p>
 </section>

@@ -157,14 +157,21 @@ bueno; lo pequeño y claro, hacerlo.
 - **«¡Pruébalo gratis!»** en el cuadro violeta con degradado y globos, a dos
   columnas (texto y botones a la izquierda, la pantalla a la derecha, sin
   aire de más): la 540 y su lectura, abiertas sin entrar.
-- El cierre **«¿Empezamos?»**: estrecho, **sin fondo**, con el **precio**
-  lo primero: **18 € o 15 £ por clase (las libras, desde el 3 dic 2026), y la primera desbloquea todo el contenido
-  para siempre** («Desbloquea todo el contenido con tu primera clase, por
-  18 € o 15 £. La web queda abierta para siempre. ¿Más clases? 18 € o 15 £ cada una.»; José
-  descartó los 25 € de entrada). Debajo, el **grupo** (1 h, hasta 4: 14,50 € o 12 £ cada uno). Cómo se paga
-  (3 dic 2026, TidyCal con Stripe): eliges día y hora y pagas al reservar,
-  damos la clase y te abro tu sección. Los alumnos con precio antiguo, con
-  un cupón de TidyCal. Con **Lucía y Javi**
+- El cierre **«¿Empezamos?»** (rehecho el 3 dic 2026, ideas de José): estrecho,
+  **sin fondo**. Arriba, «Con tu primera clase desbloqueas todo el contenido,
+  para siempre» (sin repetir que las siguientes cuestan lo mismo). Cuatro
+  pasos, **sin decir «pagas»** (le sonaba agresivo): reserva con los botones
+  de abajo · la primera clase, la de bienvenida · te enseño la web · sigues a
+  tu ritmo y, para más clases, vuelve al paso 1, sin permanencia. Debajo,
+  **dos tarjetas iguales**: «Clase individual» (18 € / 15 £, 50 min) y «Clase
+  grupal» (14,50 € / 12 £ por persona, 1 h, hasta 4; si no se apunta nadie
+  más, se cancela y se devuelve el dinero), con los precios escritos así,
+  con barra, y cada una con su botón dorado de TidyCal con su nombre. La
+  primera clase en grupo también abre la web. Se cobra al reservar (TidyCal
+  con Stripe); los alumnos con precio antiguo, con un cupón. **Pósit
+  amarillo de Navidad**: −50 % en la primera clase con el código
+  NAVIDAD50, solo en diciembre de 2026 (se esconde solo el 1 de enero).
+  Con **Lucía y Javi**
   contentos (los bocadillos con cara de los vídeos, sacados de
   `estudio-profesorespanol/src/personajes.tsx`: `bienvenida/lucia.svg` y
   `javi.svg`).
