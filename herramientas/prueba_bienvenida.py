@@ -200,6 +200,14 @@ with sync_playwright() as p:
     pg.evaluate(GESTO, [-x for x in INERCIA]); seguidas.append(pg.evaluate(ARRIBA))
     pg.evaluate(GESTO, [3, 5, 6, 4, 2, 1]); seguidas.append(pg.evaluate(ARRIBA))
     comprueba(seguidas == [3, 4, 5, 4, 4], "trackpad: cada gesto, una hoja; un roce, ninguna (%s)" % seguidas)
+    # trackpad de Mac: gestos seguidos, el nuevo empieza con la inercia del anterior aún viva
+    sube = [2, 5, 10, 18, 28, 36, 40, 38]; cae = []; v = 36.0
+    while v > 0.6:
+        v *= 0.93; cae.append(max(1, round(v)))
+    g = sube + cae + [1] * 25
+    antes_ = pg.evaluate(ARRIBA)
+    pg.evaluate(GESTO, g[:25] * 3 + g[25:])
+    comprueba(pg.evaluate(ARRIBA) == antes_ + 3, "trackpad de Mac: tres gestos seguidos, tres hojas (%s → %s)" % (antes_, pg.evaluate(ARRIBA)))
     # al subir, vuelven
     pg.evaluate("y => scrollTo({top: y, behavior: 'instant'})", pg.evaluate(PARADA, 3)); pg.wait_for_timeout(1500)
     comprueba(pg.evaluate(ESTADO) == "ppp" + "a" + "-" * 9 and pg.evaluate(ARRIBA) == 3, "al subir, las hojas vuelven")

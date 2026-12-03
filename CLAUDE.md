@@ -123,7 +123,9 @@ bueno; lo pequeño y claro, hacerlo.
   bloc se queda quieto y las hojas se levantan por encima de la espiral (al
   subir, vuelven); también pasan pulsando en la hoja. Con la **rueda o el trackpad**, cada
   gesto pasa **una sola hoja** (3 dic 2026: a veces pasaban dos y a veces
-  costaba mucho; la inercia del trackpad no cuenta) y todas las hojas piden
+  costaba mucho; la inercia del trackpad no cuenta, pero un gesto nuevo
+  encima de la inercia sí: con el trackpad del MacBook había que deslizar
+  muchas veces) y todas las hojas piden
   el mismo recorrido. **Solo se ve una hoja**
   y solo se mueve su pantalla. **Sin números en las pantallas** (solo junto
   al texto). **Zoom solo en 1, 2 y 4**, y va **dentro del vídeo** (hecho por
