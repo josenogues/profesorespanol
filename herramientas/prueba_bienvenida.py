@@ -148,9 +148,9 @@ with sync_playwright() as p:
     comprueba(pg.evaluate("document.documentElement.classList.contains('bv-vivo')"), "con pantalla de sobra, el bloc pasa las hojas")
     comprueba(pg.locator('#reservar img[src$="lucia.svg"]').count() == 1 and pg.locator('#reservar img[src$="javi.svg"]').count() == 1,
               "el cierre lleva a Lucía y Javi")
-    comprueba("18" in pg.locator("#reservar .bv-precio").inner_text() and "18" in pg.locator("#reservar .bv-precio-sub").inner_text()
+    comprueba("18" in pg.locator("#reservar .bv-precio").inner_text() and "15" in pg.locator("#reservar .bv-precio").inner_text() and "18" in pg.locator("#reservar .bv-precio-sub").inner_text()
               and "25" not in pg.locator("#reservar").inner_text() and pg.locator("#reservar .bv-pago li").count() == 3,
-              "el cierre dice el precio (18 € la clase; la primera abre la web para siempre) y cómo se paga")
+              "el cierre dice el precio (18 € o 15 £ la clase; la primera abre la web para siempre) y cómo se paga")
     comprueba(pg.locator(".bv-paso .bv-nota").count() == 3 and pg.locator(".bv-marco > .bv-posit").count() == 5
               and pg.locator(".bv-separa .bv-lema").count() == 3 and pg.locator(".bv-tapa .bv-tapa-logo").count() == 1,
               "lo escrito a mano: tres notas, cinco pósits pegados a su pantalla, una frase por separador y el logo en la tapa")

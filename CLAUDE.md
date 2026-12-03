@@ -158,9 +158,9 @@ bueno; lo pequeño y claro, hacerlo.
   columnas (texto y botones a la izquierda, la pantalla a la derecha, sin
   aire de más): la 540 y su lectura, abiertas sin entrar.
 - El cierre **«¿Empezamos?»**: estrecho, **sin fondo**, con el **precio**
-  lo primero: **18 € por clase, y la primera desbloquea todo el contenido
+  lo primero: **18 € o 15 £ por clase (las libras, desde el 3 dic 2026), y la primera desbloquea todo el contenido
   para siempre** («Desbloquea todo el contenido con tu primera clase, por
-  18 €. La web queda abierta para siempre. ¿Más clases? 18 € cada una.»; José
+  18 € o 15 £. La web queda abierta para siempre. ¿Más clases? 18 € o 15 £ cada una.»; José
   descartó los 25 € de entrada). Cómo se paga: reservas sin pagar, damos la clase y te abro tu sección, y
   al terminar me pagas (las siguientes, como se acuerde). Con **Lucía y Javi**
   contentos (los bocadillos con cara de los vídeos, sacados de
