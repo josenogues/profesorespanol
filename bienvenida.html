@@ -966,23 +966,26 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
   }, {passive: true});
 
   // con la rueda o el trackpad, un gesto pasa UNA hoja (José: a veces pasaban dos
-  // seguidas y a veces había que bajar mucho). La inercia del trackpad no cuenta:
-  // hasta que la rueda no se para un momento, no se pasa otra.
-  var acumula = null, quietoHasta = 0, ultimaRueda = 0;
+  // seguidas y a veces había que bajar mucho). Tras pasar una, la inercia del
+  // trackpad (golpes cada vez más flojos) no cuenta; un gesto nuevo se nota
+  // porque se para un momento o porque vuelve a empujar más fuerte.
+  var acumula = null, quietoHasta = 0, ultimaRueda = 0, antes = 0, aflojo = true;
   addEventListener('wheel', function(e){
-    var ahora = Date.now(), seguida = ahora - ultimaRueda < 160;
-    ultimaRueda = ahora;   // también fuera del bloc: si se entra con inercia, esa no pasa hojas
+    var ahora = Date.now(), d = Math.abs(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY);
+    if(d < antes) aflojo = true;   // ya está frenando: lo que vuelva a subir es otro empujón
+    var nuevo = ahora - ultimaRueda > 160 || (aflojo && d >= 6 && d > antes * 1.25 + 2);
+    ultimaRueda = ahora; antes = d;
     if(!vivo() || toque() || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
     var r = pista.getBoundingClientRect();
     if(r.top > 1 || r.bottom < innerHeight - 1) return;           // el bloc no está fijo en pantalla
     var baja = e.deltaY > 0;
     if(baja ? actual >= hojas.length - 1 : actual <= 0) return;    // en la primera o la última, la página sigue
     e.preventDefault();
-    if(ahora < quietoHasta || (seguida && acumula === null)) { if(seguida) quietoHasta = Math.max(quietoHasta, ahora + 120); return; }
-    if(acumula === null) acumula = 0;
-    acumula += e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
-    if(Math.abs(acumula) < 30) return;
-    acumula = null; quietoHasta = ahora + 520;
+    if(ahora < quietoHasta) return;                                // la hoja aún se está pasando
+    if(acumula === null){ if(!nuevo) return; acumula = 0; }        // inercia del gesto de antes
+    acumula += d;
+    if(acumula < 24) return;
+    acumula = null; quietoHasta = ahora + 280; aflojo = false;
     vaA(actual + (baja ? 1 : -1));
   }, {passive: false});
 
