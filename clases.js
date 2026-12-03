@@ -531,6 +531,27 @@ window.JN_CLASES = [
                 'hablé', 'he hablado', 'hablaba']
   },
   {
+    // Los tres pasados aplicados a algo que se cuenta con ganas: un partido.
+    // Hoy (la entrevista al acabar) con «he visto», al día siguiente con
+    // «vi»; el imperfecto para la escena y el indefinido para las jugadas.
+    num: 445,
+    id: 'barca',
+    temas: ['indicativo', 'deportes'],
+    continua: 'tres-pasados',
+    pagina: 'clase-barca',
+    nivel: 'A2–B1',
+    perfil: 'cualquiera',
+    pistas: ['en'],
+    titulo: {
+      es: 'El partido del Barça, contado en pasado',
+      it: 'La partita del Barça, raccontata al passato',
+      en: 'The Barça match, told in the past'
+    },
+    etiquetas: ['fútbol', 'partido', 'he visto', 'vi al Barça', 'jugué', 'marqué',
+                'regatear', 'pasar', 'tirar', 'entrenar', 'apoyar', 'cantar',
+                'hizo una parada', 'fue penalti', 'íbamos perdiendo', 'remontada']
+  },
+  {
     num: 450,
     id: 'seis-formas',
     temas: ['perifrasis', 'gerundio'],

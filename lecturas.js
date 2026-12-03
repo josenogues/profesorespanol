@@ -536,6 +536,80 @@ window.JN_LECTURAS = [
       it: 'Ora sei tu a cercare un coinquilino. Scrivi otto domande per lui o per lei, solo con il verbo (¿Fumas?, ¿Dónde trabajas?…). Poi rispondi tu a quattro, in negativo, con no, nada, nadie, nunca o tampoco.',
       en: 'Now you’re the one looking for a flatmate. Write eight questions for them without “do”, just the verb (¿Fumas?, ¿Dónde trabajas?…). Then answer four of them yourself, in the negative, with no, nada, nadie, nunca or tampoco.'
     }
+  },
+  {
+    clase: 'barca',
+    titulo: '¡Remontamos!',
+    parrafos: [
+      'Ayer fui al Camp Nou con mi hermano Marc. Él es [[socio|socio]] del Barça desde hace veinte años y normalmente va al fútbol con su mujer, pero ayer ella trabajaba y me invitó a mí.',
+      'Jugábamos contra el Sevilla. Hacía frío, llovía un poco y el estadio estaba lleno. Antes del partido, toda la afición cantó el himno del Barça. Yo no me sé la letra, así que solo [[moví los labios|labios]].',
+      'La primera parte fue un desastre. El Barça no jugaba bien: los jugadores no se pasaban el balón y nadie tiraba a puerta. En el minuto treinta, un delantero del Sevilla regateó a dos defensas y marcó. Cero a uno. El estadio [[se quedó en silencio|silencio]].',
+      'En la segunda parte, todo cambió. En el minuto sesenta, el 10 recibió el balón en la [[banda|banda]], regateó a un defensa y le dio un pase perfecto al 9. El 9 tiró [[de cabeza|cabeza]]… y el portero hizo una parada increíble. Marc [[se puso de pie|pie]] y gritó: «¡No puede ser!».',
+      'Quedaban cinco minutos y seguíamos perdiendo. Entonces un defensa del Sevilla tocó el balón con la mano dentro del [[área|area]]. ¡Fue penalti! El árbitro pitó y el 9 no falló: uno a uno. Y en el último minuto, cuando mucha gente ya se iba a casa, el 10 chutó desde muy lejos y la metió por la [[escuadra|escuadra]]. ¡Dos a uno! Remontamos.',
+      'Al salir del estadio, vimos en el móvil la entrevista del capitán: «Hemos sufrido mucho, pero hemos merecido ganar. La afición nos ha apoyado hasta el final».',
+      'Esta mañana Marc me ha llamado a las ocho:',
+      '—¿Has visto los [[resúmenes|resumenes]]? ¡El gol del 10 sale en todas partes!',
+      'Le he dicho que no, que yo lo vi [[en directo|directo]] y [[con eso me basta|basta]]. Pero no es verdad: ya lo he visto cuatro veces.'
+    ],
+    glosario: {
+      socio:      { es: 'paga cada año al club y tiene su asiento en el estadio',
+                    it: 'socio, abbonato', en: 'a club member, a season-ticket holder' },
+      labios:     { es: 'abrí y cerré la boca, sin cantar de verdad',
+                    it: 'ho solo mosso le labbra', en: 'I just mouthed the words' },
+      silencio:   { es: 'nadie hablaba ni cantaba',
+                    it: 'è rimasto in silenzio', en: 'went quiet' },
+      banda:      { es: 'el lado del campo, junto a la línea',
+                    it: 'la fascia', en: 'the wing' },
+      cabeza:     { es: 'con la cabeza, no con el pie',
+                    it: 'di testa', en: 'a header' },
+      pie:        { es: 'se levantó del asiento',
+                    it: 'si è alzato in piedi', en: 'stood up' },
+      area:       { es: 'la zona grande delante de la portería',
+                    it: 'l’area di rigore', en: 'the penalty area' },
+      escuadra:   { es: 'la esquina de arriba de la portería',
+                    it: 'l’incrocio dei pali, il sette', en: 'the top corner' },
+      resumenes:  { es: 'los vídeos cortos con lo mejor del partido',
+                    it: 'gli highlights', en: 'the highlights' },
+      directo:    { es: 'en el momento en que pasó, no en un vídeo de después',
+                    it: 'dal vivo', en: 'live' },
+      basta:      { es: 'no necesito más',
+                    it: 'mi basta così', en: 'that’s enough for me' }
+    },
+    preguntas: [
+      { tipo: 'elige', p: '¿Con quién va normalmente Marc al fútbol?',
+        trad: { it: 'Con chi va di solito Marc allo stadio?', en: 'Who does Marc usually go to the football with?' },
+        opciones: ['Con su hermana', 'Con su mujer', 'El texto no lo dice'], ok: 'Con su mujer' },
+      { tipo: 'elige', p: '¿Por qué la narradora no cantó el himno?',
+        trad: { it: 'Perché la narratrice non ha cantato l’inno?', en: 'Why didn’t the narrator sing the anthem?' },
+        opciones: ['Porque hacía frío', 'Porque no se sabe la letra', 'Porque no es del Barça'],
+        ok: 'Porque no se sabe la letra' },
+      { tipo: 'escribe', p: 'Escribe la palabra, como en el texto: «En la primera parte, el Barça no ___ bien.» <i>(jugar)</i>',
+        trad: { it: 'Scrivi la parola, come nel testo: «Nel primo tempo il Barça non giocava bene.» (giocare)',
+                en: 'Write the word, as in the text: “In the first half, Barça weren’t playing well.” (to play)' },
+        ok: 'jugaba' },
+      { tipo: 'elige', p: '¿Qué pasó con el tiro de cabeza del 9?',
+        trad: { it: 'Cosa è successo con il colpo di testa del 9?', en: 'What happened to the 9’s header?' },
+        opciones: ['Fue gol', 'Lo paró el portero', 'Fue fuera'], ok: 'Lo paró el portero' },
+      { tipo: 'elige', p: '¿Quién marcó el gol del uno a uno?',
+        trad: { it: 'Chi ha segnato il gol dell’uno a uno?', en: 'Who scored the equaliser?' },
+        opciones: ['El 9, de penalti', 'El 10, desde muy lejos', 'Un defensa del Sevilla'], ok: 'El 9, de penalti' },
+      { tipo: 'escribe', p: 'Escribe la palabra, como en el texto: «En el último minuto, el 10 ___ desde muy lejos.» <i>(chutar)</i>',
+        trad: { it: 'Scrivi la parola, come nel testo: «All’ultimo minuto, il 10 ha tirato da lontanissimo.» (tirare)',
+                en: 'Write the word, as in the text: “In the last minute, the 10 shot from very far out.” (to shoot)' },
+        ok: 'chutó|chuto' },
+      { tipo: 'escribe', p: 'Escribe la palabra, como en el texto, en la entrevista del capitán: «Hemos sufrido mucho, pero hemos ___ ganar.» <i>(merecer)</i>',
+        trad: { it: 'Scrivi la parola, come nel testo, nell’intervista del capitano: «Abbiamo sofferto molto, ma abbiamo meritato di vincere.» (meritare)',
+                en: 'Write the word, as in the text, in the captain’s interview: “We suffered a lot, but we deserved to win.” (to deserve)' },
+        ok: 'merecido' },
+      { tipo: 'elige', p: '¿Ha visto la narradora el gol del 10 en vídeo?',
+        trad: { it: 'La narratrice ha visto il gol del 10 in video?', en: 'Has the narrator watched the 10’s goal on video?' },
+        opciones: ['No, solo lo vio en directo', 'Sí, cuatro veces', 'El texto no lo dice'], ok: 'Sí, cuatro veces' }
+    ],
+    escribir: {
+      es: '¿Cuál es el mejor partido que has visto? Cuéntamelo en seis u ocho frases: cómo era todo (<i>llovía</i>, <i>el estadio estaba lleno</i>, <i>íbamos perdiendo</i>…) y qué pasó (<i>marcó</i>, <i>paró</i>, <i>falló</i>…). Si no te gusta el fútbol, vale otro deporte.',
+      it: 'Qual è la partita più bella che hai visto? Raccontamela in sei-otto frasi: com’era tutto (llovía, el estadio estaba lleno, íbamos perdiendo…) e cosa è successo (marcó, paró, falló…). Se il calcio non ti piace, va bene un altro sport.',
+      en: 'What’s the best match you’ve ever seen? Tell me about it in six to eight sentences: what it was all like (llovía, el estadio estaba lleno, íbamos perdiendo…) and what happened (marcó, paró, falló…). If you don’t like football, any other sport will do.'
+    }
   }
 ];
 
