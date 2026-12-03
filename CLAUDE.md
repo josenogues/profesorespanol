@@ -161,8 +161,10 @@ bueno; lo pequeño y claro, hacerlo.
   lo primero: **18 € o 15 £ por clase (las libras, desde el 3 dic 2026), y la primera desbloquea todo el contenido
   para siempre** («Desbloquea todo el contenido con tu primera clase, por
   18 € o 15 £. La web queda abierta para siempre. ¿Más clases? 18 € o 15 £ cada una.»; José
-  descartó los 25 € de entrada). Cómo se paga: reservas sin pagar, damos la clase y te abro tu sección, y
-  al terminar me pagas (las siguientes, como se acuerde). Con **Lucía y Javi**
+  descartó los 25 € de entrada). Debajo, el **grupo** (1 h, hasta 4: 14,50 € o 12 £ cada uno). Cómo se paga
+  (3 dic 2026, TidyCal con Stripe): eliges día y hora y pagas al reservar,
+  damos la clase y te abro tu sección. Los alumnos con precio antiguo, con
+  un cupón de TidyCal. Con **Lucía y Javi**
   contentos (los bocadillos con cara de los vídeos, sacados de
   `estudio-profesorespanol/src/personajes.tsx`: `bienvenida/lucia.svg` y
   `javi.svg`).
