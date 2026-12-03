@@ -967,27 +967,37 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
   }, {passive: true});
 
   // con la rueda o el trackpad, un gesto pasa UNA hoja (José: a veces pasaban dos
-  // seguidas y a veces había que bajar mucho). Tras pasar una, la inercia del
-  // trackpad (golpes cada vez más flojos) no cuenta; un gesto nuevo se nota
-  // porque se para un momento o porque vuelve a empujar más fuerte.
-  var acumula = null, quietoHasta = 0, ultimaRueda = 0, antes = 0, aflojo = true;
+  // seguidas y a veces había que deslizar muchas veces en el MacBook). Tras pasar
+  // una hoja, la inercia del trackpad no cuenta: se espera a que los golpes (la
+  // media de los últimos cuatro, para que los tirones del dedo no engañen) bajen
+  // de su máximo y, si luego vuelven a subir claramente, es un gesto nuevo. Una
+  // pausa de más de 0,16 s también lo es (la rueda del ratón, muesca a muesca).
+  var acumula = null, quietoHasta = 0, ultimaRueda = 0, golpes = [], pico = 0, valle = Infinity, armado = true;
+  var meta = 0, metaHasta = 0;   // la hoja a la que se va (la página aún está bajando hacia ella)
   addEventListener('wheel', function(e){
     var ahora = Date.now(), d = Math.abs(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY);
-    if(d < antes) aflojo = true;   // ya está frenando: lo que vuelva a subir es otro empujón
-    var nuevo = ahora - ultimaRueda > 160 || (aflojo && d >= 6 && d > antes * 1.25 + 2);
-    ultimaRueda = ahora; antes = d;
+    if(ahora - ultimaRueda > 160){ golpes = []; armado = true; }
+    ultimaRueda = ahora;
+    golpes.push(d); if(golpes.length > 4) golpes.shift();
+    var m = golpes.reduce(function(a, b){ return a + b; }, 0) / golpes.length;
+    if(!armado){
+      pico = Math.max(pico, m);
+      if(golpes.length >= 4 && m < pico * 0.75) valle = Math.min(valle, m);            // ya está frenando
+      if(valle < Infinity && m > valle * 1.6 + 2 && m >= 5 && ahora >= quietoHasta){ armado = true; golpes = [d]; }  // vuelve a empujar
+    }
     if(!vivo() || toque() || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
     var r = pista.getBoundingClientRect();
     if(r.top > 1 || r.bottom < innerHeight - 1) return;           // el bloc no está fijo en pantalla
-    var baja = e.deltaY > 0;
-    if(baja ? actual >= hojas.length - 1 : actual <= 0) return;    // en la primera o la última, la página sigue
+    var baja = e.deltaY > 0, desde = ahora < metaHasta ? meta : actual;
+    if(baja ? desde >= hojas.length - 1 : desde <= 0) return;      // en la primera o la última, la página sigue
     e.preventDefault();
     if(ahora < quietoHasta) return;                                // la hoja aún se está pasando
-    if(acumula === null){ if(!nuevo) return; acumula = 0; }        // inercia del gesto de antes
+    if(acumula === null){ if(!armado) return; acumula = 0; }       // inercia del gesto de antes
     acumula += d;
     if(acumula < 24) return;
-    acumula = null; quietoHasta = ahora + 280; aflojo = false;
-    vaA(actual + (baja ? 1 : -1));
+    acumula = null; quietoHasta = ahora + 250; armado = false; pico = 0; valle = Infinity;
+    meta = desde + (baja ? 1 : -1); metaHasta = ahora + 900;
+    vaA(meta);
   }, {passive: false});
 
   // ── la presentación con fondo fijo (ordenador) ──
