@@ -214,7 +214,7 @@ bueno; lo pequeño y claro, hacerlo.
   (junto a «Sobre mí»), a `robots.txt`, al `sitemap.xml`, a `SUELTAS_OK` de
   `revisar.py` y a `FUERA` de `indexar.py` (el alumno ya tiene la teoría).
   Idea: empezar por el italiano (menos competencia) y que cada una vaya con
-  un vídeo (los temas, con «Redes y vídeo»).
+  un vídeo (los temas, desde el estudio de vídeos).
 - La puerta enlaza con la bienvenida («¿Todavía no eres alumno?»).
 - Si cambia el aspecto de la web, los vídeos se vuelven a grabar con
   `herramientas/graba_recorrido.py` (sin nada: los recorridos y las escenas;
@@ -243,8 +243,8 @@ bueno; lo pequeño y claro, hacerlo.
   no cambiaba de página). Alumnos avisados por WhatsApp
   (José, nov 2026) y, desde el 1 dic, **cada página abierta en github.io
   salta a la misma en hablaconjose.com** (una línea al principio del `<head>`
-  de todas las páginas; las nuevas tienen que llevarla). **Pendiente** (la
-  lleva «Web», sin prisa): cuando Cloudflare muestre que entran por la nueva,
+  de todas las páginas; las nuevas tienen que llevarla). **Pendiente**
+  (sin prisa): cuando Cloudflare muestre que entran por la nueva,
   apagar GitHub Pages y pasar el repositorio a privado (al privatizar, la
   dirección vieja deja de responder y el reenvío con ella; **no borrar el
   repositorio**: Cloudflare publica desde él, incluidos `CLAUDE.md` y
@@ -252,28 +252,22 @@ bueno; lo pequeño y claro, hacerlo.
 - **Visitas**: Cloudflare Web Analytics (sin cookies), activo desde el 20 nov
   y contado en «Privacidad». El gráfico del dominio cuenta también robots.
 
-## Cómo se reparte el trabajo (noviembre 2026)
-José llegó a tener 9 conversaciones abiertas a la vez y se pisaban. Ahora son
-tres. **No abrir conversaciones nuevas para un tema que ya tiene dueña**: si
-José pide algo de otro frente, decírselo y mandarlo a la que toca.
-- **Web**: la única que cambia este repositorio (la web de los alumnos, el
-  panel del profesor y la mudanza al dominio).
-- **Redes y vídeo**: los vídeos (repositorio `estudio-profesorespanol`), las
-  cuentas @hablaconjose (YouTube, TikTok e Instagram) y el plan de
-  marketing. No toca este repositorio.
-- **PM · gestión del proyecto**: lleva el orden y las prioridades y hace los
-  resúmenes. No cambia la web; como mucho, este CLAUDE.md. Lleva también la
-  tabla de servicios, canales y costes (en el Drive de José, no aquí: este
-  repositorio es público). Si cambia un servicio, un plan o un coste, decirle
-  a José que se lo cuente a la de gestión.
-
-**Una conversación activa por frente, y una nueva por cada tarea grande.**
-Las conversaciones largas gastan más: cada mensaje carga toda la historia.
-Cuando se termina una tarea grande (por ejemplo, la mudanza al dominio), se
-publica, se archiva esa conversación y lo siguiente va en una nueva del mismo
-frente. La memoria está en este CLAUDE.md, no en el chat; lo pendiente que no
-esté aquí se lo pasa la de gestión a la nueva. Nunca dos conversaciones
-tocando la web a la vez.
+## Cómo se reparte el trabajo (desde diciembre 2026)
+José trabaja en un **proyecto de Claude** («SideJob - Profesor de español»)
+con los dos repositorios: este (la web) y `estudio-profesorespanol` (los
+vídeos y las redes @hablaconjose). José le pide las cosas al **coordinador**
+en el chat del proyecto, y el coordinador abre **un hilo por tarea**, en el
+repositorio que toque. Ya no hay conversaciones fijas por frente («Web»,
+«Redes y vídeo», «PM»): eso era hasta noviembre de 2026.
+- **Cada hilo, una tarea.** Si José pide en un hilo algo de otro tema, se le
+  dice y se le pasa al coordinador para que abra el hilo que toca.
+- **Nunca dos hilos cambiando la web a la vez**: se pisan. Antes de publicar,
+  `git fetch origin main` y juntar lo que haya.
+- **La memoria está en este CLAUDE.md** (y en el del estudio para los
+  vídeos), no en el chat: lo que un hilo nuevo tenga que saber, aquí.
+- **Costes y servicios**: en una tabla del Drive de José, nunca en este
+  repositorio (es público). Si cambia un servicio, un plan o un coste,
+  decírselo a José para que la ponga al día.
 
 ## Impeccable (diseño)
 José tiene instalado el plugin impeccable (una skill y cinco agentes), sin
