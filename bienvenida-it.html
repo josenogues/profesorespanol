@@ -392,7 +392,15 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 .bv-precio{margin:6px auto 6px!important;font-size:23px!important;line-height:1.4!important;color:var(--text)!important;font-weight:700;max-width:26ch!important}
 .bv-precio mark.bv-m{font:700 1.7em/1 'Caveat',cursive;background:none;color:var(--c-ejer-d);padding:0 .05em;white-space:nowrap}
 [data-theme="dark"] .bv-precio mark.bv-m{color:var(--gold)}
-.bv-grupo{margin:-12px auto 24px!important;font-size:18px!important;color:var(--text)!important;font-weight:600}
+.bv-grupo{max-width:470px;margin:44px auto 0;padding:24px 28px 26px;text-align:left;background:var(--card-bg);border:1px solid var(--border);border-radius:6px}
+.bv-grupo h3{margin:0 0 12px;font:800 21px/1.25 var(--font-head);color:var(--text)}
+.bv-grupo ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px}
+.bv-grupo li{position:relative;padding-left:20px;font-size:16.5px;line-height:1.45;color:var(--text-secondary)}
+.bv-grupo li::before{content:"";position:absolute;left:3px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--c-clases)}
+.bv-btn-grupo{background:transparent;color:var(--c-clases-d);border:2px solid var(--c-clases)}
+.bv-btn-grupo:hover{background:var(--c-clases-t)}
+[data-theme="dark"] .bv-btn-grupo{color:#cfc9ff;border-color:#8f84ff}
+[data-theme="dark"] .bv-btn-grupo:hover{background:#2a2850}
 .bv-precio-sub{margin:0 auto 24px!important;font-size:18px!important;color:var(--muted)!important}
 .bv-pago{list-style:none;counter-reset:paso;margin:0 auto 30px;padding:0;display:grid;gap:10px;text-align:left;max-width:380px}
 .bv-pago li{counter-increment:paso;display:grid;grid-template-columns:34px 1fr;align-items:center;font-size:16.5px;color:var(--text-secondary)}
@@ -723,7 +731,6 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <h2 class="bv-mano i18n" data-es="¿Empezamos?" data-it="Cominciamo?" data-en="Shall we start?">Cominciamo?</h2>
 <p class="i18n bv-precio" data-html data-es="Desbloquea todo el contenido con tu primera clase, por &lt;mark class=&quot;bv-m&quot;&gt;18&#160;€&lt;/mark&gt;&#160;o&#160;&lt;mark class=&quot;bv-m&quot;&gt;15&#160;£&lt;/mark&gt;." data-it="Sblocca tutti i contenuti con la tua prima lezione, a &lt;mark class=&quot;bv-m&quot;&gt;18&#160;€&lt;/mark&gt;&#160;o&#160;&lt;mark class=&quot;bv-m&quot;&gt;15&#160;£&lt;/mark&gt;." data-en="Unlock all the content with your first lesson, for &lt;mark class=&quot;bv-m&quot;&gt;€18&lt;/mark&gt;&#160;or&#160;&lt;mark class=&quot;bv-m&quot;&gt;£15&lt;/mark&gt;.">Sblocca tutti i contenuti con la tua prima lezione, a <mark class="bv-m">18 €</mark> o <mark class="bv-m">15 £</mark>.</p>
 <p class="i18n bv-precio-sub" data-es="La web queda abierta para siempre. ¿Más clases? 18 € o 15 £ cada una." data-it="Il sito resta aperto per sempre. Altre lezioni? 18 € o 15 £ l’una." data-en="The website stays open for good. More lessons? €18 or £15 each.">Il sito resta aperto per sempre. Altre lezioni? 18 € o 15 £ l’una.</p>
-<p class="i18n bv-grupo" data-es="¿En grupo? Una hora, hasta 4 personas: 14,50 € o 12 £ cada uno." data-it="In gruppo? Un’ora, fino a 4 persone: 14,50 € o 12 £ a testa." data-en="In a group? One hour, up to 4 people: €14.50 or £12 each.">In gruppo? Un’ora, fino a 4 persone: 14,50 € o 12 £ a testa.</p>
 <ol class="bv-pago">
 <li><span class="i18n" data-es="Eliges día y hora en mi calendario y pagas al reservar." data-it="Scegli giorno e ora nel mio calendario e paghi quando prenoti." data-en="Pick a day and time in my calendar and pay when you book.">Scegli giorno e ora nel mio calendario e paghi quando prenoti.</span></li>
 <li><span class="i18n" data-es="Damos la clase por videollamada." data-it="Facciamo lezione in videochiamata." data-en="We have the lesson on a video call.">Facciamo lezione in videochiamata.</span></li>
@@ -734,6 +741,16 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <a class="bv-btn bv-btn-oro" href="https://tidycal.com/josenogues" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Reserva tu primera clase" data-it="Prenota la tua prima lezione" data-en="Book your first lesson">Prenota la tua prima lezione</span></a>
 <span class="bv-donde i18n" data-es="Eliges día y hora en mi calendario" data-it="Scegli giorno e ora nel mio calendario" data-en="Pick a day and time in my calendar">Scegli giorno e ora nel mio calendario</span>
 </div>
+</div>
+<div class="bv-grupo">
+<h3 class="i18n" data-es="¿Y en grupo?" data-it="E in gruppo?" data-en="What about a group?">E in gruppo?</h3>
+<ul>
+<li class="i18n" data-es="Hasta 4 personas, una hora, por videollamada: 14,50 € o 12 £ cada uno." data-it="Fino a 4 persone, un’ora, in videochiamata: 14,50 € o 12 £ a testa." data-en="Up to 4 people, one hour, on a video call: €14.50 or £12 each.">Fino a 4 persone, un’ora, in videochiamata: 14,50 € o 12 £ a testa.</li>
+<li class="i18n" data-es="Hablas casi todo el rato: en parejas, por turnos y con papeles." data-it="Parli quasi sempre tu: in coppia, a turni e con dei ruoli." data-en="You talk most of the time: in pairs, taking turns and role-playing.">Parli quasi sempre tu: in coppia, a turni e con dei ruoli.</li>
+<li class="i18n" data-es="La primera clase en grupo también te abre la web para siempre." data-it="Anche la prima lezione di gruppo ti apre il sito per sempre." data-en="Your first group lesson also opens the website for good.">Anche la prima lezione di gruppo ti apre il sito per sempre.</li>
+<li class="i18n" data-es="Si al final no se apunta nadie más, la cancelo y te devuelvo el dinero." data-it="Se alla fine non si iscrive nessun altro, la annullo e ti restituisco i soldi." data-en="If nobody else signs up, I cancel it and give you your money back.">Se alla fine non si iscrive nessun altro, la annullo e ti restituisco i soldi.</li>
+</ul>
+<a class="bv-btn bv-btn-grupo" href="https://tidycal.com/josenogues" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Reserva en grupo" data-it="Prenota in gruppo" data-en="Book a group lesson">Prenota in gruppo</span></a>
 </div>
 <p class="bv-ya"><span class="i18n" data-es="¿Ya eres alumno?" data-it="Sei già studente?" data-en="Already a student?">Sei già studente?</span> <a href="index.html?entrar"><span class="i18n" data-es="Entra en tu cuaderno" data-it="Entra nel tuo quaderno" data-en="Go to your notebook">Entra nel tuo quaderno</span> →</a></p>
 </section>

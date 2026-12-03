@@ -118,7 +118,7 @@ with sync_playwright() as p:
               "cambiar de idioma lleva a la página de ese idioma y se recuerda")
     comprueba(pg.locator("#bv-video").get_attribute("src") == "bienvenida/recorrido-en.mp4", "y el vídeo")
     comprueba(pg.locator("html").get_attribute("lang") == "en", "y el idioma declarado")
-    comprueba(pg.locator('a[href*="preply"]').count() == 0 and pg.locator('a[href="https://tidycal.com/josenogues"]').count() == 1,
+    comprueba(pg.locator('a[href*="preply"]').count() == 0 and pg.locator('a[href="https://tidycal.com/josenogues"]').count() == 2,
               "reservar: solo en mi calendario (Preply queda en «Sobre mí», con las reseñas)")
     comprueba(pg.locator('#dos a[href="sobre-mi.html"]').count() == 1 and pg.locator("#dos .bv-polaroid img").count() == 1,
               "la presentación lleva mi foto y el enlace a «Sobre mí»")
@@ -150,7 +150,7 @@ with sync_playwright() as p:
               "el cierre lleva a Lucía y Javi")
     comprueba("18" in pg.locator("#reservar .bv-precio").inner_text() and "15" in pg.locator("#reservar .bv-precio").inner_text() and "18" in pg.locator("#reservar .bv-precio-sub").inner_text()
               and "25" not in pg.locator("#reservar").inner_text() and pg.locator("#reservar .bv-pago li").count() == 3
-              and "14,50" in pg.locator("#reservar .bv-grupo").inner_text() and "sin pagar" not in pg.locator("#reservar").inner_text(),
+              and "14,50" in pg.locator("#reservar .bv-grupo").inner_text() and pg.locator("#reservar .bv-grupo li").count() == 4 and "sin pagar" not in pg.locator("#reservar").inner_text(),
               "el cierre dice el precio (18 € o 15 £ la clase, el grupo a 14,50 € o 12 £; la primera abre la web para siempre) y que se paga al reservar")
     comprueba(pg.locator(".bv-paso .bv-nota").count() == 3 and pg.locator(".bv-marco > .bv-posit").count() == 5
               and pg.locator(".bv-separa .bv-lema").count() == 3 and pg.locator(".bv-tapa .bv-tapa-logo").count() == 1,
@@ -222,7 +222,7 @@ with sync_playwright() as p:
     comprueba(vista == "tema" and hoja.locator('button[data-foto="tema"]').get_attribute("aria-pressed") == "true"
               and pg.evaluate(ARRIBA) == nombres.index("practica"), "«per argomento» cambia la foto, sin pasar la hoja")
     comprueba(pg.locator("#muestra.bv-gratis").count() == 1, "«¡Pruébalo gratis!» va aparte, en violeta")
-    comprueba(pg.locator('a[href^="https://tidycal.com"]').count() == 1 and "Preply" not in pg.locator("#reservar").inner_text(),
+    comprueba(pg.locator('a[href^="https://tidycal.com"]').count() == 2 and "Preply" not in pg.locator("#reservar").inner_text(),
               "reservar: solo en mi calendario (Preply queda como perfil con reseñas)")
     anchos = pg.locator(".bv-hola .bv-btn").evaluate_all("b => b.map(x => Math.round(x.getBoundingClientRect().width))")
     comprueba(len(set(anchos)) == 1, "los dos botones de arriba miden lo mismo: %s" % anchos)
