@@ -170,7 +170,8 @@ bueno; lo pequeño y claro, hacerlo.
   primera clase en grupo también abre la web. Se cobra al reservar (TidyCal
   con Stripe); los alumnos con precio antiguo, con un cupón. **Pósit
   amarillo de Navidad**: −50 % en la primera clase con el código
-  NAVIDAD50, solo en diciembre de 2026 (se esconde solo el 1 de enero).
+  NAVIDAD50, con una ramita de acebo, solo en diciembre de 2026 (se esconde
+  solo el 1 de enero).
   Con **Lucía y Javi**
   contentos (los bocadillos con cara de los vídeos, sacados de
   `estudio-profesorespanol/src/personajes.tsx`: `bienvenida/lucia.svg` y
