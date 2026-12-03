@@ -172,7 +172,7 @@ with sync_playwright() as p:
               "  vídeos en el idioma de la página")
     # dónde hay que estar para ver la hoja i (lo mismo que calcula la página)
     PARADA = """i => { const p=document.querySelector('.bv-bloc-pista'), e=document.querySelector('.bv-bloc-escena');
-        const hs=[...document.querySelectorAll('.bv-hoja')], w=h=>h.classList.contains('bv-paso')?0.5:0.32;
+        const hs=[...document.querySelectorAll('.bv-hoja')], w=h=>0.42;
         let t=0.08+0.3; hs.slice(0,-1).forEach(h=>t+=w(h));
         const u=(p.offsetHeight-e.offsetHeight)/t; let a=0.08; for(let k=0;k<i;k++) a+=w(hs[k]);
         return p.getBoundingClientRect().top+scrollY+a*u+u*0.1; }"""
@@ -189,6 +189,17 @@ with sync_playwright() as p:
         if pg.locator(".bv-hoja").nth(i).get_attribute("data-tipo") in ("video", "movil"):
             suenan = pg.evaluate("() => [...document.querySelectorAll('.bv-hoja-media video')].filter(v => !v.paused).map(v => v.dataset.escena)")
             comprueba(suenan == [nombre], "  y solo se mueve su pantalla (%s)" % suenan)
+    # con la rueda o el trackpad, un gesto pasa una sola hoja (también con inercia)
+    GESTO = """ds => new Promise(r => { let k = 0; const t = setInterval(() => { if(k >= ds.length){ clearInterval(t); setTimeout(r, 800); return; }
+        document.querySelector('.bv-bloc').dispatchEvent(new WheelEvent('wheel', {deltaY: ds[k++], bubbles: true, cancelable: true})); }, 16); })"""
+    INERCIA = [8, 20, 45, 70, 80, 75, 66, 58, 50, 43, 37, 32, 27, 23, 20, 17, 14, 12, 10, 8, 7, 6, 5, 4, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    pg.evaluate("y => scrollTo({top: y, behavior: 'instant'})", pg.evaluate(PARADA, 2)); pg.wait_for_timeout(900)
+    seguidas = []
+    for g in range(3):
+        pg.evaluate(GESTO, INERCIA); seguidas.append(pg.evaluate(ARRIBA))
+    pg.evaluate(GESTO, [-x for x in INERCIA]); seguidas.append(pg.evaluate(ARRIBA))
+    pg.evaluate(GESTO, [3, 5, 6, 4, 2, 1]); seguidas.append(pg.evaluate(ARRIBA))
+    comprueba(seguidas == [3, 4, 5, 4, 4], "trackpad: cada gesto, una hoja; un roce, ninguna (%s)" % seguidas)
     # al subir, vuelven
     pg.evaluate("y => scrollTo({top: y, behavior: 'instant'})", pg.evaluate(PARADA, 3)); pg.wait_for_timeout(1500)
     comprueba(pg.evaluate(ESTADO) == "ppp" + "a" + "-" * 9 and pg.evaluate(ARRIBA) == 3, "al subir, las hojas vuelven")
@@ -203,10 +214,12 @@ with sync_playwright() as p:
     comprueba(pg.evaluate(ARRIBA) == nombres.index("practica") - 1, "la pestaña «e in più» lleva a su separador")
     # dos mundos: con el fondo fijo, la plataforma, el «+» y el profesor salen uno detrás de otro
     dt = pg.evaluate("document.querySelector('.bv-dos-pista').getBoundingClientRect().top + scrollY")
-    dh = pg.evaluate("document.querySelector('.bv-dos-pista').offsetHeight - innerHeight")
+    # (empieza cuando la frase va por la mitad de la pantalla: antes se quedaba sola mucho rato)
+    antes = pg.evaluate("innerHeight * 0.5")
+    dh = pg.evaluate("document.querySelector('.bv-dos-pista').offsetHeight - innerHeight") + antes
     vistos = []
-    for f in (0.02, 0.25, 0.5, 0.8):
-        pg.evaluate("y => scrollTo(0, y)", dt + f * dh); pg.wait_for_timeout(300)
+    for f in (0.0, 0.2, 0.4, 0.7):
+        pg.evaluate("y => scrollTo({top: y, behavior: 'instant'})", dt - antes + f * dh); pg.wait_for_timeout(300)
         vistos.append(pg.locator(".bv-dos [data-desde].visto").count())
     comprueba(vistos == [0, 1, 2, 3], "presentación: la plataforma, luego el «+», luego José (%s)" % vistos)
     for f in ["bienvenida/escena-%s-%s.%s" % (n, l, e) for n in ("reserva", "portada", "clase", "notas", "repaso", "lectura", "movil-cinco", "teoria")

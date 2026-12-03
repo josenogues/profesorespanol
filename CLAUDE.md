@@ -105,7 +105,8 @@ bueno; lo pequeño y claro, hacerlo.
 - La **presentación**, en el ordenador con **fondo fijo**: la frase «Lo mejor
   de una plataforma online, con la conversación de un profesor nativo»
   (alineada a la izquierda, a todo lo ancho) y, al seguir bajando sin que
-  la página se mueva, aparecen **en una línea** la plataforma (izquierda),
+  la página se mueva, aparecen (desde que la frase va por la mitad de la pantalla: antes se
+  quedaba sola mucho rato) **en una línea** la plataforma (izquierda),
   el «+» (centro) y José (derecha: **polaroid «¡Hola, soy José! :)»**, grande y con proporciones de polaroid,
   globos y enlace a «Sobre mí», donde están las reseñas).
 - **«¿Cómo funciona?»** es un **bloc de notas con la espiral arriba** que
@@ -120,7 +121,10 @@ bueno; lo pequeño y claro, hacerlo.
   **pestaña** asomando por abajo (lleva a ese tramo); y una **hoja por paso**:
   número y título, la descripción y su pantalla pegada con cinta. Al bajar, el
   bloc se queda quieto y las hojas se levantan por encima de la espiral (al
-  subir, vuelven); también pasan pulsando en la hoja. **Solo se ve una hoja**
+  subir, vuelven); también pasan pulsando en la hoja. Con la **rueda o el trackpad**, cada
+  gesto pasa **una sola hoja** (3 dic 2026: a veces pasaban dos y a veces
+  costaba mucho; la inercia del trackpad no cuenta) y todas las hojas piden
+  el mismo recorrido. **Solo se ve una hoja**
   y solo se mueve su pantalla. **Sin números en las pantallas** (solo junto
   al texto). **Zoom solo en 1, 2 y 4**, y va **dentro del vídeo** (hecho por
   la página «temblaba» y daba ansia): la pantalla empieza entera, se acerca

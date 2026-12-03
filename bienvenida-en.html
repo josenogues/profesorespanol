@@ -112,7 +112,7 @@ html{scroll-behavior:smooth}
 .js-aparece .bv-mas.bv-aparece{transform:scale(.4) rotate(-40deg)}
 .js-aparece .bv-mas.bv-aparece.visto{transform:none}
 /* fondo fijo (ordenador): la escena se queda y lo de dentro va apareciendo */
-.bv-fijo .bv-dos-pista{height:175vh}
+.bv-fijo .bv-dos-pista{height:150vh}
 .bv-fijo .bv-dos-escena{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
 .bv-fijo .bv-dos h2{margin-bottom:40px}
 
@@ -538,8 +538,8 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <h3><span class="i18n" data-es="Una plataforma" data-it="Una piattaforma" data-en="A platform">A platform</span></h3>
 <p class="i18n" data-html data-es="Tus clases, &lt;mark class=&quot;bv-m&quot;&gt;ejercicios que se corrigen solos&lt;/mark&gt;, lecturas y cursos, &lt;mark class=&quot;bv-m&quot;&gt;siempre a mano&lt;/mark&gt;: en el ordenador o en el móvil." data-it="Le tue lezioni, &lt;mark class=&quot;bv-m&quot;&gt;esercizi che si correggono da soli&lt;/mark&gt;, letture e corsi, &lt;mark class=&quot;bv-m&quot;&gt;sempre a portata di mano&lt;/mark&gt;: sul computer o sul telefono." data-en="Your lessons, &lt;mark class=&quot;bv-m&quot;&gt;exercises that mark themselves&lt;/mark&gt;, readings and courses, &lt;mark class=&quot;bv-m&quot;&gt;always at hand&lt;/mark&gt;: on your computer or your phone.">Your lessons, <mark class="bv-m">exercises that mark themselves</mark>, readings and courses, <mark class="bv-m">always at hand</mark>: on your computer or your phone.</p>
 </div>
-<span class="bv-mas bv-mano bv-aparece" data-desde="0.36" aria-hidden="true">+</span>
-<div class="bv-lado bv-aparece" data-desde="0.62">
+<span class="bv-mas bv-mano bv-aparece" data-desde="0.3" aria-hidden="true">+</span>
+<div class="bv-lado bv-aparece" data-desde="0.52">
 <div class="bv-charla">
 <figure class="bv-polaroid"><img src="profile.jpg" alt="José" width="340" height="340" loading="lazy"><figcaption>¡Hola, soy José! :)</figcaption></figure>
 <span class="bv-mano yo" aria-hidden="true">¿Por qué se dice «si tuviera»?</span>
@@ -847,9 +847,8 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
   });
   // la de arriba, encima: cada hoja tapa a las que vienen detrás
   hojas.forEach(function(h, i){ h.style.zIndex = hojas.length - i; });
-  // cuánto hay que bajar para pasar cada hoja (en pantallas de alto): las de
-  // los pasos se quedan más que la tapa y los separadores
-  function peso(h){ return h.classList.contains('bv-paso') ? 0.5 : 0.32; }
+  // cuánto hay que bajar para pasar cada hoja (en pantallas de alto)
+  function peso(h){ return 0.42; }   // todas igual: si no, las cortas parecían pasar de dos en dos
   var ENTRA = 0.08, SALE = 0.3;
   var total = ENTRA + SALE;
   hojas.slice(0, -1).forEach(function(h){ total += peso(h); });
@@ -967,6 +966,27 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
     deslizado = Date.now(); vaA(actual + (dx < 0 ? 1 : -1));
   }, {passive: true});
 
+  // con la rueda o el trackpad, un gesto pasa UNA hoja (José: a veces pasaban dos
+  // seguidas y a veces había que bajar mucho). La inercia del trackpad no cuenta:
+  // hasta que la rueda no se para un momento, no se pasa otra.
+  var acumula = null, quietoHasta = 0, ultimaRueda = 0;
+  addEventListener('wheel', function(e){
+    var ahora = Date.now(), seguida = ahora - ultimaRueda < 160;
+    ultimaRueda = ahora;   // también fuera del bloc: si se entra con inercia, esa no pasa hojas
+    if(!vivo() || toque() || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    var r = pista.getBoundingClientRect();
+    if(r.top > 1 || r.bottom < innerHeight - 1) return;           // el bloc no está fijo en pantalla
+    var baja = e.deltaY > 0;
+    if(baja ? actual >= hojas.length - 1 : actual <= 0) return;    // en la primera o la última, la página sigue
+    e.preventDefault();
+    if(ahora < quietoHasta || (seguida && acumula === null)) { if(seguida) quietoHasta = Math.max(quietoHasta, ahora + 120); return; }
+    if(acumula === null) acumula = 0;
+    acumula += e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+    if(Math.abs(acumula) < 30) return;
+    acumula = null; quietoHasta = ahora + 520;
+    vaA(actual + (baja ? 1 : -1));
+  }, {passive: false});
+
   // ── la presentación con fondo fijo (ordenador) ──
   var dosPista = document.querySelector('.bv-dos-pista');
   var dosPartes = [].slice.call(document.querySelectorAll('.bv-dos [data-desde]'));
@@ -986,7 +1006,9 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
     lee();
     if(!raiz.classList.contains('bv-fijo')) return;
     var d = dosPista.getBoundingClientRect();
-    var p = Math.max(0, Math.min(1, -d.top / Math.max(1, d.height - innerHeight)));
+    // empieza a aparecer cuando la frase ya está en pantalla (antes, se quedaba sola mucho rato)
+    var antes = innerHeight * 0.5;
+    var p = Math.max(0, Math.min(1, (antes - d.top) / Math.max(1, d.height - innerHeight + antes)));
     dosPartes.forEach(function(x){ x.classList.toggle('visto', p >= parseFloat(x.dataset.desde)); });
   }
   addEventListener('scroll', function(){ if(!pedido){ pedido = true; requestAnimationFrame(mueve); } }, {passive: true});
