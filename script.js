@@ -990,7 +990,7 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
   // «Sobre mí» y la privacidad son para todos: la bienvenida enlaza con ellas.
   // Y las páginas escaparate (falsi-amici-spagnolo-it…), hechas para quien
   // llega desde Google o los vídeos: van también en robots.txt y el sitemap.
-  if(/^(sobre-mi(-it|-en)?|privacidad|falsi-amici-spagnolo-it|ser-or-estar-spanish-en)(\.html)?$/.test(pag) && !pista && !/[?&]oobCode=/.test(location.search)) return;
+  if(/^(sobre-mi(-it|-en)?|privacidad|falsi-amici-spagnolo-it|ser-or-estar-spanish-en|spanish-false-friends-en)(\.html)?$/.test(pag) && !pista && !/[?&]oobCode=/.test(location.search)) return;
   if(esMuestra && !pista && !/[?&]oobCode=/.test(location.search)){
     const pon = function(){
       const main = document.querySelector('main');
