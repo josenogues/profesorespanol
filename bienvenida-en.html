@@ -6,13 +6,23 @@
 <!-- la dirección vieja (GitHub Pages) manda a la nueva -->
 <script>if(/\.github\.io$/.test(location.hostname))location.replace("https://hablaconjose.com"+location.pathname.replace(/^\/profesorespanol/,"")+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habla Español con José · Spanish lessons by video call</title>
+<title>Online Spanish lessons with a native teacher | Habla Español con José</title>
 <link rel="canonical" href="https://hablaconjose.com/bienvenida-en">
 <link rel="alternate" hreflang="es" href="https://hablaconjose.com/bienvenida">
 <link rel="alternate" hreflang="it" href="https://hablaconjose.com/bienvenida-it">
 <link rel="alternate" hreflang="en" href="https://hablaconjose.com/bienvenida-en">
 <link rel="alternate" hreflang="x-default" href="https://hablaconjose.com/bienvenida-en">
-<meta name="description" content="One-to-one Spanish lessons by video call with a native teacher, and then a website built from your lessons: exercises, readings and all the theory.">
+<meta name="description" content="Spanish lessons by video call with a native teacher, one-to-one or in a small group (from €14.50). Plus a website built from your lessons: exercises, readings and theory. Try a lesson for free.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Habla Español con José">
+<meta property="og:title" content="Online Spanish lessons with a native teacher | Habla Español con José">
+<meta property="og:description" content="Spanish lessons by video call with a native teacher, one-to-one or in a small group (from €14.50). Plus a website built from your lessons: exercises, readings and theory. Try a lesson for free.">
+<meta property="og:url" content="https://hablaconjose.com/bienvenida-en">
+<meta property="og:image" content="https://hablaconjose.com/compartir/bienvenida-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fuentes/nunito-latin.woff2?v=76388dbfe3" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/iconos.woff2?v=abc2e9163e" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="icono.png">
@@ -56,6 +66,19 @@ html{scroll-behavior:smooth}
 .bv-hola-txt{position:relative;z-index:1}
 .bv-hola .bv-saludo{font-size:66px;line-height:1;color:#ffc94f;transform:rotate(-2deg);transform-origin:left center;margin:0 0 16px}
 .bv-hola h1{font-family:var(--font-head);font-weight:800;font-size:44px;line-height:1.1;letter-spacing:-.015em;margin:0 0 18px;color:#fff;text-wrap:balance}
+.bv-hola-grupo{margin:16px 0 0;font-size:16px}
+.bv-hola-grupo a{color:#fff;font-weight:800;text-underline-offset:3px}
+.bv-otras{margin:10px 0 0!important;font-size:14px!important;color:var(--muted)!important}
+.bv-otras a{color:var(--muted);text-underline-offset:3px}
+.bv-resenas{max-width:980px;margin:40px auto 0;text-align:center}
+.bv-resenas h3{font-size:32px;margin:0 0 16px;color:var(--c-clases)}
+.bv-res-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;text-align:left}
+.bv-res{margin:0;background:var(--card-bg);border:1px solid var(--border);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.bv-res-est{color:var(--gold);letter-spacing:2px;font-size:15px}
+.bv-res blockquote{margin:0;font-size:15.5px;line-height:1.5;color:var(--text);flex:1}
+.bv-res figcaption{font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:6px}
+.bv-res-mas{margin:12px 0 0!important;font-size:14.5px!important}
+.bv-res-mas a{color:var(--muted);text-underline-offset:3px}
 .bv-hola-sub{font-size:19px;line-height:1.5;color:rgba(255,255,255,.88);max-width:34ch;margin:0 0 30px}
 .bv-botones{display:flex;flex-wrap:wrap;gap:12px}
 /* los dos botones de arriba, del mismo tamaño */
@@ -515,11 +538,12 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <div class="bv-hola-txt">
 <p class="bv-saludo bv-mano">¡Hola!</p>
 <h1 class="i18n" data-es="Tus clases de español no se quedan en la videollamada." data-it="Le tue lezioni di spagnolo non finiscono con la videochiamata." data-en="Your Spanish lessons don’t end when the call does.">Your Spanish lessons don’t end when the call does.</h1>
-<p class="bv-hola-sub i18n" data-es="Clases particulares a tu medida, y una web que sale de cada una de ellas." data-it="Lezioni private su misura, e un sito che nasce da ognuna di loro." data-en="One-to-one lessons built around you, and a website made from every one of them.">One-to-one lessons built around you, and a website made from every one of them.</p>
+<p class="bv-hola-sub i18n" data-es="Clases a tu medida, solo tú o en un grupo pequeño, y una web que sale de cada una de ellas." data-it="Lezioni su misura, da solo o in un piccolo gruppo, e un sito che nasce da ognuna di loro." data-en="Lessons built around you, one-to-one or in a small group, and a website made from every one of them.">Lessons built around you, one-to-one or in a small group, and a website made from every one of them.</p>
 <div class="bv-botones">
 <a class="bv-btn bv-btn-oro" href="#reservar"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Reserva una clase" data-it="Prenota una lezione" data-en="Book a lesson">Book a lesson</span></a>
 <a class="bv-btn bv-btn-linea" href="#muestra"><i class="ti ti-book" aria-hidden="true"></i> <span class="i18n" data-es="Prueba una clase" data-it="Prova una lezione" data-en="Try a lesson">Try a lesson</span></a>
 </div>
+<p class="bv-hola-grupo"><a href="#grupos" class="i18n" data-es="¿En grupo? Desde 14,50 € por persona →" data-it="In gruppo? Da 14,50 € a persona →" data-en="In a group? From €14.50 per person →">In a group? From €14.50 per person →</a></p>
 </div>
 <div class="bv-pantalla" id="bv-pantalla">
 <span class="bv-globo bv-globo-1 bv-mano" aria-hidden="true">¿Qué tal?</span>
@@ -607,22 +631,33 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <li class="i18n" data-es="Solo tú y yo: la clase se adapta a ti." data-it="Solo io e te: la lezione si adatta a te." data-en="Just you and me: the lesson fits you.">Just you and me: the lesson fits you.</li>
 <li class="i18n" data-es="Conversación, gramática o español para el trabajo: tú eliges." data-it="Conversazione, grammatica o spagnolo per il lavoro: scegli tu." data-en="Conversation, grammar or Spanish for work: you choose.">Conversation, grammar or Spanish for work: you choose.</li>
 </ul>
-<a class="bv-btn bv-btn-oro" href="https://tidycal.com/josenogues" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Clase individual" data-it="Lezione individuale" data-en="One-to-one lesson">One-to-one lesson</span></a>
+<a class="bv-btn bv-btn-oro" href="https://tidycal.com/josenogues/50-minute-lesson-3ex7krz" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Clase individual" data-it="Lezione individuale" data-en="One-to-one lesson">One-to-one lesson</span></a>
+<p class="bv-otras"><a href="https://tidycal.com/josenogues/50-minute-lesson-3ex7krz-10qvygr" target="_blank" rel="noopener noreferrer" class="i18n" data-es="Pagar en libras (£)" data-it="Pagare in sterline (£)" data-en="Pay in pounds (£)">Pay in pounds (£)</a> · <a href="https://tidycal.com/josenogues" target="_blank" rel="noopener noreferrer" class="i18n" data-es="Con PayPal" data-it="Con PayPal" data-en="With PayPal">With PayPal</a></p>
 </div>
-<div class="bv-plan bv-plan-gru">
+<div class="bv-plan bv-plan-gru" id="grupos">
 <h3 class="i18n" data-es="Clase grupal" data-it="Lezione di gruppo" data-en="Group lesson">Group lesson</h3>
 <p class="bv-plan-precio"><span class="i18n" data-es="14,50 € / 12 £" data-it="14,50 € / 12 £" data-en="€14.50 / £12">€14.50 / £12</span> <small class="i18n" data-es="por persona" data-it="a persona" data-en="per person">per person</small></p>
 <ul>
 <li class="i18n" data-es="Una hora, hasta 4 personas, por videollamada." data-it="Un’ora, fino a 4 persone, in videochiamata." data-en="One hour, up to 4 people, on a video call.">One hour, up to 4 people, on a video call.</li>
 <li class="i18n" data-es="Hablas casi todo el rato: en parejas, por turnos y con papeles." data-it="Parli quasi sempre tu: in coppia, a turni e con dei ruoli." data-en="You talk most of the time: in pairs, taking turns and role-playing.">You talk most of the time: in pairs, taking turns and role-playing.</li>
-<li class="i18n" data-es="Si no se apunta nadie más, la cancelo como mínimo 24 horas antes y te devuelvo el dinero." data-it="Se non si iscrive nessun altro, la annullo almeno 24 ore prima e ti restituisco i soldi." data-en="If nobody else signs up, I cancel it at least 24 hours before and give you your money back.">If nobody else signs up, I cancel it at least 24 hours before and give you your money back.</li>
+<li class="i18n" data-es="Sale en cuanto sois dos. Si no, te aviso como mínimo 24 horas antes y te devuelvo el dinero." data-it="Si parte appena siete in due. Altrimenti ti avviso almeno 24 ore prima e ti restituisco i soldi." data-en="It goes ahead as soon as there are two of you. If not, I let you know at least 24 hours before and give you your money back.">It goes ahead as soon as there are two of you. If not, I let you know at least 24 hours before and give you your money back.</li>
 </ul>
-<a class="bv-btn bv-btn-oro" href="https://tidycal.com/josenogues" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Clase grupal" data-it="Lezione di gruppo" data-en="Group lesson">Group lesson</span></a>
+<a class="bv-btn bv-btn-oro" href="https://tidycal.com/josenogues/1h-group-lesson-eur" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Clase grupal" data-it="Lezione di gruppo" data-en="Group lesson">Group lesson</span></a>
+<p class="bv-otras"><a href="https://tidycal.com/josenogues/1h-group-lesson-gbp" target="_blank" rel="noopener noreferrer" class="i18n" data-es="Pagar en libras (£)" data-it="Pagare in sterline (£)" data-en="Pay in pounds (£)">Pay in pounds (£)</a> · <a href="https://tidycal.com/josenogues" target="_blank" rel="noopener noreferrer" class="i18n" data-es="Con PayPal" data-it="Con PayPal" data-en="With PayPal">With PayPal</a></p>
 </div>
 <div class="bv-espera">
 <p class="i18n" data-es="¿No estás seguro? Apúntate a la lista de espera y te aviso cuando pueda formar un grupo." data-it="Non sei sicuro? Iscriviti alla lista d’attesa e ti avviso quando posso formare un gruppo." data-en="Not sure yet? Join the waiting list and I’ll let you know when I can put a group together.">Not sure yet? Join the waiting list and I’ll let you know when I can put a group together.</p>
 <a class="bv-btn bv-btn-espera" href="https://docs.google.com/forms/d/e/1FAIpQLScMesWsvBgf3rbGbb4C5htCAoUF4z0ZUkFaQhk6k729hMpU9A/viewform" target="_blank" rel="noopener noreferrer"><i class="ti ti-bell" aria-hidden="true"></i> <span class="i18n" data-es="Apúntate a la lista de espera" data-it="Iscriviti alla lista d’attesa" data-en="Join the waiting list">Join the waiting list</span></a>
 </div>
+</div>
+<div class="bv-resenas">
+<h3 class="bv-mano i18n" data-es="Lo que dicen mis alumnos" data-it="Cosa dicono i miei studenti" data-en="What my students say">What my students say</h3>
+<div class="bv-res-fila">
+<figure class="bv-res"><span class="bv-res-est" aria-hidden="true">★★★★★</span><blockquote class="i18n" data-es="José es un profesor excelente, adapta cada clase a tu nivel actual de español, pero también te anima a seguir progresando constantemente." data-it="José è un insegnante fantastico, adatta ogni lezione al tuo livello attuale di spagnolo, ma ti spinge anche a fare progressi costanti." data-en="José is a great teacher, tailors each lesson to your current understanding of Spanish but will also keep pushing you along to make constant progress!">José is a great teacher, tailors each lesson to your current understanding of Spanish but will also keep pushing you along to make constant progress!</blockquote><figcaption>Edward <img class="bandera" src="banderas/gb.svg" width="21" height="14" alt="Reino Unido" data-alt-es="Reino Unido" data-alt-it="Regno Unito" data-alt-en="United Kingdom"></figcaption></figure>
+<figure class="bv-res"><span class="bv-res-est" aria-hidden="true">★★★★★</span><blockquote class="i18n" data-es="Fue mi primera clase con José y estoy muy satisfecha. José explica con mucha claridad y está abierto a cualquier pregunta." data-it="È stata la mia prima lezione con José e sono molto soddisfatta. José spiega molto chiaramente ed è aperto a ogni domanda." data-en="It was my first lesson with José and I am very satisfied. José explains very clearly and is open to any question.">It was my first lesson with José and I am very satisfied. José explains very clearly and is open to any question.</blockquote><figcaption>Violetta <img class="bandera" src="banderas/de.svg" width="21" height="14" alt="Alemania" data-alt-es="Alemania" data-alt-it="Germania" data-alt-en="Germany"></figcaption></figure>
+<figure class="bv-res"><span class="bv-res-est" aria-hidden="true">★★★★★</span><blockquote class="i18n" data-es="José sabe cómo adaptarse a tu nivel y prepara clases a medida." data-it="José sa come adattarsi al tuo livello e prepara lezioni su misura." data-en="José knows how to adapt to your level and prepares tailor-made lessons.">José knows how to adapt to your level and prepares tailor-made lessons.</blockquote><figcaption>Marco <img class="bandera" src="banderas/it.svg" width="21" height="14" alt="Italia" data-alt-es="Italia" data-alt-it="Italia" data-alt-en="Italy"></figcaption></figure>
+</div>
+<p class="bv-res-mas"><a href="sobre-mi.html" class="i18n" data-es="Reseñas de Preply · Ver todas →" data-it="Recensioni di Preply · Vedile tutte →" data-en="Preply reviews · See them all →">Preply reviews · See them all →</a></p>
 </div>
 <p class="bv-ya"><span class="i18n" data-es="¿Ya eres alumno?" data-it="Sei già studente?" data-en="Already a student?">Already a student?</span> <a href="index.html?entrar"><span class="i18n" data-es="Entra en tu cuaderno" data-it="Entra nel tuo quaderno" data-en="Go to your notebook">Go to your notebook</span> →</a></p>
 </section>
@@ -789,7 +824,7 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 </section>
 
 </main>
-<footer>© 2026 José N. · <span class="i18n" data-es="Profesor de español" data-it="Insegnante di spagnolo" data-en="Spanish teacher">Spanish teacher</span> · <a href="sobre-mi.html"><span class="i18n" data-es="Sobre mí" data-it="Chi sono" data-en="About me">About me</span></a> · <a href="privacidad.html"><span class="i18n" data-es="Privacidad" data-it="Privacy" data-en="Privacy">Privacy</span></a></footer>
+<footer>© 2026 José N. · <span class="i18n" data-es="Profesor de español" data-it="Insegnante di spagnolo" data-en="Spanish teacher">Spanish teacher</span> · <a href="sobre-mi.html"><span class="i18n" data-es="Sobre mí" data-it="Chi sono" data-en="About me">About me</span></a> · <a href="privacidad.html"><span class="i18n" data-es="Privacidad" data-it="Privacy" data-en="Privacy">Privacy</span></a><br><span class="i18n" data-es="Vídeos cortos para aprender español:" data-it="Brevi video per imparare lo spagnolo:" data-en="Short videos to learn Spanish:">Short videos to learn Spanish:</span> <a href="https://www.tiktok.com/@hablaconjose" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/hablaconjose/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@hablaconjose" target="_blank" rel="noopener">YouTube</a> · @hablaconjose</footer>
 
 <script>
 // El idioma es el de esta página: hay una por idioma (esta en español;
@@ -884,7 +919,10 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
     b.addEventListener('click', function(){ tocado = true; giraFotos(false); ponFoto(i); });
   });
 
+  // las capturas del bloc se piden al acercarse a él, no al abrir la página (~800 KB menos al llegar)
+  var blocCerca = !('IntersectionObserver' in window);
   function fuentes(){
+    if(!blocCerca) return;
     pasos.forEach(function(c){
       var n = c.dataset.escena, tipo = c.dataset.tipo, m = medios[n];
       if(tipo === 'fotos'){
@@ -1065,6 +1103,14 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
     }
     fuentes();
     if(actual != null) enciende(hojas[actual]);
+    if(!blocCerca && !pon.mira){
+      pon.mira = true;
+      new IntersectionObserver(function(es, o){
+        if(!es.some(function(e){ return e.isIntersecting; })) return;
+        o.disconnect(); blocCerca = true; fuentes();
+        if(actual != null) enciende(hojas[actual]);
+      }, {rootMargin: '1200px 0px'}).observe(document.querySelector('.bv-bloc'));
+    }
   }
   document.querySelectorAll('.bv-idiomas button').forEach(function(b){
     // otro idioma es otra página (las banderas solo están arriba: se empieza por arriba)

@@ -118,7 +118,8 @@ with sync_playwright() as p:
               "cambiar de idioma lleva a la página de ese idioma y se recuerda")
     comprueba(pg.locator("#bv-video").get_attribute("src") == "bienvenida/recorrido-en.mp4", "y el vídeo")
     comprueba(pg.locator("html").get_attribute("lang") == "en", "y el idioma declarado")
-    comprueba(pg.locator('a[href*="preply"]').count() == 0 and pg.locator('a[href="https://tidycal.com/josenogues"]').count() == 2,
+    comprueba(pg.locator('a[href*="preply"]').count() == 0 and pg.locator('.bv-plan a.bv-btn[href^="https://tidycal.com/josenogues/"]').count() == 2
+              and pg.locator('.bv-otras a[href^="https://tidycal.com/josenogues"]').count() == 4,
               "reservar: solo en mi calendario (Preply queda en «Sobre mí», con las reseñas)")
     comprueba(pg.locator('#dos a[href="sobre-mi.html"]').count() == 1 and pg.locator("#dos .bv-polaroid img").count() == 1,
               "la presentación lleva mi foto y el enlace a «Sobre mí»")
@@ -168,7 +169,10 @@ with sync_playwright() as p:
     lineas = pg.locator(".bv-paso p[data-html]").evaluate_all("ps => ps.map(p => Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)))")
     comprueba(all(3 <= n <= 5 for n in lineas), "descripciones de 3 a 5 líneas: %s" % lineas)
     comprueba(pg.locator(".bv-paso mark.bv-m").count() >= 9, "palabras clave resaltadas en amarillo")
-    comprueba(all(s.endswith("-it.mp4") for s in pg.locator(".bv-hoja-media video").evaluate_all("v => v.map(x => x.getAttribute('src'))")),
+    comprueba(pg.locator(".bv-hoja-media video").evaluate_all("v => v.every(x => !x.getAttribute('src'))"),
+              "  las capturas del bloc no se piden hasta acercarse a él")
+    pg.evaluate("() => document.querySelector('.bv-bloc').scrollIntoView()"); pg.wait_for_timeout(800)
+    comprueba(all((s or "").endswith("-it.mp4") for s in pg.locator(".bv-hoja-media video").evaluate_all("v => v.map(x => x.getAttribute('src'))")),
               "  vídeos en el idioma de la página")
     # dónde hay que estar para ver la hoja i (lo mismo que calcula la página)
     PARADA = """i => { const p=document.querySelector('.bv-bloc-pista'), e=document.querySelector('.bv-bloc-escena');
@@ -252,7 +256,7 @@ with sync_playwright() as p:
     comprueba(vista == "tema" and hoja.locator('button[data-foto="tema"]').get_attribute("aria-pressed") == "true"
               and pg.evaluate(ARRIBA) == nombres.index("practica"), "«per argomento» cambia la foto, sin pasar la hoja")
     comprueba(pg.locator("#muestra.bv-gratis").count() == 1, "«¡Pruébalo gratis!» va aparte, en violeta")
-    comprueba(pg.locator('a[href^="https://tidycal.com"]').count() == 2 and "Preply" not in pg.locator("#reservar").inner_text(),
+    comprueba(pg.locator('a[href^="https://tidycal.com"]').count() == 6 and pg.locator('#reservar a[href*="preply"]').count() == 0,
               "reservar: solo en mi calendario (Preply queda como perfil con reseñas)")
     anchos = pg.locator(".bv-hola .bv-btn").evaluate_all("b => b.map(x => Math.round(x.getBoundingClientRect().width))")
     comprueba(len(set(anchos)) == 1, "los dos botones de arriba miden lo mismo: %s" % anchos)

@@ -5,7 +5,16 @@
 <!-- la dirección vieja (GitHub Pages) manda a la nueva -->
 <script>if(/\.github\.io$/.test(location.hostname))location.replace("https://hablaconjose.com"+location.pathname.replace(/^\/profesorespanol/,"")+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// (Va antes de los estilos y las letras: así salta sin descargarlos.)
+// Quien llega sin haber entrado nunca no es (todavía) alumno: ve la
+// bienvenida. Se queda aquí, con la puerta, si viene a entrar (?entrar), si
+// vuelve con el enlace del correo (oobCode) o si está esperando ese enlace.
+// Hay una bienvenida por idioma: la que eligió o, si no, la de su navegador.
+try{var bvl=localStorage.getItem('jn_track');if(!/^(es|it|en)$/.test(bvl||'')){bvl=(navigator.language||'').slice(0,2).toLowerCase();if(bvl!=='es'&&bvl!=='it')bvl='en'}if(!(localStorage.getItem('jn_profe')==='true'||(localStorage.getItem('jn_access_granted')==='true'&&localStorage.getItem('jn_student_email')))&&!/[?&](entrar|oobCode)\b/.test(location.search)&&!localStorage.getItem('jn_email_pendiente'))location.replace(bvl==='es'?'bienvenida.html':'bienvenida-'+bvl+'.html')}catch(e){}
+</script>
 <title>Habla Español con José</title>
+<meta name="description" content="Clases de español online con un profesor nativo, solo tú o en grupo pequeño, y una web que sale de tus clases.">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preload" href="fuentes/nunito-latin.woff2?v=76388dbfe3" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/iconos.woff2?v=abc2e9163e" as="font" type="font/woff2" crossorigin>
@@ -14,13 +23,6 @@
 <meta name="apple-mobile-web-app-title" content="Habla Español">
 <link rel="stylesheet" href="styles.css?v=57f6617f07">
 <script>if(localStorage.getItem('jn_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
-<script>
-// Quien llega sin haber entrado nunca no es (todavía) alumno: ve la
-// bienvenida. Se queda aquí, con la puerta, si viene a entrar (?entrar), si
-// vuelve con el enlace del correo (oobCode) o si está esperando ese enlace.
-// Hay una bienvenida por idioma: la que eligió o, si no, la de su navegador.
-try{var bvl=localStorage.getItem('jn_track');if(!/^(es|it|en)$/.test(bvl||'')){bvl=(navigator.language||'').slice(0,2).toLowerCase();if(bvl!=='es'&&bvl!=='it')bvl='en'}if(!(localStorage.getItem('jn_profe')==='true'||(localStorage.getItem('jn_access_granted')==='true'&&localStorage.getItem('jn_student_email')))&&!/[?&](entrar|oobCode)\b/.test(location.search)&&!localStorage.getItem('jn_email_pendiente'))location.replace(bvl==='es'?'bienvenida.html':'bienvenida-'+bvl+'.html')}catch(e){}
-</script>
 </head>
 <body>
 <script>try{var f=localStorage.getItem('jn_menu_fijo');if(f&&innerWidth>900){document.body.setAttribute('data-panel',f);document.body.classList.add('menu-fijo')}}catch(e){}</script>

@@ -22,13 +22,16 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTE = os.path.join(REPO, "bienvenida.html")
 
 CABECERA = {
-    "it": ("Habla Español con José · Lezioni di spagnolo in videochiamata",
-           "Lezioni private di spagnolo in videochiamata con un insegnante madrelingua, "
-           "e poi un sito costruito sulle tue lezioni: esercizi, letture e tutta la teoria."),
-    "en": ("Habla Español con José · Spanish lessons by video call",
-           "One-to-one Spanish lessons by video call with a native teacher, and then a "
-           "website built from your lessons: exercises, readings and all the theory."),
+    "it": ("Lezioni di spagnolo online con insegnante madrelingua | Habla Español con José",
+           "Lezioni di spagnolo in videochiamata con un insegnante madrelingua, da solo o in un "
+           "piccolo gruppo (da 14,50 €). E un sito che nasce dalle tue lezioni: esercizi, letture "
+           "e teoria. Prova una lezione gratis."),
+    "en": ("Online Spanish lessons with a native teacher | Habla Español con José",
+           "Spanish lessons by video call with a native teacher, one-to-one or in a small group "
+           "(from €14.50). Plus a website built from your lessons: exercises, readings and theory. "
+           "Try a lesson for free."),
 }
+LOCALE = {"it": "it_IT", "en": "en_GB"}
 
 AVISO = ("<!-- Sale de bienvenida.html con herramientas/bienvenida_idiomas.py "
          "(revisar.py la rehace): NO TOCAR A MANO, se pierde el cambio. -->\n")
@@ -85,6 +88,16 @@ def hace(l):
     s = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % html.escape(titulo), s, count=1)
     s = re.sub(r'<meta name="description" content="[^"]*">',
                '<meta name="description" content="%s">' % html.escape(desc), s, count=1)
+    # la vista previa al compartir el enlace (WhatsApp, Instagram…), en su idioma
+    s = re.sub(r'<meta property="og:title" content="[^"]*">',
+               '<meta property="og:title" content="%s">' % html.escape(titulo), s, count=1)
+    s = re.sub(r'<meta property="og:description" content="[^"]*">',
+               '<meta property="og:description" content="%s">' % html.escape(desc), s, count=1)
+    cambia('<meta property="og:url" content="https://hablaconjose.com/bienvenida">',
+           '<meta property="og:url" content="https://hablaconjose.com/bienvenida-%s">' % l)
+    cambia('compartir/bienvenida-es.jpg', 'compartir/bienvenida-%s.jpg' % l)
+    cambia('<meta property="og:locale" content="es_ES">',
+           '<meta property="og:locale" content="%s">' % LOCALE[l])
     cambia('<link rel="canonical" href="https://hablaconjose.com/bienvenida">',
            '<link rel="canonical" href="https://hablaconjose.com/bienvenida-%s">' % l)
     # el logo vuelve a esta misma bienvenida
