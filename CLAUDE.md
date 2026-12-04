@@ -187,6 +187,16 @@ bueno; lo pequeño y claro, hacerlo.
   contentos (los bocadillos con cara de los vídeos, sacados de
   `estudio-profesorespanol/src/personajes.tsx`: `bienvenida/lucia.svg` y
   `javi.svg`).
+- **Captación (4 dic 2026, aprobado por José):** el saludo nombra los grupos
+  («solo tú o en un grupo pequeño» + enlace «¿En grupo? Desde 14,50 €» a
+  `#grupos`); cada botón de precio va a su tipo de TidyCal en € y debajo
+  «Pagar en libras (£) · Con PayPal» (PayPal = la portada de TidyCal); el grupo
+  dice «Sale en cuanto sois dos…»; tres reseñas cortas de Preply (Edward,
+  Violetta, Marco) bajo los precios; redes @hablaconjose en el pie. Vista previa
+  al compartir (Open Graph) en las bienvenidas, «Sobre mí» y falsos amigos, con
+  las imágenes de `compartir/` (las de cada idioma las pone
+  `bienvenida_idiomas.py`). Las capturas del bloc se piden al acercarse y la
+  portada salta a la bienvenida antes de cargar estilos.
 - **Reservar, solo en TidyCal** (su calendario). **Preply ya no es para
   reservar**: queda como perfil con las reseñas, en «Sobre mí». José quizá añada también su
   perfil de **Superprof** (él pasará el enlace).
