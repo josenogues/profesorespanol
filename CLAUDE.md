@@ -111,7 +111,7 @@ bueno; lo pequeño y claro, hacerlo.
   (alineada a la izquierda, a todo lo ancho) y, al seguir bajando sin que
   la página se mueva, aparecen (desde que la frase va por la mitad de la pantalla: antes se
   quedaba sola mucho rato) **en una línea** la plataforma (izquierda),
-  el «+» (centro) y José (derecha: **polaroid «¡Hola, soy José! :)»**, grande y con proporciones de polaroid,
+  el «+» (centro) y José (derecha: **polaroid «¡Hola, soy José! :)»**, con la foto apaisada (4 dic 2026, José: así no queda hueco) y los dos títulos, «Una plataforma» y «Un profesor nativo», siempre a la misma altura,
   globos y enlace a «Sobre mí», donde están las reseñas).
 - **«¿Cómo funciona?»** es un **bloc de notas con la espiral arriba** que
   pasa una hoja por paso (idea de José: el scroll con la pantalla fija no le
