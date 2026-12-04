@@ -1327,6 +1327,7 @@ body[data-category="clases"] .eyebrow{background:var(--c-clases-t);color:var(--c
 .lec-pie{margin:22px 0 0}
 /* ── Escuchar (escucha-XX.html, dic 2026) ── */
 .esc-intro{margin:0 0 18px;font-size:16px;color:var(--muted)}
+.esc-nivel-h{margin:22px 0 6px;font-size:15px;font-weight:800;color:var(--c-ejer-d);letter-spacing:.04em}
 .esc-lista{display:flex;flex-direction:column;border-top:1px solid var(--border)}
 .esc-fila{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:14px;padding:14px 6px;
   border-bottom:1px solid var(--border);color:var(--text);text-decoration:none}

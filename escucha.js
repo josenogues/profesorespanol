@@ -52,15 +52,18 @@
   // ── la lista ──
   if(!id){
     document.title = T.eyebrow + ' | Habla Español con José';
-    cont.innerHTML = '<p class="esc-intro">' + esc(T.lista) + '</p><div class="esc-lista">' +
-      window.JN_ESCUCHAS.map(d =>
+    const niveles = [];
+    window.JN_ESCUCHAS.forEach(d => { if(niveles.indexOf(d.nivel) < 0) niveles.push(d.nivel); });
+    cont.innerHTML = '<p class="esc-intro">' + esc(T.lista) + '</p>' + niveles.map(nv =>
+      '<h4 class="esc-nivel-h">' + esc(nv) + '</h4><div class="esc-lista">' +
+      window.JN_ESCUCHAS.filter(d => d.nivel === nv).map(d =>
         '<a class="esc-fila" href="' + pagina + '?d=' + encodeURIComponent(d.id) + '">' +
           '<span class="esc-play"><i class="ti ti-player-play" aria-hidden="true"></i></span>' +
           '<span class="esc-fila-tit" lang="es">' + esc(d.titulo) + '</span>' +
           '<span class="esc-nivel">' + esc(d.nivel) + '</span>' +
           '<span class="esc-fila-ac"><img class="bandera" src="banderas/' + esc((ACENTOS[d.acento] || {}).bandera || 'es') +
             '.svg" width="21" height="14" alt=""> ' + esc(((ACENTOS[d.acento] || {}).nombre || {})[track] || '') + '</span>' +
-        '</a>').join('') + '</div>';
+        '</a>').join('') + '</div>').join('');
   } else {
     const d = window.JN_ESCUCHAS.find(x => x.id === id);
     if(!d){

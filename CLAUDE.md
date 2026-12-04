@@ -92,6 +92,24 @@ bueno; lo pequeño y claro, hacerlo.
   José y esperar su visto bueno**, añadirla a `lecturas.js` y pasar
   `prueba_lectura.py`.
 
+**Audios y «Escuchar» (en la web desde el 4 dic 2026)**
+- Los altavoces de la web (`.speak-btn`) y las lecturas de Práctica suenan con
+  **Lucía y Javi** (ElevenLabs): mp3 en `audio/`, índice `audio/indice.js`. Si
+  un texto no está grabado, lee la voz del navegador, como antes. Se graban
+  desde el estudio: `herramientas/audios_web.py` (palabras sueltas dentro de
+  «Repite conmigo: …» y se corta: si no, acento inglés). **Frase nueva con
+  altavoz = volver a pasar ese script** (la caché no gasta lo ya grabado).
+- **Práctica → Escuchar** (`escucha-XX.html`, datos en `escuchas.js`, página en
+  `escucha.js`): diálogos para entrenar el oído por su cuenta (no para clase).
+  José quiere **muchos países** (no solo España, México y Argentina): hay Madrid,
+  Sevilla, México, Argentina, Uruguay, Cuba, Puerto Rico, Guatemala, Colombia,
+  Chile, Perú, Venezuela y R. Dominicana, de A1 a B2, cada uno con voces nativas.
+  Se escucha sin leer (botón «más despacio»), 3 preguntas, transcripción
+  escondida con cada frase para oírla y su traducción; la etiqueta del acento
+  abre una ventanita con de dónde es y en qué se nota. Uno nuevo: añadirlo a
+  `escuchas.js` (y su acento a `JN_ACENTOS`, bandera en `banderas/`) y grabar.
+- José **rechazó clonar su voz** (lo probó y no le convenció): no proponerlo.
+
 **Bienvenida (en la web desde el 24 nov 2026)**
 - `bienvenida.html`: lo que ve quien llega a hablaconjose.com sin haber
   entrado nunca (la portada le manda ahí; con `?entrar`, con el enlace del
