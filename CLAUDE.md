@@ -262,6 +262,10 @@ bueno; lo pequeño y claro, hacerlo.
   `revisar.py` y a `FUERA` de `indexar.py` (el alumno ya tiene la teoría).
   Idea: empezar por el italiano (menos competencia) y que cada una vaya con
   un vídeo (los temas, desde el estudio de vídeos).
+  En inglés (4 dic 2026, José: «ve con todo sin preguntar»), para quien llega
+  de los vídeos: `ser-or-estar-spanish-en.html` (serie «Ser or estar?») y
+  `spanish-false-friends-en.html` (vídeos 011 y 014). Llamada final: reservar
+  en TidyCal o lista de espera de grupos, **sin fechas de grupo**.
 - La puerta enlaza con la bienvenida («¿Todavía no eres alumno?»).
 - Si cambia el aspecto de la web, los vídeos se vuelven a grabar con
   `herramientas/graba_recorrido.py` (sin nada: los recorridos y las escenas;

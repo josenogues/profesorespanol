@@ -30,7 +30,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # la bienvenida es para quien todavía no es alumno: no sale en el buscador
 FUERA = {"panel-profesor.html", "bienvenida.html", "bienvenida-it.html", "bienvenida-en.html",
          # las páginas escaparate son para quien llega de fuera: el alumno tiene la teoría
-         "falsi-amici-spagnolo-it.html",
+         "falsi-amici-spagnolo-it.html", "ser-or-estar-spanish-en.html", "spanish-false-friends-en.html",
          # «Sobre mí» ya está una vez (sobre-mi.html): las de it y en son la misma página para Google
          "sobre-mi-it.html", "sobre-mi-en.html"}
 
