@@ -55,7 +55,7 @@
     document.title = T.eyebrow + ' | Habla Español con José';
     const niveles = [];
     window.JN_ESCUCHAS.forEach(d => { if(niveles.indexOf(d.nivel) < 0) niveles.push(d.nivel); });
-    cont.innerHTML = '<p class="esc-intro">' + esc(T.lista) + '</p>' + niveles.map(nv =>
+    cont.innerHTML = '<h2>' + esc(T.eyebrow) + '</h2><p class="esc-intro">' + esc(T.lista) + '</p>' + niveles.map(nv =>
       '<h4 class="esc-nivel-h">' + esc(nv) + '</h4><div class="esc-lista">' +
       window.JN_ESCUCHAS.filter(d => d.nivel === nv).map(d =>
         '<a class="esc-fila" href="' + pagina + '?d=' + encodeURIComponent(d.id) + '">' +
