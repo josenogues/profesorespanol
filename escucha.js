@@ -18,19 +18,19 @@
           lento: 'Más despacio', preguntas: 'Preguntas', pregSub: 'Todas sobre lo que has oído.',
           elige: 'Elige', hecho: 'Hecho', trad: 'Traducción',
           ver: 'Ver la transcripción', ocultar: 'Ocultar la transcripción', verTrad: 'Ver la traducción',
-          acento: 'Acento', volver: 'Todos los diálogos', otraFrase: 'Escuchar esta frase', noHay: 'Este diálogo no existe.' },
+          acento: 'Acento', volver: 'Todos los diálogos', dictados: 'Dictados', dictadosSub: 'Escucha una frase y escríbela. Puedes oírla todas las veces que quieras.', dictado: 'Dictado', escribe: 'Escribe lo que oyes…', comprobar: 'Comprobar', bien: '¡Perfecto!', tildes: 'Casi: revisa las tildes.', mal: 'No es exactamente así. Escúchala otra vez.', solucion: 'Ver la frase', frases: 'frases', otraFrase: 'Escuchar esta frase', noHay: 'Este diálogo no existe.' },
     it: { eyebrow: 'Ascolto', lista: 'Brevi dialoghi per allenare l’orecchio al tuo ritmo. Ascoltali prima senza leggere.',
           escucha: 'Ascolta il dialogo senza leggere. Puoi riascoltarlo tutte le volte che vuoi.',
           lento: 'Più lento', preguntas: 'Domande', pregSub: 'Tutte su quello che hai sentito. Se non capisci una domanda, premi «Traduzione».',
           elige: 'Scegli', hecho: 'Fatto', trad: 'Traduzione',
           ver: 'Vedi la trascrizione', ocultar: 'Nascondi la trascrizione', verTrad: 'Vedi la traduzione',
-          acento: 'Accento', volver: 'Tutti i dialoghi', otraFrase: 'Ascolta questa frase', noHay: 'Questo dialogo non esiste.' },
+          acento: 'Accento', volver: 'Tutti i dialoghi', dictados: 'Dettati', dictadosSub: 'Ascolta una frase e scrivila. Puoi riascoltarla tutte le volte che vuoi.', dictado: 'Dettato', escribe: 'Scrivi quello che senti…', comprobar: 'Controlla', bien: 'Perfetto!', tildes: 'Quasi: controlla gli accenti.', mal: 'Non è proprio così. Riascoltala.', solucion: 'Vedi la frase', frases: 'frasi', otraFrase: 'Ascolta questa frase', noHay: 'Questo dialogo non esiste.' },
     en: { eyebrow: 'Listening', lista: 'Short dialogues to train your ear at your own pace. Listen first without reading.',
           escucha: 'Listen to the dialogue without reading. Play it as many times as you like.',
           lento: 'Slower', preguntas: 'Questions', pregSub: 'All about what you heard. If a question is unclear, press “Translation”.',
           elige: 'Choose', hecho: 'Done', trad: 'Translation',
           ver: 'Show the transcript', ocultar: 'Hide the transcript', verTrad: 'Show the translation',
-          acento: 'Accent', volver: 'All dialogues', otraFrase: 'Listen to this line', noHay: 'This dialogue doesn’t exist.' }
+          acento: 'Accent', volver: 'All dialogues', dictados: 'Dictations', dictadosSub: 'Listen to a sentence and write it down. Play it as many times as you like.', dictado: 'Dictation', escribe: 'Write what you hear…', comprobar: 'Check', bien: 'Perfect!', tildes: 'Almost: check the accents.', mal: 'Not quite. Listen again.', solucion: 'Show the sentence', frases: 'sentences', otraFrase: 'Listen to this line', noHay: 'This dialogue doesn’t exist.' }
   }[track];
 
   const esc = s => String(s == null ? '' : s)
@@ -48,9 +48,10 @@
   }
 
   const id = new URLSearchParams(location.search).get('d');
+  const dictado = new URLSearchParams(location.search).get('dictado');
 
   // ── la lista ──
-  if(!id){
+  if(!id && !dictado){
     document.title = T.eyebrow + ' | Habla Español con José';
     const niveles = [];
     window.JN_ESCUCHAS.forEach(d => { if(niveles.indexOf(d.nivel) < 0) niveles.push(d.nivel); });
@@ -63,7 +64,65 @@
           '<span class="esc-nivel">' + esc(d.nivel) + '</span>' +
           '<span class="esc-fila-ac"><img class="bandera" src="banderas/' + esc((ACENTOS[d.acento] || {}).bandera || 'es') +
             '.svg" width="21" height="14" alt=""> ' + esc(((ACENTOS[d.acento] || {}).nombre || {})[track] || '') + '</span>' +
-        '</a>').join('') + '</div>').join('');
+        '</a>').join('') + '</div>').join('') +
+      (window.JN_DICTADOS ? '<h4 class="esc-nivel-h esc-dict-h">' + esc(T.dictados) + '</h4><p class="esc-intro">' + esc(T.dictadosSub) + '</p><div class="esc-lista">' +
+        Object.keys(window.JN_DICTADOS).map(nv =>
+          '<a class="esc-fila" href="' + pagina + '?dictado=' + encodeURIComponent(nv) + '">' +
+            '<span class="esc-play"><i class="ti ti-pencil" aria-hidden="true"></i></span>' +
+            '<span class="esc-fila-tit">' + esc(T.dictado) + ' ' + esc(nv) + '</span>' +
+            '<span class="esc-nivel">' + esc(nv) + '</span>' +
+            '<span class="esc-fila-ac">' + window.JN_DICTADOS[nv].length + ' ' + esc(T.frases) + '</span></a>').join('') + '</div>' : '');
+  } else if(dictado){
+    const frases = (window.JN_DICTADOS || {})[dictado];
+    if(!frases){
+      cont.innerHTML = '<div class="placeholder-box">' + esc(T.noHay) + '<p style="margin:16px 0 0">' +
+        '<a class="button button-secondary" href="' + pagina + '">' + esc(T.volver) + '</a></p></div>';
+      return;
+    }
+    document.title = T.dictado + ' ' + dictado + ' · ' + T.eyebrow + ' | Habla Español con José';
+    const miga = document.getElementById('esc-miga');
+    if(miga) miga.innerHTML = '<a href="' + pagina + '">' + esc(T.eyebrow) + '</a> / ' + esc(T.dictado + ' ' + dictado);
+    cont.innerHTML = '<h3 class="lec-h">' + esc(T.dictado) + ' ' + esc(dictado) + '</h3>' +
+      '<p class="esc-intro">' + esc(T.dictadosSub) + '</p>' +
+      '<ol class="esc-dict">' + frases.map((f, i) =>
+        '<li class="esc-dict-item" data-ok="' + esc(f.es) + '" data-alt="' + esc((f.alt || []).join('|')) + '">' +
+          '<button type="button" class="speak-btn esc-dict-oir" data-text="' + esc(f.es) + '" aria-label="Play"><i class="ti ti-volume" aria-hidden="true"></i></button>' +
+          '<span class="esc-dict-n">' + (i + 1) + '</span>' +
+          '<input type="text" class="exercise-input esc-dict-in" lang="es" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(T.escribe) + '">' +
+          '<button type="button" class="exercise-check esc-dict-check">' + esc(T.comprobar) + '</button>' +
+          '<p class="esc-dict-fb" aria-live="polite"></p>' +
+        '</li>').join('') + '</ol>' +
+      '<p class="lec-pie"><a class="button button-secondary" href="' + pagina + '">' +
+        '<i class="ti ti-arrow-left" aria-hidden="true"></i> ' + esc(T.volver) + '</a></p>';
+    // sin mayúsculas ni signos; las tildes, aparte
+    const limpia = x => x.toLowerCase().replace(/[¿¡.,;:!?«»"“”…()-]/g, ' ').replace(/\s+/g, ' ').trim();
+    const sinTildes = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    function comprueba(li){
+      const val = li.querySelector('.esc-dict-in').value;
+      if(!val.trim()) return;
+      const ok = li.dataset.ok, fb = li.querySelector('.esc-dict-fb');
+      const a = limpia(val), b = limpia(ok);
+      const alts = (li.dataset.alt || '').split('|').filter(Boolean).map(limpia);
+      if(a === b || alts.indexOf(a) >= 0){
+        li.className = 'esc-dict-item esc-dict-bien';
+        fb.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> ' + esc(T.bien);
+      } else if(sinTildes(a) === sinTildes(b)){
+        li.className = 'esc-dict-item esc-dict-casi';
+        fb.innerHTML = esc(T.tildes) + ' <span lang="es">' + esc(ok) + '</span>';
+      } else {
+        li.className = 'esc-dict-item esc-dict-mal';
+        fb.innerHTML = esc(T.mal) + ' <button type="button" class="lec-trad-btn esc-dict-sol">' + esc(T.solucion) + '</button>';
+      }
+    }
+    cont.addEventListener('click', e => {
+      const c = e.target.closest('.esc-dict-check');
+      if(c){ e.stopPropagation(); comprueba(c.closest('li')); return; }
+      const sol = e.target.closest('.esc-dict-sol');
+      if(sol){ e.stopPropagation(); sol.outerHTML = '<span lang="es">' + esc(sol.closest('li').dataset.ok) + '</span>'; }
+    }, true);
+    cont.addEventListener('keydown', e => {
+      if(e.key === 'Enter' && e.target.classList.contains('esc-dict-in')){ e.preventDefault(); e.stopPropagation(); comprueba(e.target.closest('li')); }
+    }, true);
   } else {
     const d = window.JN_ESCUCHAS.find(x => x.id === id);
     if(!d){
