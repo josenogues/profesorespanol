@@ -523,6 +523,9 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
   .bv-btn{justify-content:center}
 }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hablaconjose.com/#web","url":"https://hablaconjose.com/","name":"Habla Español con José","inLanguage":["es","it","en"],"publisher":{"@id":"https://hablaconjose.com/#jose"}},{"@type":"Person","@id":"https://hablaconjose.com/#jose","name":"José","jobTitle":"Profesor de español","description":"Profesor nativo de español. Da clases online por videollamada, a solas o en grupos pequeños, con recursos para alumnos que hablan italiano o inglés.","image":"https://hablaconjose.com/profile.jpg","url":"https://hablaconjose.com/sobre-mi","knowsLanguage":["es","it","en"],"sameAs":["https://www.tiktok.com/@hablaconjose","https://www.instagram.com/hablaconjose/","https://www.youtube.com/@hablaconjose"]},{"@type":"Service","@id":"https://hablaconjose.com/bienvenida#clases","name":"Clases de español online","description":"Clases de español por videollamada con un profesor nativo, solo tú o en un grupo pequeño, y una web que sale de tus clases: ejercicios, lecturas y teoría.","serviceType":"Clases de español online","url":"https://hablaconjose.com/bienvenida","inLanguage":"es","provider":{"@id":"https://hablaconjose.com/#jose"},"areaServed":"Worldwide","availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://hablaconjose.com/bienvenida","availableLanguage":["es","it","en"]},"offers":[{"@type":"Offer","name":"Clase individual (50 minutos)","price":"18.00","priceCurrency":"EUR","url":"https://hablaconjose.com/bienvenida#reservar"},{"@type":"Offer","name":"Clase individual (50 minutos)","price":"15.00","priceCurrency":"GBP","url":"https://hablaconjose.com/bienvenida#reservar"},{"@type":"Offer","name":"Clase en grupo (1 hora, hasta 4 personas; precio por persona)","price":"14.50","priceCurrency":"EUR","url":"https://hablaconjose.com/bienvenida#grupos"},{"@type":"Offer","name":"Clase en grupo (1 hora, hasta 4 personas; precio por persona)","price":"12.00","priceCurrency":"GBP","url":"https://hablaconjose.com/bienvenida#grupos"}]}]}
+</script>
 </head>
 <body class="bv-pag">
 <aside class="menu">
@@ -861,6 +864,19 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
   var dedo = window.matchMedia('(max-width:900px), (pointer:coarse)');
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
   var FOTOS = ['nivel', 'tema', 'curso'];
+  // las fotos van en WebP (pesan casi la mitad que en JPG). Si el navegador no
+  // lo entiende (muy viejo), se cambian a la JPG de siempre, que sigue al lado.
+  var WEBP = true;
+  function imagen(base){ return base + (WEBP ? '.webp' : '.jpg'); }
+  (function(){
+    var prueba = new Image();
+    prueba.onerror = function(){
+      WEBP = false;
+      document.querySelectorAll('img[src$=".webp"]').forEach(function(i){ i.src = i.getAttribute('src').replace(/\.webp$/, '.jpg'); });
+      document.querySelectorAll('video[poster$=".webp"]').forEach(function(v){ v.setAttribute('poster', v.getAttribute('poster').replace(/\.webp$/, '.jpg')); });
+    };
+    prueba.src = 'data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==';
+  })();
 
   function juega(v){ if(quieto.matches || !v || !v.play) return; var p = v.play(); if(p && p.catch) p.catch(function(){}); }
   function para(v){ if(v && v.pause) v.pause(); }
@@ -943,12 +959,12 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
     pasos.forEach(function(c){
       var n = c.dataset.escena, tipo = c.dataset.tipo, m = medios[n];
       if(tipo === 'fotos'){
-        [].forEach.call(m.children, function(im){ im.src = 'bienvenida/practica-' + im.dataset.foto + '-' + l + '.jpg'; });
+        [].forEach.call(m.children, function(im){ im.src = imagen('bienvenida/practica-' + im.dataset.foto + '-' + l); });
         return;
       }
       var base = 'bienvenida/escena-' + (tipo === 'movil' ? 'movil-' : '') + n + '-' + l;
       if(m.getAttribute('src') === base + '.mp4') return;
-      m.setAttribute('poster', base + '.jpg');
+      m.setAttribute('poster', imagen(base));
       m.setAttribute('src', base + '.mp4');
     });
   }
@@ -1104,8 +1120,8 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
     document.querySelectorAll('[data-pag]').forEach(function(a){
       a.href = a.dataset.pag + '-' + l + '.html' + (a.dataset.q || '');
     });
-    document.getElementById('bv-muestra-img').src = 'bienvenida/escena-lectura-' + l + '.jpg';
-    document.getElementById('bv-dos-img').src = 'bienvenida/escena-practica-' + l + '.jpg';
+    document.getElementById('bv-muestra-img').src = imagen('bienvenida/escena-lectura-' + l);
+    document.getElementById('bv-dos-img').src = imagen('bienvenida/escena-practica-' + l);
     document.querySelectorAll('.bv-idiomas button').forEach(function(b){
       var si = b.dataset.l === l; b.classList.toggle('active', si); b.setAttribute('aria-pressed', si);
     });
@@ -1114,7 +1130,7 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
     var cual = (movil ? 'movil-' : '') + l, src = 'bienvenida/recorrido-' + cual + '.mp4';
     document.getElementById('bv-pantalla').classList.toggle('es-movil', movil);
     if(v.getAttribute('src') !== src){
-      v.setAttribute('poster', 'bienvenida/portada-' + cual + '.jpg');
+      v.setAttribute('poster', imagen('bienvenida/portada-' + cual));
       v.setAttribute('src', src);
       if(quieto.matches) v.removeAttribute('autoplay'); else juega(v);
     }

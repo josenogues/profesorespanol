@@ -22,6 +22,9 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from firebase_falso import monta
 from playwright.sync_api import sync_playwright
+import atexit, subprocess as _sp
+# al acabar (bien o con sys.exit), las fotos nuevas también en WebP (herramientas/webp.py)
+atexit.register(lambda: _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "webp.py")]))
 
 
 def mas(d): return (datetime.date.today() + datetime.timedelta(days=d)).isoformat()

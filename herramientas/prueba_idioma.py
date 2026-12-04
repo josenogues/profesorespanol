@@ -89,13 +89,47 @@ with sync_playwright() as p:
         c.close()
 
     # las páginas que no son de ninguna pista cambian al cambiar de idioma, sin recargar
-    c, pg = abre(br, "sobre-mi.html", "es")
+    c, pg = abre(br, "privacidad.html", "es")
     pg.locator('.lang-track-btn[data-track="it"]').click()
     pg.wait_for_timeout(300)
-    comprueba(pg.locator(".breadcrumb").inner_text().strip() == "Home / Chi sono"
+    comprueba(pg.locator(".breadcrumb").inner_text().strip() == "Home / Informativa sulla privacy"
               and "Insegnante di spagnolo" in pg.locator("footer").inner_text()
               and pg.locator(".theme-switch").get_attribute("title") == "Modalità scura",
               "en una página común, cambiar a italiano cambia ruta, pie y rótulos al momento")
+    c.close()
+
+    # «Sobre mí» tiene una página por idioma (sobre-mi, sobre-mi-it, sobre-mi-en)
+    # (sin pista fija: abre() la volvería a poner en cada página y saltaría de vuelta)
+    c, pg = abre(br, "sobre-mi.html")
+    pg.locator('.lang-track-btn[data-track="it"]').click()
+    pg.wait_for_url("**/sobre-mi-it.html")
+    pg.wait_for_timeout(300)
+    comprueba(pg.locator(".breadcrumb").inner_text().strip() == "Home / Chi sono"
+              and pg.locator(".hero-bio-it").is_visible() and not pg.locator(".hero-bio-es").is_visible(),
+              "en «Sobre mí», cambiar a italiano lleva a sobre-mi-it")
+    pg.locator('.lang-track-btn[data-track="es"]').click()
+    pg.wait_for_url("**/sobre-mi.html")
+    comprueba(True, "y volver al español, a sobre-mi")
+    c.close()
+    c, pg = abre(br, "sobre-mi.html", "en")
+    comprueba(pg.url.endswith("/sobre-mi-en.html") and pg.locator("html").get_attribute("lang") == "en",
+              "quien ya eligió inglés y abre sobre-mi, va a sobre-mi-en")
+    c.close()
+    c = br.new_context(viewport={"width": 1200, "height": 800}, locale="en-US")
+    pg = c.new_page()
+    pg.goto(B + "/sobre-mi-en.html", wait_until="load")
+    pg.wait_for_timeout(600)
+    comprueba(pg.url.endswith("/sobre-mi-en.html") and pg.locator(".hero-bio-en").is_visible()
+              and "What my students say" in pg.locator(".reviews-section").inner_text()
+              and "November 16, 2026" in pg.locator(".reviews-section").inner_text(),
+              "quien llega de Google a sobre-mi-en (sin idioma elegido) lo ve todo en inglés")
+    c.close()
+    c = br.new_context(viewport={"width": 1200, "height": 800}, locale="en-US")
+    pg = c.new_page()
+    pg.goto(B + "/sobre-mi.html", wait_until="load")
+    pg.wait_for_timeout(400)
+    comprueba(pg.url.endswith("/sobre-mi.html"),
+              "sin idioma elegido, sobre-mi no salta solo (Google lee con el navegador en inglés)")
     c.close()
 
     print("\n═══ en un móvil estrecho ═══")

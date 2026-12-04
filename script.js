@@ -141,7 +141,8 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
     const en = document.querySelector('.hero-bio-en');
     const translation = document.querySelector('.hero-bio-translation');
     if(!es) return; // esta página no tiene presentación bilingüe
-    const t = getTrack();
+    // sobre-mi-it / sobre-mi-en: sin idioma elegido, el de la página
+    const t = getTrack() || (location.pathname.match(/-(it|en)(?:\.html)?$/) || [])[1];
     const showTranslated = t === 'it' || t === 'en';
     es.style.display = showTranslated ? 'none' : '';
     if(it) it.style.display = t === 'it' ? '' : 'none';
@@ -298,6 +299,14 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
       const t = langBtn.dataset.track;
       setTrack(t);
       const current = location.pathname.split('/').pop() || '';
+      // páginas con una dirección por idioma que no acaban en -es (sobre-mi,
+      // sobre-mi-it, sobre-mi-en): dicen en su <head> cuál es la de cada idioma
+      const otra = document.querySelector('link[rel="alternate"][hreflang="' + t + '"]');
+      if(otra){
+        const suya = otra.getAttribute('href').split('/').pop();
+        if(suya !== current.replace(/\.html$/, '')) window.location.href = suya + (/\.html$/.test(current) ? '.html' : '');
+        return;
+      }
       // en Cloudflare la dirección llega sin «.html» (clase-motor-it): antes
       // no cuadraba y el botón cambiaba el idioma pero no la página
       const m = current.match(/^(.+)-(it|en|es)(?:\.html)?$/);
@@ -981,7 +990,7 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
   // «Sobre mí» y la privacidad son para todos: la bienvenida enlaza con ellas.
   // Y las páginas escaparate (falsi-amici-spagnolo-it…), hechas para quien
   // llega desde Google o los vídeos: van también en robots.txt y el sitemap.
-  if(/^(sobre-mi|privacidad|falsi-amici-spagnolo-it)(\.html)?$/.test(pag) && !pista && !/[?&]oobCode=/.test(location.search)) return;
+  if(/^(sobre-mi(-it|-en)?|privacidad|falsi-amici-spagnolo-it)(\.html)?$/.test(pag) && !pista && !/[?&]oobCode=/.test(location.search)) return;
   if(esMuestra && !pista && !/[?&]oobCode=/.test(location.search)){
     const pon = function(){
       const main = document.querySelector('main');
@@ -1466,7 +1475,7 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
     const pag = url.split('/').pop();
     if(/^clase-|^mis-clases-/.test(pag)) return 'clase';
     if(/^ejercicios-/.test(pag)) return 'ejercicios';
-    if(/^(index|sobre-mi|privacidad)\.html/.test(pag)) return '';
+    if(/^(index|sobre-mi(-it|-en)?|privacidad)\.html/.test(pag)) return '';
     return 'teoria';
   }
 

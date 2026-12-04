@@ -31,6 +31,26 @@ if _bv.returncode:
 elif _bv.stdout.startswith("rehechas"):
     apunta("bienvenida por idiomas", _bv.stdout.strip() + " (estaban desfasadas; pasa herramientas/versiones.py)")
 
+# lo mismo con «Sobre mí» (sobre-mi-it y sobre-mi-en salen de sobre-mi.html)
+_sm = subprocess.run([sys.executable, os.path.join(REPO, "herramientas", "sobre_mi_idiomas.py")],
+                     capture_output=True, text=True)
+if _sm.returncode:
+    apunta("«Sobre mí» por idiomas", (_sm.stderr or _sm.stdout).strip()[-200:])
+elif _sm.stdout.startswith("rehechas"):
+    apunta("«Sobre mí» por idiomas", _sm.stdout.strip() + " (estaban desfasadas; pasa herramientas/versiones.py)")
+
+# las fotos de la bienvenida en WebP (hace las que falten o estén atrasadas)
+_wp = subprocess.run([sys.executable, os.path.join(REPO, "herramientas", "webp.py")], capture_output=True, text=True)
+_wp2 = subprocess.run([sys.executable, os.path.join(REPO, "herramientas", "webp.py"), "--mira"], capture_output=True, text=True)
+if _wp.returncode or _wp2.returncode:
+    apunta("fotos en WebP", ((_wp.stderr or "") + _wp2.stdout).strip()[-200:])
+
+# la ficha para Google de las españolas (las otras las ponen los dos de arriba)
+_dg = subprocess.run([sys.executable, os.path.join(REPO, "herramientas", "datos_google.py"), "--mira"],
+                     capture_output=True, text=True)
+if _dg.returncode:
+    apunta("ficha para Google", (_dg.stdout or _dg.stderr).strip()[-200:] + " (pasa herramientas/datos_google.py)")
+
 PAGINAS = sorted(os.path.basename(p) for p in glob.glob(REPO + "/*.html"))
 EXISTE = set(PAGINAS)
 CUERPO = {p: open(os.path.join(REPO, p), encoding="utf-8").read() for p in PAGINAS}

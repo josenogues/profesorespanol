@@ -18,6 +18,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import datos_google  # noqa: E402
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTE = os.path.join(REPO, "bienvenida.html")
 
@@ -100,6 +103,10 @@ def hace(l):
            '<meta property="og:locale" content="%s">' % LOCALE[l])
     cambia('<link rel="canonical" href="https://hablaconjose.com/bienvenida">',
            '<link rel="canonical" href="https://hablaconjose.com/bienvenida-%s">' % l)
+    # la ficha para Google, en este idioma (datos_google.py)
+    s = datos_google.pon(s, l, "bienvenida")
+    # «Sobre mí», el de este idioma
+    s = s.replace('href="sobre-mi.html"', 'href="sobre-mi-%s.html"' % l)
     # el logo vuelve a esta misma bienvenida
     s = s.replace('href="bienvenida.html"', 'href="bienvenida-%s.html"' % l)
     # la clase de muestra y su lectura, en este idioma
