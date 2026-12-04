@@ -102,6 +102,10 @@ bueno; lo pequeño y claro, hacerlo.
   Cómo funciona, Pruébalo, Reservar y abajo Entrar; fondo de cuaderno). Orden
   (24–25 nov, ideas de José): el degradado con «¡Hola!» y la ventana con el
   **vídeo** entera dentro del violeta (los dos botones, del mismo tamaño).
+  Desde el 4 dic 2026 (José, para bajar menos): saludo · presentación ·
+  «¡Pruébalo gratis!» · «¿Empezamos?» (precios) · el bloc «¿Cómo funciona?»
+  al final. Bajo la tarjeta del grupo, la **lista de espera** (formulario de
+  Google de José; contado en Privacidad).
 - La **presentación**, en el ordenador con **fondo fijo**: la frase «Lo mejor
   de una plataforma online, con la conversación de un profesor nativo»
   (alineada a la izquierda, a todo lo ancho) y, al seguir bajando sin que
