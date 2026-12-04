@@ -2188,6 +2188,8 @@ ${nextHTML}<div class="ex-signal-btns">${btns}</div></div>`;
   }
 
   modeCards.forEach(btn => {
+    // «Escuchar» es un enlace a su página, no un modo de esta
+    if(!btn.dataset.mode) return;
     btn.addEventListener('click', () => showMode(btn.dataset.mode));
   });
   modeBackBtns.forEach(btn => {

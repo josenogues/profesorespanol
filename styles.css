@@ -572,8 +572,10 @@ body:has(.apu-boton) footer,body:has(.cita-boton) footer{padding-bottom:96px}
 /* Tres maneras de hacer ejercicios, las tres igual de grandes y en fila.
    Antes «Cursos» ocupaba el ancho entero y las otras dos iban debajo, y
    eso no se leía como tres opciones sino como un cajón desordenado. */
-.ex-mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:8px}
-@media(max-width:880px){.ex-mode-grid{grid-template-columns:1fr}}
+.ex-mode-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:8px}
+@media(max-width:1180px){.ex-mode-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.ex-mode-grid{grid-template-columns:1fr}}
+a.ex-mode-card{text-decoration:none;color:inherit;line-height:normal}
 .ex-mode-card{display:flex;flex-direction:column;border:1px solid var(--border);background:var(--card-bg);border-radius:6px;padding:26px 22px;cursor:pointer;text-align:left;transition:.15s;font-family:var(--font-body)}
 .ex-mode-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(58,69,112,.14);border-color:var(--primary)}
 .ex-mode-card i{font-size:26px;color:var(--primary-dark);display:block;margin-bottom:12px}
@@ -1328,7 +1330,14 @@ body[data-category="clases"] .eyebrow{background:var(--c-clases-t);color:var(--c
 /* ── Escuchar (escucha-XX.html, dic 2026) ── */
 .esc-intro{margin:0 0 18px;font-size:16px;color:var(--muted)}
 .esc-nivel-h{margin:22px 0 6px;font-size:15px;font-weight:800;color:var(--c-ejer-d);letter-spacing:.04em}
-.esc-dict-h{margin-top:34px}
+.esc-pestanas{display:flex;gap:4px;margin:4px 0 18px;border-bottom:1px solid var(--border)}
+.esc-pest{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;margin-bottom:-1px;border:0;border-bottom:3px solid transparent;
+  background:none;color:var(--muted);font:inherit;font-weight:800;font-size:16.5px;cursor:pointer}
+.esc-pest:hover{color:var(--text)}
+.esc-pest[aria-selected="true"]{color:var(--text);border-bottom-color:var(--c-ejer)}
+.esc-pest[aria-selected="true"] .ti{color:var(--c-ejer)}
+.esc-pest-n{font-size:13px;font-weight:800;padding:1px 8px;border-radius:6px;background:var(--c-ejer-t);color:var(--c-ejer-d)}
+.esc-panel > .esc-nivel-h:first-of-type{margin-top:8px}
 .esc-dict{list-style:none;margin:0;padding:0}
 .esc-dict-item{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:10px;padding:12px 14px;margin:0 0 10px;
   background:var(--card-bg);border:1px solid var(--border);border-radius:6px}
@@ -1344,7 +1353,7 @@ body[data-category="clases"] .eyebrow{background:var(--c-clases-t);color:var(--c
 .esc-dict-mal{border-color:var(--c-teoria)}
 @media (max-width:640px){.esc-dict-item{grid-template-columns:auto auto 1fr}.esc-dict-check{grid-column:1/-1}}
 .esc-lista{display:flex;flex-direction:column;border-top:1px solid var(--border)}
-.esc-fila{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:14px;padding:14px 6px;
+.esc-fila{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:14px 6px;
   border-bottom:1px solid var(--border);color:var(--text);text-decoration:none}
 .esc-fila:hover .esc-fila-tit{color:var(--c-ejer-d)}
 .esc-play{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
@@ -1384,8 +1393,8 @@ body[data-category="clases"] .eyebrow{background:var(--c-clases-t);color:var(--c
 .esc-quien.esc-javi{color:var(--c-teoria)}
 .esc-trad{display:block;font-size:14.5px;font-style:italic;color:var(--muted)}
 @media (max-width:640px){
-  .esc-fila{grid-template-columns:auto 1fr auto;row-gap:2px}
-  .esc-fila-ac{grid-column:2/4}
+  .esc-fila{grid-template-columns:auto 1fr;row-gap:2px}
+  .esc-fila-ac{grid-column:2/3}
 }
 
 @media(max-width:900px){

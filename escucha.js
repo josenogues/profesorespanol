@@ -18,25 +18,26 @@
           lento: 'Más despacio', preguntas: 'Preguntas', pregSub: 'Todas sobre lo que has oído.',
           elige: 'Elige', hecho: 'Hecho', trad: 'Traducción',
           ver: 'Ver la transcripción', ocultar: 'Ocultar la transcripción', verTrad: 'Ver la traducción',
-          acento: 'Acento', volver: 'Todos los diálogos', dictados: 'Dictados', dictadosSub: 'Escucha una frase y escríbela. Puedes oírla todas las veces que quieras.', dictado: 'Dictado', escribe: 'Escribe lo que oyes…', comprobar: 'Comprobar', bien: '¡Perfecto!', tildes: 'Casi: revisa las tildes.', mal: 'No es exactamente así. Escúchala otra vez.', solucion: 'Ver la frase', frases: 'frases', otraFrase: 'Escuchar esta frase', noHay: 'Este diálogo no existe.' },
+          acento: 'Acento', volver: 'Todos los diálogos', volverDict: 'Todos los dictados', dialogos: 'Diálogos', dictados: 'Dictados', dictadosSub: 'Escucha una frase y escríbela. Puedes oírla todas las veces que quieras.', dictado: 'Dictado', escribe: 'Escribe lo que oyes…', comprobar: 'Comprobar', bien: '¡Perfecto!', tildes: 'Casi: revisa las tildes.', mal: 'No es exactamente así. Escúchala otra vez.', solucion: 'Ver la frase', frases: 'frases', otraFrase: 'Escuchar esta frase', noHay: 'Este diálogo no existe.' },
     it: { eyebrow: 'Ascolto', lista: 'Brevi dialoghi per allenare l’orecchio al tuo ritmo. Ascoltali prima senza leggere.',
           escucha: 'Ascolta il dialogo senza leggere. Puoi riascoltarlo tutte le volte che vuoi.',
           lento: 'Più lento', preguntas: 'Domande', pregSub: 'Tutte su quello che hai sentito. Se non capisci una domanda, premi «Traduzione».',
           elige: 'Scegli', hecho: 'Fatto', trad: 'Traduzione',
           ver: 'Vedi la trascrizione', ocultar: 'Nascondi la trascrizione', verTrad: 'Vedi la traduzione',
-          acento: 'Accento', volver: 'Tutti i dialoghi', dictados: 'Dettati', dictadosSub: 'Ascolta una frase e scrivila. Puoi riascoltarla tutte le volte che vuoi.', dictado: 'Dettato', escribe: 'Scrivi quello che senti…', comprobar: 'Controlla', bien: 'Perfetto!', tildes: 'Quasi: controlla gli accenti.', mal: 'Non è proprio così. Riascoltala.', solucion: 'Vedi la frase', frases: 'frasi', otraFrase: 'Ascolta questa frase', noHay: 'Questo dialogo non esiste.' },
+          acento: 'Accento', volver: 'Tutti i dialoghi', volverDict: 'Tutti i dettati', dialogos: 'Dialoghi', dictados: 'Dettati', dictadosSub: 'Ascolta una frase e scrivila. Puoi riascoltarla tutte le volte che vuoi.', dictado: 'Dettato', escribe: 'Scrivi quello che senti…', comprobar: 'Controlla', bien: 'Perfetto!', tildes: 'Quasi: controlla gli accenti.', mal: 'Non è proprio così. Riascoltala.', solucion: 'Vedi la frase', frases: 'frasi', otraFrase: 'Ascolta questa frase', noHay: 'Questo dialogo non esiste.' },
     en: { eyebrow: 'Listening', lista: 'Short dialogues to train your ear at your own pace. Listen first without reading.',
           escucha: 'Listen to the dialogue without reading. Play it as many times as you like.',
           lento: 'Slower', preguntas: 'Questions', pregSub: 'All about what you heard. If a question is unclear, press “Translation”.',
           elige: 'Choose', hecho: 'Done', trad: 'Translation',
           ver: 'Show the transcript', ocultar: 'Hide the transcript', verTrad: 'Show the translation',
-          acento: 'Accent', volver: 'All dialogues', dictados: 'Dictations', dictadosSub: 'Listen to a sentence and write it down. Play it as many times as you like.', dictado: 'Dictation', escribe: 'Write what you hear…', comprobar: 'Check', bien: 'Perfect!', tildes: 'Almost: check the accents.', mal: 'Not quite. Listen again.', solucion: 'Show the sentence', frases: 'sentences', otraFrase: 'Listen to this line', noHay: 'This dialogue doesn’t exist.' }
+          acento: 'Accent', volver: 'All dialogues', volverDict: 'All dictations', dialogos: 'Dialogues', dictados: 'Dictations', dictadosSub: 'Listen to a sentence and write it down. Play it as many times as you like.', dictado: 'Dictation', escribe: 'Write what you hear…', comprobar: 'Check', bien: 'Perfect!', tildes: 'Almost: check the accents.', mal: 'Not quite. Listen again.', solucion: 'Show the sentence', frases: 'sentences', otraFrase: 'Listen to this line', noHay: 'This dialogue doesn’t exist.' }
   }[track];
 
   const esc = s => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const ACENTOS = window.JN_ACENTOS || {};
   const pagina = 'escucha-' + track + '.html';
+  const NIVELES = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
   // la etiqueta del acento: bandera + sitio; al tocarla, la ventanita
   function etiqueta(clave){
@@ -50,28 +51,59 @@
   const id = new URLSearchParams(location.search).get('d');
   const dictado = new URLSearchParams(location.search).get('dictado');
 
-  // ── la lista ──
+  // ── la lista: dos pestañas, Diálogos y Dictados ──
+  // Los diálogos, por nivel; dentro de cada nivel, primero España y luego
+  // América, en el orden de JN_ACENTOS. Los dictados, en su pestaña (antes
+  // iban debajo de todo y no se veían). #dictados abre esa pestaña.
   if(!id && !dictado){
     document.title = T.eyebrow + ' | Habla Español con José';
-    const niveles = [];
-    window.JN_ESCUCHAS.forEach(d => { if(niveles.indexOf(d.nivel) < 0) niveles.push(d.nivel); });
-    cont.innerHTML = '<h2>' + esc(T.eyebrow) + '</h2><p class="esc-intro">' + esc(T.lista) + '</p>' + niveles.map(nv =>
+    const ordenAc = Object.keys(ACENTOS);
+    const dialogos = window.JN_ESCUCHAS.map((d, i) => ({ d: d, i: i }))
+      .sort((x, y) => (NIVELES.indexOf(x.d.nivel) - NIVELES.indexOf(y.d.nivel)) ||
+        (ordenAc.indexOf(x.d.acento) - ordenAc.indexOf(y.d.acento)) || (x.i - y.i))
+      .map(x => x.d);
+    const niveles = NIVELES.filter(nv => dialogos.some(d => d.nivel === nv));
+    const DICT = window.JN_DICTADOS || {};
+    const nivDict = NIVELES.filter(nv => DICT[nv]);
+    // sin etiqueta de nivel en cada fila: ya lo dice el apartado o el título
+    const fila = (href, icono, tit, lado, lang) =>
+      '<a class="esc-fila" href="' + href + '">' +
+        '<span class="esc-play"><i class="ti ' + icono + '" aria-hidden="true"></i></span>' +
+        '<span class="esc-fila-tit"' + (lang ? ' lang="es"' : '') + '>' + esc(tit) + '</span>' +
+        '<span class="esc-fila-ac">' + lado + '</span></a>';
+    const panelDial = niveles.map(nv =>
       '<h4 class="esc-nivel-h">' + esc(nv) + '</h4><div class="esc-lista">' +
-      window.JN_ESCUCHAS.filter(d => d.nivel === nv).map(d =>
-        '<a class="esc-fila" href="' + pagina + '?d=' + encodeURIComponent(d.id) + '">' +
-          '<span class="esc-play"><i class="ti ti-player-play" aria-hidden="true"></i></span>' +
-          '<span class="esc-fila-tit" lang="es">' + esc(d.titulo) + '</span>' +
-          '<span class="esc-nivel">' + esc(d.nivel) + '</span>' +
-          '<span class="esc-fila-ac"><img class="bandera" src="banderas/' + esc((ACENTOS[d.acento] || {}).bandera || 'es') +
-            '.svg" width="21" height="14" alt=""> ' + esc(((ACENTOS[d.acento] || {}).nombre || {})[track] || '') + '</span>' +
-        '</a>').join('') + '</div>').join('') +
-      (window.JN_DICTADOS ? '<h4 class="esc-nivel-h esc-dict-h">' + esc(T.dictados) + '</h4><p class="esc-intro">' + esc(T.dictadosSub) + '</p><div class="esc-lista">' +
-        Object.keys(window.JN_DICTADOS).map(nv =>
-          '<a class="esc-fila" href="' + pagina + '?dictado=' + encodeURIComponent(nv) + '">' +
-            '<span class="esc-play"><i class="ti ti-pencil" aria-hidden="true"></i></span>' +
-            '<span class="esc-fila-tit">' + esc(T.dictado) + ' ' + esc(nv) + '</span>' +
-            '<span class="esc-nivel">' + esc(nv) + '</span>' +
-            '<span class="esc-fila-ac">' + window.JN_DICTADOS[nv].length + ' ' + esc(T.frases) + '</span></a>').join('') + '</div>' : '');
+      dialogos.filter(d => d.nivel === nv).map(d => {
+        const ac = ACENTOS[d.acento] || {};
+        return fila(pagina + '?d=' + encodeURIComponent(d.id), 'ti-player-play', d.titulo,
+          '<img class="bandera" src="banderas/' + esc(ac.bandera || 'es') + '.svg" width="21" height="14" alt=""> ' +
+          esc((ac.nombre || {})[track] || ''), true);
+      }).join('') + '</div>').join('');
+    const panelDict = '<p class="esc-intro">' + esc(T.dictadosSub) + '</p><div class="esc-lista">' +
+      nivDict.map(nv => fila(pagina + '?dictado=' + encodeURIComponent(nv), 'ti-pencil',
+        T.dictado + ' ' + nv, DICT[nv].length + ' ' + esc(T.frases))).join('') + '</div>';
+    const pest = (k, icono, txt, n) =>
+      '<button type="button" class="esc-pest" role="tab" id="esc-pest-' + k + '" aria-controls="esc-panel-' + k + '">' +
+        '<i class="ti ' + icono + '" aria-hidden="true"></i> ' + esc(txt) + ' <span class="esc-pest-n">' + n + '</span></button>';
+    cont.innerHTML = '<h2>' + esc(T.eyebrow) + '</h2>' +
+      '<div class="esc-pestanas" role="tablist">' +
+        pest('dialogos', 'ti-headphones', T.dialogos, dialogos.length) +
+        (nivDict.length ? pest('dictados', 'ti-pencil', T.dictados, nivDict.length) : '') + '</div>' +
+      '<div class="esc-panel" role="tabpanel" id="esc-panel-dialogos" aria-labelledby="esc-pest-dialogos">' +
+        '<p class="esc-intro">' + esc(T.lista) + '</p>' + panelDial + '</div>' +
+      (nivDict.length ? '<div class="esc-panel" role="tabpanel" id="esc-panel-dictados" aria-labelledby="esc-pest-dictados">' + panelDict + '</div>' : '');
+    function muestra(k, apunta){
+      if(!document.getElementById('esc-panel-' + k)) k = 'dialogos';
+      cont.querySelectorAll('.esc-pest').forEach(b => {
+        const si = b.id === 'esc-pest-' + k;
+        b.setAttribute('aria-selected', si ? 'true' : 'false');
+        b.tabIndex = si ? 0 : -1;
+      });
+      cont.querySelectorAll('.esc-panel').forEach(p => { p.hidden = p.id !== 'esc-panel-' + k; });
+      if(apunta) history.replaceState(null, '', k === 'dictados' ? '#dictados' : location.pathname + location.search);
+    }
+    cont.querySelectorAll('.esc-pest').forEach(b => b.addEventListener('click', () => muestra(b.id.replace('esc-pest-', ''), true)));
+    muestra(location.hash === '#dictados' ? 'dictados' : 'dialogos', false);
   } else if(dictado){
     const frases = (window.JN_DICTADOS || {})[dictado];
     if(!frases){
@@ -81,7 +113,7 @@
     }
     document.title = T.dictado + ' ' + dictado + ' · ' + T.eyebrow + ' | Habla Español con José';
     const miga = document.getElementById('esc-miga');
-    if(miga) miga.innerHTML = '<a href="' + pagina + '">' + esc(T.eyebrow) + '</a> / ' + esc(T.dictado + ' ' + dictado);
+    if(miga) miga.innerHTML = '<a href="' + pagina + '">' + esc(T.eyebrow) + '</a> / <a href="' + pagina + '#dictados">' + esc(T.dictados) + '</a> / ' + esc(dictado);
     cont.innerHTML = '<h3 class="lec-h">' + esc(T.dictado) + ' ' + esc(dictado) + '</h3>' +
       '<p class="esc-intro">' + esc(T.dictadosSub) + '</p>' +
       '<ol class="esc-dict">' + frases.map((f, i) =>
@@ -92,8 +124,8 @@
           '<button type="button" class="exercise-check esc-dict-check">' + esc(T.comprobar) + '</button>' +
           '<p class="esc-dict-fb" aria-live="polite"></p>' +
         '</li>').join('') + '</ol>' +
-      '<p class="lec-pie"><a class="button button-secondary" href="' + pagina + '">' +
-        '<i class="ti ti-arrow-left" aria-hidden="true"></i> ' + esc(T.volver) + '</a></p>';
+      '<p class="lec-pie"><a class="button button-secondary" href="' + pagina + '#dictados">' +
+        '<i class="ti ti-arrow-left" aria-hidden="true"></i> ' + esc(T.volverDict) + '</a></p>';
     // sin mayúsculas ni signos; las tildes, aparte
     const limpia = x => x.toLowerCase().replace(/[¿¡.,;:!?«»"“”…()-]/g, ' ').replace(/\s+/g, ' ').trim();
     const sinTildes = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '');

@@ -101,6 +101,10 @@ bueno; lo pequeño y claro, hacerlo.
   altavoz = volver a pasar ese script** (la caché no gasta lo ya grabado).
 - **Práctica → Escuchar** (`escucha-XX.html`, datos en `escuchas.js`, página en
   `escucha.js`): diálogos para entrenar el oído por su cuenta (no para clase).
+  Cuarta tarjeta de la portada de Práctica (con Cursos, Por nivel y Por tema).
+  La página tiene **dos pestañas, Diálogos y Dictados** (`#dictados` abre la
+  segunda); los diálogos, por nivel y, dentro, primero España y luego América
+  (orden de `JN_ACENTOS`).
   José quiere **muchos países** (no solo España, México y Argentina): hay Madrid,
   Sevilla, México, Argentina, Uruguay, Cuba, Puerto Rico, Guatemala, Colombia,
   Chile, Perú, Venezuela y R. Dominicana, de A1 a C1 (21 diálogos), cada uno con voces nativas.
