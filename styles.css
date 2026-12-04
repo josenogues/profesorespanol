@@ -18,8 +18,8 @@
 @font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url("fuentes/nunito-latin.woff2?v=76388dbfe3") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* ── iconos:inicio ── generado por herramientas/iconos.py: no editar a mano ──
-   Tabler Icons 3.51.0 (MIT, https://tabler.io/icons): solo los 86 que usa la web. */
-@font-face{font-family:"tabler-icons";font-style:normal;font-weight:400;font-display:block;src:url("fuentes/iconos.woff2?v=8f49362df1") format("woff2")}
+   Tabler Icons 3.51.0 (MIT, https://tabler.io/icons): solo los 88 que usa la web. */
+@font-face{font-family:"tabler-icons";font-style:normal;font-weight:400;font-display:block;src:url("fuentes/iconos.woff2?v=86682b1cf0") format("woff2")}
 .ti{font-family:"tabler-icons" !important;speak:none;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .ti-adjustments-horizontal:before{content:"\ec38"}
 .ti-alert-triangle:before{content:"\ea06"}
@@ -60,6 +60,7 @@
 .ti-file-description:before{content:"\f028"}
 .ti-file-text:before{content:"\eaa2"}
 .ti-files:before{content:"\edef"}
+.ti-headphones:before{content:"\eabd"}
 .ti-home:before{content:"\eac1"}
 .ti-info-circle:before{content:"\eac5"}
 .ti-key:before{content:"\eac7"}
@@ -81,6 +82,7 @@
 .ti-phone:before{content:"\eb09"}
 .ti-pin:before{content:"\ec9c"}
 .ti-plane:before{content:"\eb6f"}
+.ti-player-pause:before{content:"\ed45"}
 .ti-player-play:before{content:"\ed46"}
 .ti-plus:before{content:"\eb0b"}
 .ti-presentation:before{content:"\eb70"}
@@ -1323,6 +1325,53 @@ body[data-category="clases"] .eyebrow{background:var(--c-clases-t);color:var(--c
 .lec-escribe .apu-texto{min-height:190px;font-size:16px;line-height:1.6}
 .lec-nota{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
 .lec-pie{margin:22px 0 0}
+/* ── Escuchar (escucha-XX.html, dic 2026) ── */
+.esc-intro{margin:0 0 18px;font-size:16px;color:var(--muted)}
+.esc-lista{display:flex;flex-direction:column;border-top:1px solid var(--border)}
+.esc-fila{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:14px;padding:14px 6px;
+  border-bottom:1px solid var(--border);color:var(--text);text-decoration:none}
+.esc-fila:hover .esc-fila-tit{color:var(--c-ejer-d)}
+.esc-play{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+  background:var(--c-ejer);color:#fff;font-size:19px}
+.esc-fila-tit{font-weight:800;font-size:17.5px}
+.esc-fila-ac{font-size:14.5px;color:var(--muted);white-space:nowrap}
+.esc-nivel{display:inline-block;padding:2px 9px;border-radius:6px;background:var(--c-ejer-t);color:var(--c-ejer-d);
+  font-weight:800;font-size:13.5px}
+.esc-etiquetas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 16px}
+.esc-acento{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border:1px solid var(--border);border-radius:6px;
+  background:var(--card-bg);color:var(--text-secondary);font:inherit;font-size:14.5px;cursor:pointer}
+.esc-acento .ti{color:var(--c-ejer)}
+.esc-acento:hover,.esc-acento[aria-expanded="true"]{border-color:var(--c-ejer)}
+.esc-burbuja ul{margin:6px 0 0;padding-left:18px}
+.esc-burbuja li{margin:3px 0}
+.esc-oir{margin-top:0}
+.esc-consigna{margin:0 0 12px;font-size:15.5px;color:var(--muted)}
+.esc-player{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.esc-boton{width:56px;height:56px;border-radius:50%;border:0;background:var(--c-ejer);color:#fff;font-size:26px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;flex:none}
+.esc-boton:hover{background:var(--c-ejer-d)}
+.esc-barra{flex:1;min-width:140px;height:8px;border-radius:4px;background:var(--c-ejer-t);cursor:pointer;overflow:hidden}
+.esc-barra-lleno{height:100%;width:0;background:var(--c-ejer)}
+.esc-tiempo{font-variant-numeric:tabular-nums;font-size:14.5px;color:var(--muted);min-width:86px}
+.esc-lento{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;color:var(--text-secondary);cursor:pointer}
+.esc-preg h4{font-size:19px;margin:0 0 6px}
+.esc-preg h4 .ti{color:var(--c-ejer)}
+.esc-trans-cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.esc-trans-cab .lec-trad-btn{margin:0}
+.esc-trans{list-style:none;margin:0;padding:14px 18px}
+.esc-linea{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:17px;line-height:1.55}
+.esc-linea:last-child{border-bottom:0}
+.esc-linea .speak-btn{flex:none;margin-top:1px}
+.esc-quien{font-weight:800;color:var(--text-secondary)}
+.esc-quien::after{content:':'}
+.esc-quien.esc-lucia{color:var(--c-clases)}
+.esc-quien.esc-javi{color:var(--c-teoria)}
+.esc-trad{display:block;font-size:14.5px;font-style:italic;color:var(--muted)}
+@media (max-width:640px){
+  .esc-fila{grid-template-columns:auto 1fr auto;row-gap:2px}
+  .esc-fila-ac{grid-column:2/4}
+}
+
 @media(max-width:900px){
   .lec-grid{grid-template-columns:1fr;gap:18px}
   .lec-texto{position:static;max-height:none;padding:20px}

@@ -1083,7 +1083,9 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
   });
 })();
 
-// --- Motor de audio (lee texto en español en voz alta, usando el navegador) ---
+// --- Motor de audio: frases y lecturas grabadas con las voces de Lucía y Javi ---
+// (audio/indice.js, que hace herramientas/audios_web.py del estudio de vídeos). Si un texto
+// no está grabado, lo lee la voz del navegador, como antes (dic 2026).
 (function(){
   let voice = null;
   function pickVoice(){
@@ -1101,22 +1103,59 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
     speechSynthesis.onvoiceschanged = pickVoice;
   }
 
-  window.jnSpeak = function(text, btn){
+  // El índice de audios se pide la primera vez que alguien pulsa un altavoz.
+  let indice = null;
+  function cargarIndice(){
+    if(window.JN_AUDIOS) return Promise.resolve(window.JN_AUDIOS);
+    if(indice) return indice;
+    indice = new Promise(res => {
+      const s = document.createElement('script');
+      s.src = 'audio/indice.js';
+      s.onload = () => res(window.JN_AUDIOS || {});
+      s.onerror = () => res({});
+      document.head.appendChild(s);
+    });
+    return indice;
+  }
+
+  let sonando = null, botonSonando = null;
+  function parar(){
+    if(sonando){ sonando.pause(); sonando = null; }
+    if('speechSynthesis' in window) speechSynthesis.cancel();
+    if(botonSonando){ botonSonando.classList.remove('is-speaking'); botonSonando = null; }
+  }
+
+  function navegador(text, btn){
     if(!('speechSynthesis' in window)){
       if(btn) btn.title = 'Tu navegador no soporta la lectura en voz alta';
       return;
     }
-    speechSynthesis.cancel(); // corta cualquier lectura anterior antes de empezar una nueva
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'es-ES';
     if(voice) utter.voice = voice;
     utter.rate = 0.95;
     if(btn){
-      btn.classList.add('is-speaking');
-      utter.onend = () => btn.classList.remove('is-speaking');
-      utter.onerror = () => btn.classList.remove('is-speaking');
+      btn.classList.add('is-speaking'); botonSonando = btn;
+      utter.onend = utter.onerror = () => btn.classList.remove('is-speaking');
     }
     speechSynthesis.speak(utter);
+  }
+
+  window.jnSpeak = function(text, btn){
+    const mismo = btn && btn === botonSonando;
+    parar(); // corta cualquier audio anterior; pulsar otra vez el mismo botón lo para
+    if(mismo) return;
+    cargarIndice().then(audios => {
+      const ruta = audios[text];
+      if(!ruta){ navegador(text, btn); return; }
+      const a = new Audio(ruta);
+      sonando = a;
+      if(btn){ btn.classList.add('is-speaking'); botonSonando = btn; }
+      const fin = () => { if(sonando === a) parar(); };
+      a.onended = fin;
+      a.onerror = () => { fin(); navegador(text, btn); };
+      a.play().catch(() => { fin(); navegador(text, btn); });
+    });
   };
 
   document.addEventListener('click', (e) => {
