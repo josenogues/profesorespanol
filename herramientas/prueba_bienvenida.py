@@ -16,9 +16,10 @@ Qué mira:
     reservar; cualquier otra página sigue cerrada, y su puerta enlaza con la
     bienvenida;
   · al alumno, la clase de muestra le sale como siempre (sin franja);
-  · «¿Cómo funciona?» es un bloc de notas: al bajar se pasan las hojas una a
-    una (y vuelven al subir), solo se ve una cada vez y solo se mueve su
-    pantalla; también se pasan pulsando, y las pestañas llevan a cada tramo;
+  · «¿Cómo funciona?» es un bloc de notas: con la rueda encima se pasan las
+    hojas una a una (y vuelven hacia arriba); fuera del bloc, o en la primera
+    y la última hoja, la página baja normal; solo se ve una cada vez y solo se
+    mueve su pantalla; también se pasan pulsando, y las pestañas llevan a cada tramo;
     con el dedo no va con el scroll: se toca, se desliza o se usan las flechas;
   · nada se sale por los lados, tampoco en el móvil, donde todo cabe en su hoja.
 """
@@ -174,30 +175,47 @@ with sync_playwright() as p:
     pg.evaluate("() => document.querySelector('.bv-bloc').scrollIntoView()"); pg.wait_for_timeout(800)
     comprueba(all((s or "").endswith("-it.mp4") for s in pg.locator(".bv-hoja-media video").evaluate_all("v => v.map(x => x.getAttribute('src'))")),
               "  vídeos en el idioma de la página")
-    # dónde hay que estar para ver la hoja i (lo mismo que calcula la página)
-    PARADA = """i => { const p=document.querySelector('.bv-bloc-pista'), e=document.querySelector('.bv-bloc-escena');
-        const hs=[...document.querySelectorAll('.bv-hoja')], w=h=>0.42;
-        let t=0.08+0.3; hs.slice(0,-1).forEach(h=>t+=w(h));
-        const u=(p.offsetHeight-e.offsetHeight)/t; let a=0.08; for(let k=0;k<i;k++) a+=w(hs[k]);
-        return p.getBoundingClientRect().top+scrollY+a*u+u*0.1; }"""
     ESTADO = "() => [...document.querySelectorAll('.bv-hoja')].map(h => h.classList.contains('pasada') ? 'p' : h.classList.contains('actual') ? 'a' : '-').join('')"
     ARRIBA = """() => { const b=document.querySelector('.bv-bloc').getBoundingClientRect();
         const el=document.elementFromPoint(b.left+b.width*0.3, b.top+b.height*0.5); return [...document.querySelectorAll('.bv-hoja')].indexOf(el && el.closest('.bv-hoja')); }"""
+    # un golpe de rueda sobre algo (el bloc u otra cosa): ¿la página se queda quieta (lo coge el bloc)?
+    RUEDA = """([dy, sel]) => new Promise(r => { const ev = new WheelEvent('wheel', {deltaY: dy, bubbles: true, cancelable: true});
+        document.querySelector(sel).dispatchEvent(ev); setTimeout(() => r(ev.defaultPrevented), 1000); })"""
+    def rueda(dy=100, sel=".bv-bloc .bv-hoja.actual .bv-cara"):
+        return pg.evaluate(RUEDA, [dy, sel])
+    pg.evaluate("() => document.querySelector('.bv-bloc-escena').scrollIntoView({block: 'center', behavior: 'instant'})"); pg.wait_for_timeout(900)
+    comprueba(pg.evaluate("getComputedStyle(document.querySelector('.bv-bloc-escena')).position") != "sticky",
+              "el bloc ya no va pegado al scroll: la página baja normal")
     nombres = pg.locator(".bv-hoja").evaluate_all("hs => hs.map(h => h.dataset.escena || (h.classList.contains('bv-tapa') ? 'tapa' : 'separador'))")
-    # al bajar, las hojas se pasan una a una: siempre una sola arriba
+    # fuera del bloc, la rueda mueve la página
+    comprueba(not rueda(100, ".bv-hola") and pg.evaluate(ARRIBA) == 0, "rueda fuera del bloc: la página baja y no pasa la hoja")
+    # en la tapa, hacia arriba, la página sube
+    comprueba(not rueda(-100) and pg.evaluate(ARRIBA) == 0, "en la tapa, la rueda hacia arriba mueve la página")
+    # con la rueda encima, las hojas se pasan una a una: siempre una sola arriba
     for i, nombre in enumerate(nombres):
-        pg.evaluate("y => scrollTo({top: y, behavior: 'instant'})", pg.evaluate(PARADA, i)); pg.wait_for_timeout(1300)
         estado, arriba = pg.evaluate(ESTADO), pg.evaluate(ARRIBA)
         comprueba(estado == "p" * i + "a" + "-" * (len(nombres) - i - 1) and arriba == i,
                   "hoja %d (%s): las de antes pasadas, esta arriba y a la vista" % (i, nombre))
         if pg.locator(".bv-hoja").nth(i).get_attribute("data-tipo") in ("video", "movil"):
             suenan = pg.evaluate("() => [...document.querySelectorAll('.bv-hoja-media video')].filter(v => !v.paused).map(v => v.dataset.escena)")
             comprueba(suenan == [nombre], "  y solo se mueve su pantalla (%s)" % suenan)
+        if i < len(nombres) - 1:
+            rueda(); pg.wait_for_timeout(300)
+    comprueba(not rueda(100) and pg.evaluate(ARRIBA) == len(nombres) - 1, "en la última hoja, la rueda vuelve a mover la página")
+    # un gesto que empieza fuera del bloc no se queda atrapado al llegar al bloc
+    while pg.evaluate(ARRIBA) > 1:
+        rueda(-100); pg.wait_for_timeout(300)
+    antes_ = pg.evaluate(ARRIBA)
+    cogido = pg.evaluate("""() => new Promise(r => { let k = 0, coge = false; const t = setInterval(() => {
+        const ev = new WheelEvent('wheel', {deltaY: 40, bubbles: true, cancelable: true});
+        document.querySelector(k < 3 ? '.bv-hola' : '.bv-bloc .bv-hoja.actual .bv-cara').dispatchEvent(ev); coge = coge || ev.defaultPrevented;
+        if(++k >= 10){ clearInterval(t); setTimeout(() => r(coge), 800); } }, 16); })""")
+    comprueba(not cogido and pg.evaluate(ARRIBA) == antes_, "un gesto que empieza fuera sigue moviendo la página al pasar por el bloc")
     # con la rueda o el trackpad, un gesto pasa una sola hoja (también con inercia)
     GESTO = """ds => new Promise(r => { let k = 0; const t = setInterval(() => { if(k >= ds.length){ clearInterval(t); setTimeout(r, 800); return; }
         document.querySelector('.bv-bloc').dispatchEvent(new WheelEvent('wheel', {deltaY: ds[k++], bubbles: true, cancelable: true})); }, 16); })"""
     INERCIA = [8, 20, 45, 70, 80, 75, 66, 58, 50, 43, 37, 32, 27, 23, 20, 17, 14, 12, 10, 8, 7, 6, 5, 4, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
-    pg.evaluate("y => scrollTo({top: y, behavior: 'instant'})", pg.evaluate(PARADA, 2)); pg.wait_for_timeout(900)
+    rueda(); pg.wait_for_timeout(300)
     seguidas = []
     for g in range(3):
         pg.evaluate(GESTO, INERCIA); seguidas.append(pg.evaluate(ARRIBA))
@@ -219,11 +237,13 @@ with sync_playwright() as p:
     antes_ = pg.evaluate(ARRIBA)
     pg.evaluate(GESTO, tirones)
     comprueba(pg.evaluate(ARRIBA) == antes_ + 1, "trackpad: un gesto con tirones, una hoja (%s → %s)" % (antes_, pg.evaluate(ARRIBA)))
-    # al subir, vuelven
-    pg.evaluate("y => scrollTo({top: y, behavior: 'instant'})", pg.evaluate(PARADA, 3)); pg.wait_for_timeout(1500)
-    comprueba(pg.evaluate(ESTADO) == "ppp" + "a" + "-" * 9 and pg.evaluate(ARRIBA) == 3, "al subir, las hojas vuelven")
+    # hacia arriba, vuelven
+    while pg.evaluate(ARRIBA) > 3:
+        rueda(-100); pg.wait_for_timeout(300)
+    pg.wait_for_timeout(600)
+    comprueba(pg.evaluate(ESTADO) == "ppp" + "a" + "-" * 9 and pg.evaluate(ARRIBA) == 3, "hacia arriba, las hojas vuelven")
     # a media vuelta, nada ensancha la página
-    pg.evaluate("y => scrollTo({top: y, behavior: 'instant'})", pg.evaluate(PARADA, 4)); pg.wait_for_timeout(350)
+    pg.evaluate("document.querySelector('.bv-bloc').dispatchEvent(new WheelEvent('wheel', {deltaY: 100, bubbles: true, cancelable: true}))"); pg.wait_for_timeout(350)
     comprueba(pg.evaluate("document.documentElement.scrollWidth") <= 1440, "al pasar una hoja, nada se sale por los lados")
     pg.wait_for_timeout(1200)
     # pulsar en la hoja la pasa; las pestañas llevan a su tramo
@@ -249,7 +269,8 @@ with sync_playwright() as p:
             comprueba(False, "falta %s" % f)
     comprueba(pg.evaluate("document.documentElement.scrollWidth") <= 1440, "nada se sale por los lados")
     # la práctica libre: los botones cambian la foto de la pantalla
-    pg.evaluate("y => scrollTo({top: y, behavior: 'instant'})", pg.evaluate(PARADA, nombres.index("practica"))); pg.wait_for_timeout(1300)
+    pg.evaluate("() => document.querySelector('.bv-bloc-escena').scrollIntoView({block: 'center', behavior: 'instant'})"); pg.wait_for_timeout(500)
+    pg.locator(".bv-pestana-3").click(); pg.wait_for_timeout(1000); rueda(); pg.wait_for_timeout(1300)
     hoja = pg.locator('.bv-paso[data-escena="practica"]')
     hoja.locator('button[data-foto="tema"]').click(); pg.wait_for_timeout(300)
     vista = hoja.evaluate("h => h.querySelector('.bv-fotos img.vista').dataset.foto")

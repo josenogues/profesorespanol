@@ -159,9 +159,9 @@ mark.bv-m{background:linear-gradient(transparent 55%, rgba(242,171,39,.42) 55%);
 /* ── cómo funciona: un bloc de notas que pasa las hojas ──
    Un bloc con la espiral arriba: la tapa, un separador de color por tramo
    (con su pestaña abajo) y una hoja por paso, con su pantalla pegada con
-   cinta. Al bajar, el bloc se queda quieto y las hojas se levantan por
-   encima de la espiral, una a una; al subir, vuelven. También pasan
-   pulsando en la hoja, y las pestañas llevan a su tramo. Solo se ve una
+   cinta. Con la rueda encima del bloc, las hojas se levantan por
+   encima de la espiral, una a una; hacia arriba, vuelven. Fuera del
+   bloc, la página baja normal. También pasan pulsando en la hoja, y las pestañas llevan a su tramo. Solo se ve una
    hoja cada vez, así que nada se pisa. Sin JavaScript, o en una pantalla
    muy baja, las hojas van una debajo de otra. */
 /* (lo que asoma de una hoja al pasarla no puede ensanchar la página) */
@@ -314,8 +314,10 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 }
 
 /* ── el bloc vivo (con JavaScript y pantalla de sobra) ── */
-.bv-vivo .bv-bloc-pista{height:calc(100vh + var(--largo, 520) * 1vh)}
-.bv-vivo .bv-bloc-escena{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:60px 30px 80px}
+/* (desde el 4 dic 2026 el bloc ya no va pegado al scroll: José tenía que subir
+   mucho para volver arriba. La página baja normal; la rueda pasa las hojas solo
+   con el ratón encima del bloc) */
+.bv-vivo .bv-bloc-escena{position:relative;height:min(100vh, 780px);display:flex;flex-direction:column;justify-content:center;padding:60px 30px 80px}
 .bv-vivo .bv-bloc{width:100%;height:min(100%, 640px)}
 /* el cartón de atrás y el canto de las hojas que quedan */
 .bv-vivo .bv-bloc::before{content:"";position:absolute;z-index:-1;inset:10px 0 -12px;border-radius:6px;background:var(--carton);box-shadow:0 22px 46px rgba(20,22,32,.24)}
@@ -694,7 +696,7 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <h2 class="bv-mano"><span class="i18n" data-es="¿Cómo " data-it="Come " data-en="How does it ">How does it </span><span class="i18n" data-es="funciona" data-it="funziona" data-en="work">work</span><span class="i18n" data-es="?" data-it="?" data-en="?">?</span></h2>
 <img class="bv-pj-tapa" src="bienvenida/lucia.svg" alt="" width="148" height="144">
 </div>
-<p class="bv-baja"><i class="ti ti-arrow-down" aria-hidden="true"></i> <span class="i18n" data-es="Baja para pasar las hojas" data-it="Scorri in giù per sfogliare" data-en="Scroll down to turn the pages">Scroll down to turn the pages</span></p>
+<p class="bv-baja"><i class="ti ti-arrow-down" aria-hidden="true"></i> <span class="i18n" data-es="Usa la rueda aquí encima o pulsa para pasar las hojas" data-it="Usa la rotellina qui sopra o clicca per sfogliare" data-en="Scroll here or click to turn the pages">Scroll here or click to turn the pages</span></p>
 <p class="bv-toca"><i class="ti ti-arrow-right" aria-hidden="true"></i> <span class="i18n" data-es="Toca la hoja o desliza para pasarla" data-it="Tocca il foglio o scorri di lato per sfogliare" data-en="Tap the page or swipe to turn it">Tap the page or swipe to turn it</span></p>
 <img class="bv-tapa-logo" src="icono.png" alt="" width="128" height="128">
 </div>
@@ -926,17 +928,6 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
   });
   // la de arriba, encima: cada hoja tapa a las que vienen detrás
   hojas.forEach(function(h, i){ h.style.zIndex = hojas.length - i; });
-  // cuánto hay que bajar para pasar cada hoja (en pantallas de alto)
-  function peso(h){ return 0.42; }   // todas igual: si no, las cortas parecían pasar de dos en dos
-  var ENTRA = 0.08, SALE = 0.3;
-  var total = ENTRA + SALE;
-  hojas.slice(0, -1).forEach(function(h){ total += peso(h); });
-  pista.style.setProperty('--largo', Math.round(total * 100));
-  function umbral(j){   // lo que se ha bajado dentro de la pista cuando se pasa la hoja j
-    var u = (pista.offsetHeight - escena.offsetHeight) / total, a = ENTRA;
-    for(var k = 0; k <= j; k++) a += peso(hojas[k]);
-    return a * u;
-  }
 
   // ponte a prueba: los tres botones cambian la foto, y si nadie toca, van pasando solas
   var foto = 0, gira = null, tocado = false;
@@ -996,9 +987,9 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
     ant.disabled = i === 0; sig.disabled = i === hojas.length - 1;
   }
   // solo se mueve la pantalla de la hoja de arriba, y empieza desde el principio
-  var blocVisto = true;   // con el dedo, los vídeos se paran si el bloc no está en pantalla
+  var blocVisto = true;   // los vídeos se paran si el bloc no está en pantalla
   function enciende(h){
-    var n = h && h.classList.contains('bv-paso') && (blocVisto || !toque()) ? h.dataset.escena : null;
+    var n = h && h.classList.contains('bv-paso') && blocVisto ? h.dataset.escena : null;
     Object.keys(medios).forEach(function(k){
       var m = medios[k];
       if(m.tagName !== 'VIDEO') return;
@@ -1011,19 +1002,8 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
   }
   function vivo(){ return raiz.classList.contains('bv-vivo'); }
   function toque(){ return raiz.classList.contains('bv-toque'); }
-  function lee(){
-    if(!vivo() || toque()) return;
-    var s = -pista.getBoundingClientRect().top, i = 0;
-    while(i < hojas.length - 1 && s >= umbral(i)) i++;
-    ponHoja(i);
-  }
-  // ir a una hoja: se baja (o se sube) hasta ella, y el bloc pasa las hojas solo
-  function vaA(i){
-    if(toque()){ ponHoja(Math.max(0, Math.min(hojas.length - 1, i))); return; }
-    var y = pista.getBoundingClientRect().top + scrollY;
-    y += i <= 0 ? 0 : (i >= hojas.length ? pista.offsetHeight - escena.offsetHeight + 2 : umbral(i - 1) + 2);
-    scrollTo({top: Math.ceil(y), behavior: quieto.matches ? 'auto' : 'smooth'});
-  }
+  // ir a una hoja (la página no se mueve)
+  function vaA(i){ ponHoja(Math.max(0, Math.min(hojas.length - 1, i))); }
   hojas.forEach(function(h, j){
     h.addEventListener('click', function(e){
       if(!vivo() || j !== actual || e.target.closest('button, a') || Date.now() - deslizado < 500) return;
@@ -1049,37 +1029,46 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
   }, {passive: true});
 
   // con la rueda o el trackpad, un gesto pasa UNA hoja (José: a veces pasaban dos
-  // seguidas y a veces había que deslizar muchas veces en el MacBook). Tras pasar
-  // una hoja, la inercia del trackpad no cuenta: se espera a que los golpes (la
-  // media de los últimos cuatro, para que los tirones del dedo no engañen) bajen
-  // de su máximo y, si luego vuelven a subir claramente, es un gesto nuevo. Una
-  // pausa de más de 0,16 s también lo es (la rueda del ratón, muesca a muesca).
+  // seguidas y a veces había que deslizar muchas veces en el MacBook). Y solo con
+  // el ratón encima del bloc (José, 4 dic 2026): fuera, la página baja normal.
+  // Lo que decide es dónde empieza el gesto: si empieza fuera, aunque el bloc
+  // llegue debajo del ratón, la página sigue bajando. Tras pasar una hoja, la
+  // inercia del trackpad no cuenta: se espera a que los golpes (la media de los
+  // últimos cuatro, para que los tirones del dedo no engañen) bajen de su máximo
+  // y, si luego vuelven a subir claramente, es un gesto nuevo. Una pausa de más
+  // de 0,16 s también lo es (la rueda del ratón, muesca a muesca). En la primera
+  // o la última hoja, un gesto nuevo mueve la página.
   var acumula = null, quietoHasta = 0, ultimaRueda = 0, golpes = [], pico = 0, valle = Infinity, armado = true;
-  var meta = 0, metaHasta = 0;   // la hoja a la que se va (la página aún está bajando hacia ella)
+  var dentro = false, pasado = false;   // el gesto empezó encima del bloc / ya pasó una hoja
+  function sobreBloc(e){
+    if(!bloc.contains(e.target)) return false;
+    var r = bloc.getBoundingClientRect();
+    var visto = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+    return visto >= r.height * 0.7;   // con el bloc casi entero en pantalla
+  }
   addEventListener('wheel', function(e){
-    var ahora = Date.now(), d = Math.abs(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY);
-    if(ahora - ultimaRueda > 160){ golpes = []; armado = true; }
+    var ahora = Date.now(), d = Math.abs(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY), nuevo = false;
+    if(ahora - ultimaRueda > 160){ golpes = []; nuevo = true; }
     ultimaRueda = ahora;
     golpes.push(d); if(golpes.length > 4) golpes.shift();
     var m = golpes.reduce(function(a, b){ return a + b; }, 0) / golpes.length;
-    if(!armado){
+    if(!nuevo && !armado){
       pico = Math.max(pico, m);
       if(golpes.length >= 4 && m < pico * 0.75) valle = Math.min(valle, m);            // ya está frenando
-      if(valle < Infinity && m > valle * 1.6 + 2 && m >= 5 && ahora >= quietoHasta){ armado = true; golpes = [d]; }  // vuelve a empujar
+      if(valle < Infinity && m > valle * 1.6 + 2 && m >= 5 && ahora >= quietoHasta){ nuevo = true; golpes = [d]; }  // vuelve a empujar
     }
+    if(nuevo){ armado = true; pasado = false; acumula = null; dentro = sobreBloc(e); }
     if(!vivo() || toque() || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-    var r = pista.getBoundingClientRect();
-    if(r.top > 1 || r.bottom < innerHeight - 1) return;           // el bloc no está fijo en pantalla
-    var baja = e.deltaY > 0, desde = ahora < metaHasta ? meta : actual;
-    if(baja ? desde >= hojas.length - 1 : desde <= 0) return;      // en la primera o la última, la página sigue
+    if(!dentro){ if(armado){ armado = false; pico = 0; valle = Infinity; } return; }   // la página baja; se vigila si empieza otro gesto
+    var baja = e.deltaY > 0;
+    if(baja ? actual >= hojas.length - 1 : actual <= 0){ if(pasado) e.preventDefault(); return; }   // en la primera o la última, la página sigue
     e.preventDefault();
     if(ahora < quietoHasta) return;                                // la hoja aún se está pasando
     if(acumula === null){ if(!armado) return; acumula = 0; }       // inercia del gesto de antes
     acumula += d;
     if(acumula < 24) return;
-    acumula = null; quietoHasta = ahora + 250; armado = false; pico = 0; valle = Infinity;
-    meta = desde + (baja ? 1 : -1); metaHasta = ahora + 900;
-    vaA(meta);
+    acumula = null; quietoHasta = ahora + 250; armado = false; pico = 0; valle = Infinity; pasado = true;
+    vaA(actual + (baja ? 1 : -1));
   }, {passive: false});
 
   // ── la presentación con fondo fijo (ordenador) ──
@@ -1092,13 +1081,12 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
     raiz.classList.toggle('bv-vivo', (alto.matches || conDedo) && 'IntersectionObserver' in window);
     raiz.classList.toggle('bv-toque', conDedo);
     if(era && !vivo()){ hojas.forEach(function(h){ h.classList.remove('pasada', 'actual'); }); actual = null; }
-    if(toque() && actual == null) ponHoja(0);
+    if(vivo() && actual == null) ponHoja(0);
     mueve();
   }
   var pedido = false;
   function mueve(){
     pedido = false;
-    lee();
     if(!raiz.classList.contains('bv-fijo')) return;
     var d = dosPista.getBoundingClientRect();
     // empieza a aparecer cuando la frase ya está en pantalla (antes, se quedaba sola mucho rato)
@@ -1185,7 +1173,7 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
     pasos.forEach(function(c){ ve.observe(c); });
     new IntersectionObserver(function(es){
       blocVisto = es[es.length - 1].isIntersecting;
-      if(toque() && actual != null) enciende(hojas[actual]);
+      if(vivo() && actual != null) enciende(hojas[actual]);
     }, {threshold: 0.3}).observe(bloc);
     // lo que aparece al llegar (en el ordenador, la presentación va con el fondo fijo)
     raiz.classList.add('js-aparece');

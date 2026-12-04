@@ -141,9 +141,14 @@ bueno; lo pequeño y claro, hacerlo.
   con la azul), con «¿Cómo funciona?» a mano y Lucía de
   pegatina; un **separador de color** por tramo, con su lista de pasos y su
   **pestaña** asomando por abajo (lleva a ese tramo); y una **hoja por paso**:
-  número y título, la descripción y su pantalla pegada con cinta. Al bajar, el
-  bloc se queda quieto y las hojas se levantan por encima de la espiral (al
-  subir, vuelven); también pasan pulsando en la hoja. Con la **rueda o el trackpad**, cada
+  número y título, la descripción y su pantalla pegada con cinta. **Desde el
+  4 dic 2026 (José: para volver arriba había que subir muchísimo) el bloc ya
+  no va pegado al scroll**: la página baja normal y la **rueda pasa las hojas
+  solo con el ratón encima del bloc** (cuenta dónde empieza el gesto: si
+  empieza fuera, la página sigue aunque el bloc pase por debajo); en la
+  primera y la última hoja, un gesto nuevo mueve la página. Las hojas se
+  levantan por encima de la espiral (hacia arriba, vuelven); también pasan
+  pulsando en la hoja. Con la **rueda o el trackpad**, cada
   gesto pasa **una sola hoja** (3 dic 2026: a veces pasaban dos y a veces
   costaba mucho; la inercia del trackpad no cuenta, pero un gesto nuevo
   encima de la inercia sí: con el trackpad del MacBook había que deslizar
