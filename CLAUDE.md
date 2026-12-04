@@ -192,7 +192,7 @@ bueno; lo pequeño y claro, hacerlo.
   `#grupos`); cada botón de precio va a su tipo de TidyCal en € y debajo
   «Pagar en libras (£) · Con PayPal» (PayPal = la portada de TidyCal); el grupo
   dice «Sale en cuanto sois dos…»; tres reseñas cortas de Preply (Edward,
-  Violetta, Marco) bajo los precios; redes @hablaconjose en el pie. Vista previa
+  Violetta, Marco) bajo los precios; redes @hablaconjose: iconos arriba junto a las banderas (solo ordenador; José, 4 dic) y logo + nombre en el pie. Vista previa
   al compartir (Open Graph) en las bienvenidas, «Sobre mí» y falsos amigos, con
   las imágenes de `compartir/` (las de cada idioma las pone
   `bienvenida_idiomas.py`). Las capturas del bloc se piden al acercarse y la
