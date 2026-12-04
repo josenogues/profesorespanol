@@ -122,13 +122,21 @@ html{scroll-behavior:smooth}
 .bv-quien-enlace:hover{text-decoration:underline;text-underline-offset:4px}
 /* el profesor: una polaroid con su saludo, y los globos de siempre alrededor */
 .bv-charla{position:relative;display:grid;place-items:center;padding:26px 0 10px}
-.bv-polaroid{margin:0;background:#fff;padding:5.5% 5.5% 0;width:min(320px,34vh,78%);box-shadow:0 18px 40px rgba(20,22,32,.2);transform:rotate(-3deg)}
-.bv-polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.bv-polaroid figcaption{font:700 30px/1 'Caveat',cursive;color:#3A4570;text-align:center;padding:7% 0 9%}
+.bv-polaroid{margin:0;background:#fff;padding:5.5% 5.5% 0;width:min(400px,46vh,86%);box-shadow:0 18px 40px rgba(20,22,32,.2);transform:rotate(-3deg)}
+.bv-polaroid img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%}
+.bv-polaroid figcaption{font:700 30px/1 'Caveat',cursive;color:#3A4570;text-align:center;padding:5% 0 7%}
+/* en una línea, los dos títulos a la misma altura: cada lado reparte sus filas con el otro */
+@media (min-width:1181px){
+  .bv-dos-in{grid-template-rows:auto auto;row-gap:0}
+  .bv-dos-in .bv-lado{display:grid;grid-row:1 / span 2;grid-template-rows:subgrid;align-content:start}
+  .bv-dos-in .bv-lado>:first-child{align-self:end}
+  .bv-dos-in .bv-mas{grid-row:1;grid-column:2}
+  .bv-dos-in .bv-lado:last-child{grid-column:3}
+}
 .bv-charla span{position:absolute;font-size:22px;line-height:1.1;padding:10px 16px;border-radius:16px;box-shadow:0 8px 18px rgba(12,14,24,.14);white-space:nowrap;z-index:1}
 .bv-charla .yo{top:0;left:0;background:#fff;color:#3A4570;border:1px solid var(--border);border-bottom-left-radius:4px;transform:rotate(-4deg)}
 .bv-charla .el{top:46%;right:0;background:var(--c-clases);color:#fff;border-bottom-right-radius:4px;transform:rotate(4deg)}
-.bv-charla .oro{bottom:4%;left:2%;background:var(--gold);color:#232220;transform:rotate(-2deg)}
+.bv-charla .oro{top:60%;left:0;background:var(--gold);color:#232220;transform:rotate(-2deg)}
 /* lo que aparece: sin JavaScript, todo se ve desde el principio */
 .js-aparece .bv-aparece{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
 .js-aparece .bv-aparece.visto{opacity:1;transform:none}
@@ -565,8 +573,10 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <div class="bv-lado bv-aparece" data-desde="0.06">
 <div class="bv-ventana"><div class="bv-barra" aria-hidden="true"><i></i><i></i><i></i><span>hablaconjose.com</span></div>
 <img id="bv-dos-img" src="bienvenida/escena-practica-en.jpg" alt="" width="1280" height="800" loading="lazy"></div>
+<div class="bv-lado-txt">
 <h3><span class="i18n" data-es="Una plataforma" data-it="Una piattaforma" data-en="A platform">A platform</span></h3>
 <p class="i18n" data-html data-es="Tus clases, &lt;mark class=&quot;bv-m&quot;&gt;ejercicios que se corrigen solos&lt;/mark&gt;, lecturas y cursos, &lt;mark class=&quot;bv-m&quot;&gt;siempre a mano&lt;/mark&gt;: en el ordenador o en el móvil." data-it="Le tue lezioni, &lt;mark class=&quot;bv-m&quot;&gt;esercizi che si correggono da soli&lt;/mark&gt;, letture e corsi, &lt;mark class=&quot;bv-m&quot;&gt;sempre a portata di mano&lt;/mark&gt;: sul computer o sul telefono." data-en="Your lessons, &lt;mark class=&quot;bv-m&quot;&gt;exercises that mark themselves&lt;/mark&gt;, readings and courses, &lt;mark class=&quot;bv-m&quot;&gt;always at hand&lt;/mark&gt;: on your computer or your phone.">Your lessons, <mark class="bv-m">exercises that mark themselves</mark>, readings and courses, <mark class="bv-m">always at hand</mark>: on your computer or your phone.</p>
+</div>
 </div>
 <span class="bv-mas bv-mano bv-aparece" data-desde="0.3" aria-hidden="true">+</span>
 <div class="bv-lado bv-aparece" data-desde="0.52">
@@ -576,9 +586,11 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <span class="bv-mano el" aria-hidden="true">¡Buena pregunta! Mira…</span>
 <span class="bv-mano oro" aria-hidden="true">¡Ahora lo entiendo!</span>
 </div>
+<div class="bv-lado-txt">
 <h3><span class="i18n" data-es="Un profesor nativo" data-it="Un insegnante madrelingua" data-en="A native teacher">A native teacher</span></h3>
 <p class="i18n" data-html data-es="Hablamos de verdad, &lt;mark class=&quot;bv-m&quot;&gt;resuelvo tus dudas&lt;/mark&gt; y te enseño &lt;mark class=&quot;bv-m&quot;&gt;a hablar&lt;/mark&gt;: nada de teoría aburrida." data-it="Parliamo davvero, &lt;mark class=&quot;bv-m&quot;&gt;risolvo i tuoi dubbi&lt;/mark&gt; e ti insegno &lt;mark class=&quot;bv-m&quot;&gt;a parlare&lt;/mark&gt;: niente teoria noiosa." data-en="We really talk, &lt;mark class=&quot;bv-m&quot;&gt;I clear up your doubts&lt;/mark&gt; and teach you &lt;mark class=&quot;bv-m&quot;&gt;to speak&lt;/mark&gt;: no boring theory.">We really talk, <mark class="bv-m">I clear up your doubts</mark> and teach you <mark class="bv-m">to speak</mark>: no boring theory.</p>
 <a class="bv-quien-enlace" href="sobre-mi.html"><span class="i18n" data-es="Quién soy y qué dicen mis alumnos" data-it="Chi sono e cosa dicono i miei studenti" data-en="Who I am and what my students say">Who I am and what my students say</span> <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+</div>
 </div>
 </div>
 </div>
