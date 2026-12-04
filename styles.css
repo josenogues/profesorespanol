@@ -221,7 +221,7 @@ table tbody td:first-child{font-weight:600}
 .mini-card h4{font-size:16.5px;margin-bottom:8px;color:var(--primary-dark);font-weight:700}
 .mini-card p{font-size:15px;color:var(--muted)}
 .mini-card .examples{font-size:15px;color:var(--text);margin-bottom:8px}
-@media(max-width:900px){.mini-cards{grid-template-columns:1fr}.grammar-section{padding:0 0 10px}}
+@media(max-width:900px){.mini-cards{grid-template-columns:1fr!important}.grammar-section{padding:0 0 10px}}
 
 footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--border);font-weight:500}
 /* Con un botón fijo abajo a la derecha (apuntes, reservar), el pie deja

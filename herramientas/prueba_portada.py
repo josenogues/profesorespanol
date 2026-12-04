@@ -93,7 +93,7 @@ with sync_playwright() as p:
                                    ('.puerta[data-base="ejercicios"]', "ejercicios-it.html", "la de ejercicios"),
                                    ('.teja[data-base="vocabulario"]', "vocabulario-it.html", "la materia «Vocabulario»"),
                                    ('.teja[data-base="profesional"]', "profesional-it.html", "«Español profesional»"),
-                                   (".sobre-tira", "sobre-mi.html", "la tira de «Sobre mí»")):
+                                   (".sobre-tira", "sobre-mi-it.html", "la tira de «Sobre mí» (salta a la suya)")):
         pg.goto(B + "/index.html", wait_until="load")
         pg.wait_for_timeout(500)
         pg.locator(selector).click()
