@@ -13,10 +13,10 @@
 <link rel="alternate" hreflang="x-default" href="https://hablaconjose.com/bienvenida-en">
 <meta name="description" content="Clases particulares de español por videollamada, y después una web hecha a partir de tus clases: ejercicios, lecturas y toda la teoría.">
 <link rel="preload" href="fuentes/nunito-latin.woff2?v=76388dbfe3" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fuentes/iconos.woff2?v=c3d28d0ee0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/iconos.woff2?v=abc2e9163e" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="icono.png">
 <link rel="apple-touch-icon" href="icono-movil.png">
-<link rel="stylesheet" href="styles.css?v=9b989d7f41">
+<link rel="stylesheet" href="styles.css?v=57f6617f07">
 <script>if(localStorage.getItem('jn_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
 <script>
 // Hay una bienvenida por idioma (bienvenida, -it, -en: así Google ve las
@@ -407,6 +407,11 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 .bv-plan li{position:relative;padding-left:20px;font-size:16px;line-height:1.45;color:var(--text-secondary)}
 .bv-plan li::before{content:"";position:absolute;left:3px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--c-clases)}
 .bv-plan .bv-btn{justify-content:center}
+/* lista de espera de grupos: debajo de la tarjeta «Clase grupal» (en el móvil, una columna, cae debajo sola) */
+.bv-espera{grid-column:2;text-align:center}
+.bv-espera p{margin:0 0 8px;font-size:15.5px;color:var(--muted)}
+.bv-btn-espera{justify-content:center;width:100%;box-sizing:border-box;padding:11px 18px;font-size:15.5px;background:var(--card-bg);color:var(--c-clases);border:2px solid var(--c-clases)}
+.bv-btn-espera:hover{background:var(--c-clases);color:#fff}
 .bv-precio-sub{margin:0 auto 24px!important;font-size:18px!important;color:var(--muted)!important}
 .bv-pago{list-style:none;counter-reset:paso;margin:0 auto 30px;padding:0;display:grid;gap:10px;text-align:left;max-width:380px}
 .bv-pago li{counter-increment:paso;display:grid;grid-template-columns:34px 1fr;align-items:center;font-size:16.5px;color:var(--text-secondary)}
@@ -474,6 +479,7 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
   .bv-fin-cta{padding:110px 0 0;margin:64px auto 56px}
   .bv-fin-cta h2{font-size:58px}
   .bv-planes{grid-template-columns:1fr;margin:8px 0 0}
+  .bv-espera{grid-column:auto}
   .bv-acebo{right:-2px;top:-26px}
   .bv-pj{width:84px;top:0}
   .bv-pj-lucia{left:16%}
@@ -769,9 +775,13 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <ul>
 <li class="i18n" data-es="Una hora, hasta 4 personas, por videollamada." data-it="Un’ora, fino a 4 persone, in videochiamata." data-en="One hour, up to 4 people, on a video call.">Una hora, hasta 4 personas, por videollamada.</li>
 <li class="i18n" data-es="Hablas casi todo el rato: en parejas, por turnos y con papeles." data-it="Parli quasi sempre tu: in coppia, a turni e con dei ruoli." data-en="You talk most of the time: in pairs, taking turns and role-playing.">Hablas casi todo el rato: en parejas, por turnos y con papeles.</li>
-<li class="i18n" data-es="Si no se apunta nadie más, la cancelo y te devuelvo el dinero." data-it="Se non si iscrive nessun altro, la annullo e ti restituisco i soldi." data-en="If nobody else signs up, I cancel it and give you your money back.">Si no se apunta nadie más, la cancelo y te devuelvo el dinero.</li>
+<li class="i18n" data-es="Si no se apunta nadie más, la cancelo como mínimo 24 horas antes y te devuelvo el dinero." data-it="Se non si iscrive nessun altro, la annullo almeno 24 ore prima e ti restituisco i soldi." data-en="If nobody else signs up, I cancel it at least 24 hours before and give you your money back.">Si no se apunta nadie más, la cancelo como mínimo 24 horas antes y te devuelvo el dinero.</li>
 </ul>
 <a class="bv-btn bv-btn-oro" href="https://tidycal.com/josenogues" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Clase grupal" data-it="Lezione di gruppo" data-en="Group lesson">Clase grupal</span></a>
+</div>
+<div class="bv-espera">
+<p class="i18n" data-es="¿Ningún grupo te va bien?" data-it="Nessun gruppo ti va bene?" data-en="No group that fits?">¿Ningún grupo te va bien?</p>
+<a class="bv-btn bv-btn-espera" href="https://docs.google.com/forms/d/e/1FAIpQLScMesWsvBgf3rbGbb4C5htCAoUF4z0ZUkFaQhk6k729hMpU9A/viewform" target="_blank" rel="noopener noreferrer"><i class="ti ti-bell" aria-hidden="true"></i> <span class="i18n" data-es="Avísame cuando haya uno de mi nivel" data-it="Avvisami quando ce n’è uno del mio livello" data-en="Let me know when there’s one at my level">Avísame cuando haya uno de mi nivel</span></a>
 </div>
 </div>
 <p class="bv-ya"><span class="i18n" data-es="¿Ya eres alumno?" data-it="Sei già studente?" data-en="Already a student?">¿Ya eres alumno?</span> <a href="index.html?entrar"><span class="i18n" data-es="Entra en tu cuaderno" data-it="Entra nel tuo quaderno" data-en="Go to your notebook">Entra en tu cuaderno</span> →</a></p>
