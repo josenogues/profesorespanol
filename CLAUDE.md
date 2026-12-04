@@ -219,6 +219,18 @@ bueno; lo pequeño y claro, hacerlo.
   título, descripción y `hreflang`; la portada manda a la del idioma elegido
   o del navegador, las banderas llevan a la otra página y, si el visitante
   ya eligió otro idioma, va a la suya.
+- **«Sobre mí» por idioma** (4 dic 2026): `sobre-mi-it.html` y `sobre-mi-en.html`
+  salen de `sobre-mi.html` con `herramientas/sobre_mi_idiomas.py` (como la
+  bienvenida: **solo se toca la española**). Quien ya eligió idioma salta a la
+  suya; el botón de idioma usa los `hreflang`. Presentación para quien llega de
+  fuera (sin «clases de Preply»; texto aprobado por José).
+- **Ficha para Google** (schema.org, 4 dic 2026): `herramientas/datos_google.py`
+  (profesor, clases, precios, redes) en la bienvenida y «Sobre mí», tres idiomas.
+  **Si cambia un precio o una red, cambiarlo ahí también.** Sin estrellas de
+  reseñas a propósito (son de Preply).
+- **Fotos de la bienvenida en WebP** (4 dic 2026, −47 %): `herramientas/webp.py`
+  (lo llaman `graba_recorrido.py` y `revisar.py`); la página vuelve a la JPG si el
+  navegador no entiende WebP. Las JPG no se borran.
 - **Páginas escaparate** (27 nov 2026): páginas abiertas para quien llega
   desde Google o los vídeos, con texto nuevo (no la teoría de dentro, que
   sigue cerrada), un ejercicio corto y al final «¿Te ha servido?» con la
