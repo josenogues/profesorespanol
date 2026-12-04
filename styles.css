@@ -1328,6 +1328,21 @@ body[data-category="clases"] .eyebrow{background:var(--c-clases-t);color:var(--c
 /* ── Escuchar (escucha-XX.html, dic 2026) ── */
 .esc-intro{margin:0 0 18px;font-size:16px;color:var(--muted)}
 .esc-nivel-h{margin:22px 0 6px;font-size:15px;font-weight:800;color:var(--c-ejer-d);letter-spacing:.04em}
+.esc-dict-h{margin-top:34px}
+.esc-dict{list-style:none;margin:0;padding:0}
+.esc-dict-item{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:10px;padding:12px 14px;margin:0 0 10px;
+  background:var(--card-bg);border:1px solid var(--border);border-radius:6px}
+.esc-dict-n{font-weight:800;color:var(--muted);min-width:18px;text-align:right}
+.esc-dict-in{width:100%;margin:0}
+.esc-dict-check{margin:0}
+.esc-dict-fb{grid-column:1/-1;margin:0;font-size:15px;color:var(--text-secondary)}
+.esc-dict-fb:empty{display:none}
+.esc-dict-fb span{font-weight:700}
+.esc-dict-bien{border-color:#3a9a5b}
+.esc-dict-bien .esc-dict-fb{color:#2f7d4a;font-weight:700}
+.esc-dict-casi{border-color:var(--c-ejer)}
+.esc-dict-mal{border-color:var(--c-teoria)}
+@media (max-width:640px){.esc-dict-item{grid-template-columns:auto auto 1fr}.esc-dict-check{grid-column:1/-1}}
 .esc-lista{display:flex;flex-direction:column;border-top:1px solid var(--border)}
 .esc-fila{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:14px;padding:14px 6px;
   border-bottom:1px solid var(--border);color:var(--text);text-decoration:none}

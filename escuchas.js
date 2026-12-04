@@ -1855,6 +1855,578 @@ window.JN_ESCUCHAS = [
         }
       }
     ]
+  },
+  {
+    "id": "entrevista-madrid",
+    "titulo": "La entrevista de trabajo",
+    "nivel": "B2",
+    "acento": "madrid",
+    "personas": {
+      "lucia": {
+        "nombre": "Lucía, la entrevistadora",
+        "voz": "lucia",
+        "acento": "madrid"
+      },
+      "javi": {
+        "nombre": "Javi",
+        "voz": "javi",
+        "acento": "madrid"
+      }
+    },
+    "lineas": [
+      {
+        "quien": "lucia",
+        "es": "Gracias por venir. Para empezar, ¿por qué le interesa este puesto?",
+        "it": "Grazie di essere venuto. Per cominciare, perché le interessa questo posto?",
+        "en": "Thanks for coming. To start with, why are you interested in this position?"
+      },
+      {
+        "quien": "javi",
+        "es": "Llevo cinco años en atención al cliente y me gustaría dar un paso más y coordinar un equipo.",
+        "it": "Lavoro da cinque anni nell'assistenza clienti e vorrei fare un passo avanti e coordinare un team.",
+        "en": "I've worked in customer service for five years and I'd like to take the next step and lead a team."
+      },
+      {
+        "quien": "lucia",
+        "es": "¿Y ha tenido ya personas a su cargo?",
+        "it": "E ha già avuto persone sotto la sua responsabilità?",
+        "en": "And have you managed people before?"
+      },
+      {
+        "quien": "javi",
+        "es": "Formalmente no, pero el año pasado me encargué de formar a los compañeros nuevos.",
+        "it": "Formalmente no, ma l'anno scorso mi sono occupato di formare i nuovi colleghi.",
+        "en": "Not officially, but last year I was in charge of training new colleagues."
+      },
+      {
+        "quien": "lucia",
+        "es": "Muy bien. ¿Cuál diría que es su mayor defecto?",
+        "it": "Molto bene. Quale direbbe che è il suo difetto più grande?",
+        "en": "Very good. What would you say is your biggest weakness?"
+      },
+      {
+        "quien": "javi",
+        "es": "A veces me cuesta delegar: quiero que todo salga perfecto y acabo haciéndolo yo.",
+        "it": "A volte faccio fatica a delegare: voglio che tutto venga perfetto e finisco per farlo io.",
+        "en": "Sometimes I find it hard to delegate: I want everything to be perfect and I end up doing it myself."
+      },
+      {
+        "quien": "lucia",
+        "es": "Es sincero, se lo agradezco. ¿Tendría disponibilidad para viajar de vez en cuando?",
+        "it": "È sincero, lo apprezzo. Avrebbe disponibilità a viaggiare ogni tanto?",
+        "en": "That's honest, I appreciate it. Would you be available to travel now and then?"
+      },
+      {
+        "quien": "javi",
+        "es": "Sí, sin problema, siempre que me avisen con algo de antelación.",
+        "it": "Sì, nessun problema, purché mi avvisino con un po' di anticipo.",
+        "en": "Yes, no problem, as long as I'm told a bit in advance."
+      },
+      {
+        "quien": "lucia",
+        "es": "Perfecto. Le llamaremos antes del viernes para darle una respuesta.",
+        "it": "Perfetto. La chiameremo entro venerdì per darle una risposta.",
+        "en": "Perfect. We'll call you before Friday with an answer."
+      }
+    ],
+    "preguntas": [
+      {
+        "tipo": "elige",
+        "p": "¿Qué experiencia tiene Javi con equipos?",
+        "ok": "ha formado a compañeros nuevos",
+        "opciones": [
+          "ha formado a compañeros nuevos",
+          "ha dirigido un equipo cinco años",
+          "ninguna"
+        ],
+        "trad": {
+          "it": "Che esperienza ha Javi con i team?",
+          "en": "What experience does Javi have with teams?"
+        }
+      },
+      {
+        "tipo": "elige",
+        "p": "¿Cuál es su mayor defecto, según él?",
+        "ok": "le cuesta delegar",
+        "opciones": [
+          "le cuesta delegar",
+          "llega tarde",
+          "no le gusta viajar"
+        ],
+        "trad": {
+          "it": "Qual è il suo difetto più grande, secondo lui?",
+          "en": "What's his biggest weakness, according to him?"
+        }
+      },
+      {
+        "tipo": "elige",
+        "p": "¿Con qué condición viajaría?",
+        "ok": "que le avisen con antelación",
+        "opciones": [
+          "que le avisen con antelación",
+          "que le paguen más",
+          "que sea en verano"
+        ],
+        "trad": {
+          "it": "A quale condizione viaggerebbe?",
+          "en": "On what condition would he travel?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "oficina-buenos-aires",
+    "titulo": "¿Volver a la oficina?",
+    "nivel": "B2",
+    "acento": "argentina",
+    "personas": {
+      "sofi": {
+        "nombre": "Sofi",
+        "voz": "argentina",
+        "acento": "argentina"
+      },
+      "nico": {
+        "nombre": "Nico",
+        "voz": "argentino",
+        "acento": "argentina"
+      }
+    },
+    "lineas": [
+      {
+        "quien": "nico",
+        "es": "¿Te enteraste? Desde marzo nos quieren en la oficina cuatro días por semana.",
+        "it": "Hai saputo? Da marzo ci vogliono in ufficio quattro giorni a settimana.",
+        "en": "Did you hear? From March they want us in the office four days a week."
+      },
+      {
+        "quien": "sofi",
+        "es": "Sí, me lo contó mi jefa. La verdad, no me cae nada bien la idea.",
+        "it": "Sì, me l'ha detto la mia capa. Sinceramente, l'idea non mi piace per niente.",
+        "en": "Yes, my boss told me. Honestly, I don't like the idea at all."
+      },
+      {
+        "quien": "nico",
+        "es": "¿Por qué? Yo extraño un poco ver a la gente.",
+        "it": "Perché? A me manca un po' vedere la gente.",
+        "en": "Why? I kind of miss seeing people."
+      },
+      {
+        "quien": "sofi",
+        "es": "Porque tardo una hora y media en llegar. Son tres horas por día en el colectivo.",
+        "it": "Perché ci metto un'ora e mezza ad arrivare. Sono tre ore al giorno in autobus.",
+        "en": "Because it takes me an hour and a half to get there. That's three hours a day on the bus."
+      },
+      {
+        "quien": "nico",
+        "es": "Bueno, eso sí es un problema. ¿Y si pedís quedarte en casa los días que no hay reuniones?",
+        "it": "Beh, questo sì che è un problema. E se chiedi di restare a casa i giorni senza riunioni?",
+        "en": "Well, that is a problem. What if you ask to stay home on days with no meetings?"
+      },
+      {
+        "quien": "sofi",
+        "es": "Lo voy a intentar, aunque dudo que me digan que sí.",
+        "it": "Ci proverò, anche se dubito che mi dicano di sì.",
+        "en": "I'll try, although I doubt they'll say yes."
+      },
+      {
+        "quien": "nico",
+        "es": "Si vamos varios a pedirlo juntos, capaz que lo aceptan.",
+        "it": "Se andiamo in tanti a chiederlo insieme, magari lo accettano.",
+        "en": "If several of us ask together, maybe they'll accept."
+      },
+      {
+        "quien": "sofi",
+        "es": "Tenés razón. Hablemos con los demás antes de que lo decidan del todo.",
+        "it": "Hai ragione. Parliamo con gli altri prima che lo decidano del tutto.",
+        "en": "You're right. Let's talk to the others before they make it final."
+      }
+    ],
+    "preguntas": [
+      {
+        "tipo": "elige",
+        "p": "¿Cuántos días quiere la empresa que vayan a la oficina?",
+        "ok": "cuatro",
+        "opciones": [
+          "dos",
+          "tres",
+          "cuatro"
+        ],
+        "trad": {
+          "it": "Quanti giorni vuole l'azienda che vadano in ufficio?",
+          "en": "How many days does the company want them in the office?"
+        }
+      },
+      {
+        "tipo": "elige",
+        "p": "¿Por qué no le gusta la idea a Sofi?",
+        "ok": "tarda mucho en llegar",
+        "opciones": [
+          "tarda mucho en llegar",
+          "no le cae bien su jefa",
+          "prefiere trabajar de noche"
+        ],
+        "trad": {
+          "it": "Perché a Sofi non piace l'idea?",
+          "en": "Why doesn't Sofi like the idea?"
+        }
+      },
+      {
+        "tipo": "elige",
+        "p": "¿Qué deciden hacer?",
+        "ok": "hablar con los compañeros",
+        "opciones": [
+          "hablar con los compañeros",
+          "cambiar de trabajo",
+          "mudarse cerca"
+        ],
+        "trad": {
+          "it": "Cosa decidono di fare?",
+          "en": "What do they decide to do?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "redes-mexico",
+    "titulo": "Los chavos y las redes",
+    "nivel": "B2",
+    "acento": "mexico",
+    "personas": {
+      "andrea": {
+        "nombre": "Andrea",
+        "voz": "mexicana",
+        "acento": "mexico"
+      },
+      "diego": {
+        "nombre": "Diego",
+        "voz": "mexicano",
+        "acento": "mexico"
+      }
+    },
+    "lineas": [
+      {
+        "quien": "andrea",
+        "es": "Oye, ¿viste que en la escuela de mi hijo van a prohibir los celulares?",
+        "it": "Senti, hai visto che nella scuola di mio figlio vietano i cellulari?",
+        "en": "Hey, did you see my son's school is going to ban mobile phones?"
+      },
+      {
+        "quien": "diego",
+        "es": "Sí, lo leí. A mí me parece bien; los chavos están todo el día pegados a la pantalla.",
+        "it": "Sì, l'ho letto. A me sembra giusto; i ragazzi stanno tutto il giorno incollati allo schermo.",
+        "en": "Yes, I read it. I think it's fine; kids are glued to the screen all day."
+      },
+      {
+        "quien": "andrea",
+        "es": "Puede ser, pero prohibirlo no les enseña a usarlo bien.",
+        "it": "Può darsi, ma vietarlo non insegna loro a usarlo bene.",
+        "en": "Maybe, but banning it doesn't teach them to use it well."
+      },
+      {
+        "quien": "diego",
+        "es": "¿Y qué propones, entonces?",
+        "it": "E allora cosa proponi?",
+        "en": "So what do you suggest?"
+      },
+      {
+        "quien": "andrea",
+        "es": "Que les den clases sobre cómo funcionan las redes y por qué enganchan tanto.",
+        "it": "Che facciano lezioni su come funzionano i social e perché creano così tanta dipendenza.",
+        "en": "That they teach them how social media works and why it's so addictive."
+      },
+      {
+        "quien": "diego",
+        "es": "No es mala idea, aunque dudo que sirva de mucho si en casa nadie pone límites.",
+        "it": "Non è una cattiva idea, anche se dubito che serva a molto se a casa nessuno mette limiti.",
+        "en": "Not a bad idea, though I doubt it'll help much if no one sets limits at home."
+      },
+      {
+        "quien": "andrea",
+        "es": "En eso tienes razón. Nosotros dejamos los celulares en la cocina a la hora de la cena.",
+        "it": "Su questo hai ragione. Noi lasciamo i cellulari in cucina all'ora di cena.",
+        "en": "You're right about that. We leave our phones in the kitchen at dinnertime."
+      },
+      {
+        "quien": "diego",
+        "es": "Pues me la voy a copiar. Ahorita mismo se lo digo a mi esposa.",
+        "it": "Allora la copio. Adesso stesso lo dico a mia moglie.",
+        "en": "I'm going to copy that. I'll tell my wife right now."
+      }
+    ],
+    "preguntas": [
+      {
+        "tipo": "elige",
+        "p": "¿Qué opina Andrea de prohibir los celulares?",
+        "ok": "que no enseña a usarlos bien",
+        "opciones": [
+          "que no enseña a usarlos bien",
+          "que es perfecto",
+          "que es ilegal"
+        ],
+        "trad": {
+          "it": "Cosa pensa Andrea del divieto dei cellulari?",
+          "en": "What does Andrea think about banning phones?"
+        }
+      },
+      {
+        "tipo": "elige",
+        "p": "¿Qué propone Andrea?",
+        "ok": "clases sobre cómo funcionan las redes",
+        "opciones": [
+          "clases sobre cómo funcionan las redes",
+          "más deporte",
+          "celulares más baratos"
+        ],
+        "trad": {
+          "it": "Cosa propone Andrea?",
+          "en": "What does Andrea suggest?"
+        }
+      },
+      {
+        "tipo": "elige",
+        "p": "¿Qué hace la familia de Andrea en la cena?",
+        "ok": "deja los celulares en la cocina",
+        "opciones": [
+          "deja los celulares en la cocina",
+          "ve la tele",
+          "cena sin hablar"
+        ],
+        "trad": {
+          "it": "Cosa fa la famiglia di Andrea a cena?",
+          "en": "What does Andrea's family do at dinner?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pisos-turisticos-madrid",
+    "titulo": "El barrio ya no es lo que era",
+    "nivel": "C1",
+    "acento": "madrid",
+    "personas": {
+      "lucia": {
+        "nombre": "Lucía",
+        "voz": "lucia",
+        "acento": "madrid"
+      },
+      "javi": {
+        "nombre": "Javi",
+        "voz": "javi",
+        "acento": "madrid"
+      }
+    },
+    "lineas": [
+      {
+        "quien": "lucia",
+        "es": "¿Te has fijado en que en mi portal ya solo quedan dos vecinos de toda la vida?",
+        "it": "Hai notato che nel mio palazzo sono rimasti solo due vicini di sempre?",
+        "en": "Have you noticed there are only two long-time neighbours left in my building?"
+      },
+      {
+        "quien": "javi",
+        "es": "Ya, el resto son pisos turísticos, ¿no? En el centro está pasando en todas partes.",
+        "it": "Già, il resto sono appartamenti turistici, no? In centro sta succedendo ovunque.",
+        "en": "Yeah, the rest are tourist flats, right? It's happening all over the centre."
+      },
+      {
+        "quien": "lucia",
+        "es": "Lo que más me molesta no es el ruido de las maletas, sino que los alquileres se hayan disparado.",
+        "it": "Quello che mi dà più fastidio non è il rumore delle valigie, ma che gli affitti siano schizzati alle stelle.",
+        "en": "What bothers me most isn't the noise of suitcases, but that rents have gone through the roof."
+      },
+      {
+        "quien": "javi",
+        "es": "Hombre, también hay que entender a los propietarios: con el alquiler turístico ganan bastante más.",
+        "it": "Beh, bisogna anche capire i proprietari: con l'affitto turistico guadagnano parecchio di più.",
+        "en": "Well, you have to understand the owners too: they earn quite a lot more with tourist rentals."
+      },
+      {
+        "quien": "lucia",
+        "es": "No digo que no, pero si los jóvenes no pueden permitirse vivir en su propio barrio, algo falla.",
+        "it": "Non dico di no, ma se i giovani non possono permettersi di vivere nel loro quartiere, qualcosa non va.",
+        "en": "I'm not saying they don't, but if young people can't afford to live in their own neighbourhood, something's wrong."
+      },
+      {
+        "quien": "javi",
+        "es": "Estoy de acuerdo en el fondo. Habría que limitar cuántas licencias se conceden en cada zona.",
+        "it": "In fondo sono d'accordo. Bisognerebbe limitare quante licenze si concedono in ogni zona.",
+        "en": "Basically I agree. They should limit how many licences are granted in each area."
+      },
+      {
+        "quien": "lucia",
+        "es": "Eso es justo lo que ha empezado a hacer el ayuntamiento, aunque quizá un poco tarde.",
+        "it": "È proprio quello che ha iniziato a fare il comune, anche se forse un po' tardi.",
+        "en": "That's exactly what the city council has started doing, although maybe a bit late."
+      },
+      {
+        "quien": "javi",
+        "es": "Más vale tarde que nunca. Ojalá sirva para que el barrio recupere algo de vida.",
+        "it": "Meglio tardi che mai. Speriamo che serva a far tornare un po' di vita al quartiere.",
+        "en": "Better late than never. Hopefully it'll help the neighbourhood get some life back."
+      }
+    ],
+    "preguntas": [
+      {
+        "tipo": "elige",
+        "p": "¿Qué es lo que más le molesta a Lucía?",
+        "ok": "que los alquileres hayan subido tanto",
+        "opciones": [
+          "que los alquileres hayan subido tanto",
+          "el ruido de las maletas",
+          "los turistas en la calle"
+        ],
+        "trad": {
+          "it": "Cosa dà più fastidio a Lucía?",
+          "en": "What bothers Lucía the most?"
+        }
+      },
+      {
+        "tipo": "elige",
+        "p": "¿Qué propone Javi?",
+        "ok": "limitar las licencias por zona",
+        "opciones": [
+          "limitar las licencias por zona",
+          "prohibir el turismo",
+          "bajar los impuestos"
+        ],
+        "trad": {
+          "it": "Cosa propone Javi?",
+          "en": "What does Javi suggest?"
+        }
+      },
+      {
+        "tipo": "elige",
+        "p": "¿Qué opina Lucía de lo que hace el ayuntamiento?",
+        "ok": "que llega un poco tarde",
+        "opciones": [
+          "que llega un poco tarde",
+          "que es exagerado",
+          "que no sirve de nada"
+        ],
+        "trad": {
+          "it": "Cosa pensa Lucía di quello che fa il comune?",
+          "en": "What does Lucía think of what the council is doing?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "radio-bogota",
+    "titulo": "En la radio: dormir bien",
+    "nivel": "C1",
+    "acento": "colombia",
+    "personas": {
+      "valentina": {
+        "nombre": "Valentina, la locutora",
+        "voz": "colombiana",
+        "acento": "colombia"
+      },
+      "andres": {
+        "nombre": "Andrés, el médico",
+        "voz": "colombiano",
+        "acento": "colombia"
+      }
+    },
+    "lineas": [
+      {
+        "quien": "valentina",
+        "es": "Buenos días, Bogotá. Hoy nos acompaña el doctor Andrés Gómez para hablar del sueño. Doctor, ¿dormimos poco?",
+        "it": "Buongiorno, Bogotá. Oggi è con noi il dottor Andrés Gómez per parlare del sonno. Dottore, dormiamo poco?",
+        "en": "Good morning, Bogotá. Today Dr Andrés Gómez joins us to talk about sleep. Doctor, do we sleep too little?"
+      },
+      {
+        "quien": "andres",
+        "es": "Buenos días. Pues sí: la mayoría de los adultos duerme menos de las siete horas recomendadas.",
+        "it": "Buongiorno. Ebbene sì: la maggior parte degli adulti dorme meno delle sette ore consigliate.",
+        "en": "Good morning. Yes, indeed: most adults sleep less than the recommended seven hours."
+      },
+      {
+        "quien": "valentina",
+        "es": "¿Y cuál diría usted que es la causa principal?",
+        "it": "E quale direbbe che è la causa principale?",
+        "en": "And what would you say is the main cause?"
+      },
+      {
+        "quien": "andres",
+        "es": "Sin duda, las pantallas. La luz del celular le hace creer al cerebro que todavía es de día.",
+        "it": "Senza dubbio, gli schermi. La luce del cellulare fa credere al cervello che sia ancora giorno.",
+        "en": "Screens, without a doubt. Phone light makes the brain believe it's still daytime."
+      },
+      {
+        "quien": "valentina",
+        "es": "Entonces, ¿qué nos recomienda?",
+        "it": "Allora, cosa ci consiglia?",
+        "en": "So what do you recommend?"
+      },
+      {
+        "quien": "andres",
+        "es": "Dejar el celular una hora antes de acostarse, cenar ligero y mantener horarios regulares, incluso el fin de semana.",
+        "it": "Lasciare il cellulare un'ora prima di andare a letto, cenare leggero e mantenere orari regolari, anche nel fine settimana.",
+        "en": "Putting the phone away an hour before bed, eating a light dinner and keeping regular hours, even at weekends."
+      },
+      {
+        "quien": "valentina",
+        "es": "¿Incluso el fin de semana? Eso va a costar.",
+        "it": "Anche nel fine settimana? Sarà dura.",
+        "en": "Even at weekends? That'll be hard."
+      },
+      {
+        "quien": "andres",
+        "es": "Lo sé, pero el cuerpo agradece la rutina. Y una siesta corta, de veinte minutos, también ayuda.",
+        "it": "Lo so, ma il corpo apprezza la routine. E un pisolino breve, di venti minuti, aiuta anche.",
+        "en": "I know, but the body appreciates routine. And a short twenty-minute nap helps too."
+      },
+      {
+        "quien": "valentina",
+        "es": "Muchas gracias, doctor. Seguimos después de unas canciones.",
+        "it": "Grazie mille, dottore. Continuiamo dopo qualche canzone.",
+        "en": "Thank you very much, doctor. We'll be back after a few songs."
+      }
+    ],
+    "preguntas": [
+      {
+        "tipo": "elige",
+        "p": "¿Cuántas horas se recomienda dormir, según el médico?",
+        "ok": "siete",
+        "opciones": [
+          "cinco",
+          "siete",
+          "nueve"
+        ],
+        "trad": {
+          "it": "Quante ore si consiglia di dormire, secondo il medico?",
+          "en": "How many hours of sleep are recommended, according to the doctor?"
+        }
+      },
+      {
+        "tipo": "elige",
+        "p": "¿Cuál es la causa principal de dormir poco?",
+        "ok": "las pantallas",
+        "opciones": [
+          "las pantallas",
+          "el café",
+          "el trabajo"
+        ],
+        "trad": {
+          "it": "Qual è la causa principale del dormire poco?",
+          "en": "What's the main cause of not sleeping enough?"
+        }
+      },
+      {
+        "tipo": "elige",
+        "p": "¿Qué dice de la siesta?",
+        "ok": "que una corta ayuda",
+        "opciones": [
+          "que una corta ayuda",
+          "que es mala",
+          "que debe durar una hora"
+        ],
+        "trad": {
+          "it": "Cosa dice del pisolino?",
+          "en": "What does he say about naps?"
+        }
+      }
+    ]
   }
 ];
 
@@ -2185,4 +2757,179 @@ window.JN_ACENTOS = {
       ]
     }
   }
+};
+
+// Dictados: una frase, se oye (las veces que quieras) y se escribe. Se corrige
+// sin mirar mayúsculas ni signos; si solo fallan las tildes, se avisa aparte.
+window.JN_DICTADOS = {
+  "A1": [
+    {
+      "es": "Me llamo Clara y vivo en Valencia.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Tengo dos hermanos y un gato.",
+      "voz": "javi"
+    },
+    {
+      "es": "El supermercado abre a las nueve.",
+      "voz": "lucia"
+    },
+    {
+      "es": "¿Dónde está la estación de tren?",
+      "voz": "javi"
+    },
+    {
+      "es": "Hoy hace sol y mucho calor.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Los sábados como con mis padres.",
+      "voz": "javi"
+    },
+    {
+      "es": "Mi hermano trabaja en un hospital.",
+      "voz": "lucia"
+    },
+    {
+      "es": "¿Quieres un café con leche?",
+      "voz": "javi"
+    },
+    {
+      "es": "La clase de español es los martes.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Necesito comprar pan y huevos.",
+      "voz": "javi"
+    }
+  ],
+  "A2": [
+    {
+      "es": "Ayer fui al cine con mis amigos.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Este verano vamos a viajar a Portugal.",
+      "voz": "javi"
+    },
+    {
+      "es": "Cuando era pequeño, vivía en un pueblo.",
+      "voz": "lucia"
+    },
+    {
+      "es": "¿Has estado alguna vez en México?",
+      "voz": "javi"
+    },
+    {
+      "es": "Me duele la cabeza desde esta mañana.",
+      "voz": "lucia"
+    },
+    {
+      "es": "El tren llegó con veinte minutos de retraso.",
+      "alt": ["El tren llegó con 20 minutos de retraso."],
+      "voz": "javi"
+    },
+    {
+      "es": "Mi abuela cocina muy bien la paella.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Si llueve, nos quedamos en casa.",
+      "voz": "javi"
+    },
+    {
+      "es": "Me gustan mucho las películas de miedo.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Hemos quedado a las ocho delante del museo.",
+      "alt": ["Hemos quedado a las 8 delante del museo."],
+      "voz": "javi"
+    }
+  ],
+  "B1": [
+    {
+      "es": "Espero que tengas un buen viaje.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Si tuviera más tiempo, aprendería a tocar la guitarra.",
+      "voz": "javi"
+    },
+    {
+      "es": "Me dijo que llegaría tarde a la reunión.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Llevo tres años estudiando español.",
+      "voz": "javi"
+    },
+    {
+      "es": "Cuando llegues a casa, llámame.",
+      "voz": "lucia"
+    },
+    {
+      "es": "No creo que el restaurante esté abierto a estas horas.",
+      "voz": "javi"
+    },
+    {
+      "es": "Había perdido las llaves, así que tuve que esperar fuera.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Me alegro de que hayas venido.",
+      "voz": "javi"
+    },
+    {
+      "es": "Es importante que bebas mucha agua cuando hace calor.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Ojalá podamos vernos el próximo fin de semana.",
+      "voz": "javi"
+    }
+  ],
+  "B2": [
+    {
+      "es": "Si me hubieras avisado antes, te habría ido a buscar al aeropuerto.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Por mucho que insistas, no voy a cambiar de opinión.",
+      "voz": "javi"
+    },
+    {
+      "es": "Aunque haga mal tiempo, saldremos a correr mañana temprano.",
+      "voz": "lucia"
+    },
+    {
+      "es": "No es que no quiera ayudarte, es que no tengo tiempo.",
+      "voz": "javi"
+    },
+    {
+      "es": "En cuanto termine el informe, te lo envío por correo.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Me extrañó que nadie se diera cuenta del error.",
+      "voz": "javi"
+    },
+    {
+      "es": "Cuanto más practiques, más fácil te resultará.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Siempre que puedo, voy al trabajo en bicicleta.",
+      "voz": "javi"
+    },
+    {
+      "es": "De haberlo sabido, no habría dicho nada.",
+      "voz": "lucia"
+    },
+    {
+      "es": "Me sorprende que todavía no te hayan contestado.",
+      "voz": "javi"
+    }
+  ]
 };

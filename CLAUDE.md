@@ -103,7 +103,10 @@ bueno; lo pequeño y claro, hacerlo.
   `escucha.js`): diálogos para entrenar el oído por su cuenta (no para clase).
   José quiere **muchos países** (no solo España, México y Argentina): hay Madrid,
   Sevilla, México, Argentina, Uruguay, Cuba, Puerto Rico, Guatemala, Colombia,
-  Chile, Perú, Venezuela y R. Dominicana, de A1 a B2, cada uno con voces nativas.
+  Chile, Perú, Venezuela y R. Dominicana, de A1 a C1 (21 diálogos), cada uno con voces nativas.
+  Debajo, **dictados** A1–B2 (`JN_DICTADOS`, 10 frases por nivel, `escucha-XX.html?dictado=A2`):
+  se oye la frase y se escribe; sin mirar mayúsculas ni signos, las tildes avisan aparte
+  («Casi»), y `alt` admite variantes (números en cifra).
   Se escucha sin leer (botón «más despacio»), 3 preguntas, transcripción
   escondida con cada frase para oírla y su traducción; la etiqueta del acento
   abre una ventanita con de dónde es y en qué se nota. Uno nuevo: añadirlo a
