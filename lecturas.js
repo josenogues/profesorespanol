@@ -610,6 +610,76 @@ window.JN_LECTURAS = [
       it: 'Qual è la partita più bella che hai visto? Raccontamela in sei-otto frasi: com’era tutto (llovía, el estadio estaba lleno, íbamos perdiendo…) e cosa è successo (marcó, paró, falló…). Se il calcio non ti piace, va bene un altro sport.',
       en: 'What’s the best match you’ve ever seen? Tell me about it in six to eight sentences: what it was all like (llovía, el estadio estaba lleno, íbamos perdiendo…) and what happened (marcó, paró, falló…). If you don’t like football, any other sport will do.'
     }
+  },
+  {
+    clase: 'desinenze-it',
+    titulo: 'La panadería de Rosa',
+    parrafos: [
+      'Rosa tiene setenta años y trabaja en la panadería de la calle Mayor desde 1975. Todos los días abre a las siete, prepara café para los vecinos y [[termina|terminar]] de trabajar a las dos. Los clientes compran el pan, hablan un rato con ella y vuelven a casa contentos. Yo vivo [[enfrente|enfrente]] y la conozco desde niña.',
+      'Cuando yo era pequeña, la panadería era muy diferente. Rosa y su marido, Andrés, trabajaban juntos. Él preparaba el pan por la noche y ella lo vendía por la mañana. Yo entraba cada tarde al salir del colegio y Andrés siempre me regalaba una [[magdalena|magdalena]]. Toda la calle olía a pan caliente.',
+      'Pero el lunes pasado pasó algo. Entré a comprar el pan y encontré a Rosa muy seria. Me miró, cerró la [[caja|caja]] y me explicó la noticia:',
+      '—El 31 de diciembre cerraré la panadería para siempre. Venderé el [[local|local]] y viviré con mi hija en Valencia. Pasearé por la playa y descansaré, [[por fin|porfin]].',
+      '—¿Y nadie trabajará aquí? —le pregunté.',
+      '—Me gustaría encontrar a alguien joven. Le enseñaría todas mis recetas y le dejaría el [[horno|horno]] de Andrés. Pero hoy los jóvenes no quieren [[madrugar|madrugar]].',
+      'Esa noche no dormí. Pensé en mi trabajo: ocho horas en una oficina, delante de un ordenador. Pensé en las magdalenas de Andrés.',
+      'Esta mañana, a las siete, he entrado en la panadería y le he preguntado a Rosa:',
+      '—¿A qué hora empezamos mañana?'
+    ],
+    glosario: {
+      terminar:  { es: 'acaba (terminar es regular: termino, terminas, termina)',
+                   it: 'finisce (senza -isc-: termino, terminas, termina)',
+                   en: 'finishes' },
+      enfrente:  { es: 'al otro lado de la calle',
+                   it: 'di fronte', en: 'opposite, across the street' },
+      magdalena: { es: 'un bizcocho pequeño y blando, típico del desayuno',
+                   it: 'un dolcetto soffice, tipo muffin', en: 'a small sponge cake, like a muffin' },
+      caja:      { es: 'donde se guarda el dinero en una tienda',
+                   it: 'la cassa', en: 'the till' },
+      local:     { es: 'la tienda como lugar: las paredes, el espacio',
+                   it: 'il locale, il negozio', en: 'the premises, the shop' },
+      porfin:    { es: 'después de esperar mucho tiempo',
+                   it: 'finalmente', en: 'at last' },
+      horno:     { es: 'donde se cuece el pan',
+                   it: 'il forno', en: 'the oven' },
+      madrugar:  { es: 'levantarse muy temprano',
+                   it: 'alzarsi presto (all’alba)', en: 'to get up very early' }
+    },
+    preguntas: [
+      { tipo: 'elige', p: '¿Desde cuándo trabaja Rosa en la panadería?',
+        trad: { it: 'Da quando lavora Rosa nel panificio?', en: 'Since when has Rosa worked at the bakery?' },
+        opciones: ['Desde 1975', 'Desde hace setenta años', 'El texto no lo dice'], ok: 'Desde 1975' },
+      { tipo: 'escribe', p: 'Escribe la palabra, como en el texto: «Rosa y su marido, Andrés, ___ juntos.» <i>(trabajar)</i>',
+        trad: { it: 'Scrivi la parola, come nel testo: «Rosa e suo marito, Andrés, lavoravano insieme.» (lavorare)',
+                en: 'Write the word, as in the text: “Rosa and her husband, Andrés, worked together.” (to work)' },
+        ok: 'trabajaban' },
+      { tipo: 'elige', p: '¿Quién preparaba el pan?',
+        trad: { it: 'Chi preparava il pane?', en: 'Who used to make the bread?' },
+        opciones: ['Rosa, por la mañana', 'Andrés, por la noche', 'La narradora, al salir del colegio'],
+        ok: 'Andrés, por la noche' },
+      { tipo: 'escribe', p: 'Escribe la palabra, como en el texto: «Entré a comprar el pan y ___ a Rosa muy seria.» <i>(encontrar)</i>',
+        trad: { it: 'Scrivi la parola, come nel testo: «Sono entrata a comprare il pane e ho trovato Rosa molto seria.» (trovare)',
+                en: 'Write the word, as in the text: “I went in to buy bread and found Rosa looking very serious.” (to find)' },
+        ok: 'encontré|encontre' },
+      { tipo: 'escribe', p: 'Escribe la palabra, como en el texto: «El 31 de diciembre ___ la panadería para siempre.» <i>(cerrar)</i>',
+        trad: { it: 'Scrivi la parola, come nel testo: «Il 31 dicembre chiuderò il panificio per sempre.» (chiudere)',
+                en: 'Write the word, as in the text: “On 31 December I will close the bakery for good.” (to close)' },
+        ok: 'cerraré|cerrare' },
+      { tipo: 'elige', p: '¿Qué hará Rosa en Valencia?',
+        trad: { it: 'Cosa farà Rosa a Valencia?', en: 'What will Rosa do in Valencia?' },
+        opciones: ['Abrirá otra panadería', 'Vivirá con su hija', 'Trabajará en una oficina'], ok: 'Vivirá con su hija' },
+      { tipo: 'escribe', p: 'Escribe la palabra, como en el texto: «Le ___ todas mis recetas.» <i>(enseñar)</i>',
+        trad: { it: 'Scrivi la parola, come nel testo: «Gli insegnerei tutte le mie ricette.» (insegnare)',
+                en: 'Write the word, as in the text: “I would teach them all my recipes.” (to teach)' },
+        ok: 'enseñaría|enseñaria|ensenaria' },
+      { tipo: 'elige', p: '¿Ha dejado ya la narradora su trabajo en la oficina?',
+        trad: { it: 'La narratrice ha già lasciato il suo lavoro in ufficio?', en: 'Has the narrator already left her office job?' },
+        opciones: ['Sí', 'No', 'El texto no lo dice'], ok: 'El texto no lo dice' }
+    ],
+    escribir: {
+      es: 'Piensa en una tienda, un bar o un lugar de tu barrio. Escríbeme seis u ocho frases: cómo es ahora (<i>abre</i>, <i>vende</i>…), cómo era antes (<i>era</i>, <i>había</i>, <i>trabajaba</i>…), un día en que pasó algo (<i>entré</i>, <i>vi</i>…), qué pasará (<i>cerrará</i>, <i>abrirán</i>…) y qué cambiarías tú (<i>pondría</i>, <i>vendería</i>…).',
+      it: 'Pensa a un negozio, un bar o un posto del tuo quartiere. Scrivimi sei-otto frasi: com’è adesso (abre, vende…), com’era prima (era, había, trabajaba…), un giorno in cui è successo qualcosa (entré, vi…), cosa succederà (cerrará, abrirán…) e cosa cambieresti tu (pondría, vendería…).',
+      en: 'Think of a shop, a café or a place in your neighbourhood. Write me six to eight sentences: what it’s like now (abre, vende…), what it used to be like (era, había, trabajaba…), a day when something happened (entré, vi…), what will happen (cerrará, abrirán…) and what you would change (pondría, vendería…).'
+    }
   }
 ];
 
