@@ -21,21 +21,21 @@
           elige: 'Elige', escribe: 'Escríbelo', hecho: 'Hecho', placeholder: 'Escribe la respuesta', comprobar: 'Comprobar',
           trad: 'Traducción', escribir: 'Ahora escribe tú',
           escribirNota: 'Se guarda solo, aunque cierres la página. Lo vemos juntos en la próxima clase.',
-          sitio: 'Escribe aquí…', verClase: 'Ver la clase', volver: 'Volver a mis clases',
+          sitio: 'Escribe aquí…', escuchar: 'Escuchar el texto', oir: 'Escuchar', verClase: 'Ver la clase', volver: 'Volver a mis clases',
           noHay: 'Esta lectura todavía no existe.' },
     it: { eyebrow: 'Lettura', de: 'Lettura della lezione', leer: 'Leggi il testo. Se non capisci una parola sottolineata, toccala.',
           preguntas: 'Domande', pregSub: 'Tutte sul testo: tornaci ogni volta che vuoi. Se non capisci una domanda, premi «Traduzione».',
           elige: 'Scegli', escribe: 'Scrivilo', hecho: 'Fatto', placeholder: 'Scrivi la risposta', comprobar: 'Controlla',
           trad: 'Traduzione', escribir: 'Ora scrivi tu',
           escribirNota: 'Si salva da solo, anche se chiudi la pagina. Lo guardiamo insieme alla prossima lezione.',
-          sitio: 'Scrivi qui in spagnolo…', verClase: 'Vedi la lezione', volver: 'Torna alle mie lezioni',
+          sitio: 'Scrivi qui in spagnolo…', escuchar: 'Ascolta il testo', oir: 'Ascolta', verClase: 'Vedi la lezione', volver: 'Torna alle mie lezioni',
           noHay: 'Questa lettura non esiste ancora.' },
     en: { eyebrow: 'Reading', de: 'Reading from the class', leer: 'Read the text. If you don’t understand an underlined word, tap it.',
           preguntas: 'Questions', pregSub: 'All about the text: go back to it whenever you like. If a question is unclear, press “Translation”.',
           elige: 'Choose', escribe: 'Write it', hecho: 'Done', placeholder: 'Type your answer', comprobar: 'Check',
           trad: 'Translation', escribir: 'Now you write',
           escribirNota: 'It saves by itself, even if you close the page. We’ll go over it together in our next class.',
-          sitio: 'Write here in Spanish…', verClase: 'See the class', volver: 'Back to my classes',
+          sitio: 'Write here in Spanish…', escuchar: 'Listen to the text', oir: 'Listen', verClase: 'See the class', volver: 'Back to my classes',
           noHay: 'This reading doesn’t exist yet.' }
   }[track];
 
@@ -78,7 +78,13 @@
       '<p class="lec-trad" hidden>' + esc(txt) + '</p>';
   }
 
-  const texto = '<article class="lec-texto" lang="es">' +
+  // el texto entero en voz alta (Lucía o Javi; grabado con audios_web.py del
+  // estudio). La clave del audio es el texto limpio, párrafo por línea: el
+  // script del estudio lo limpia igual. Sin grabación, lee el navegador.
+  const limpio = p => p.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1').replace(/<[^>]+>/g, '').trim();
+  const oir = '<button type="button" class="speak-btn speak-btn-all lec-oir" data-text="' +
+    esc(lec.parrafos.map(limpio).join('\n')) + '"><i class="ti ti-volume" aria-hidden="true"></i> ' + esc(T.escuchar) + '</button>';
+  const texto = '<article class="lec-texto" lang="es">' + oir +
     lec.parrafos.map(p => '<p>' + conGlosas(p) + '</p>').join('') + '</article>';
 
   const preguntas = lec.preguntas.map(function(q, i){
@@ -128,7 +134,9 @@
   }
   function abre(btn){
     const g = lec.glosario[btn.dataset.g];
-    burbuja.innerHTML = '<b lang="es">' + btn.innerHTML + '</b> ' + esc(g[track] || g.es);
+    burbuja.innerHTML = '<button type="button" class="speak-btn" data-text="' + esc(btn.textContent.trim()) +
+      '" aria-label="' + esc(T.oir) + '"><i class="ti ti-volume" aria-hidden="true"></i></button>' +
+      '<b lang="es">' + btn.innerHTML + '</b> ' + esc(g[track] || g.es);
     burbuja.hidden = false;
     const r = btn.getBoundingClientRect();
     const ancho = Math.min(300, document.documentElement.clientWidth - 24);

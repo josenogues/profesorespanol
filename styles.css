@@ -1314,6 +1314,10 @@ body[data-category="clases"] .eyebrow{background:var(--c-clases-t);color:var(--c
 .lec-burbuja{position:absolute;z-index:60;padding:9px 12px;border-radius:6px;background:var(--primary-dark);color:#fff;
   font-size:14.5px;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .lec-burbuja b{color:var(--gold)}
+.lec-burbuja .speak-btn{width:24px;height:24px;font-size:12px;margin:-2px 7px 0 0;vertical-align:middle;
+  background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.lec-burbuja .speak-btn:hover,.lec-burbuja .speak-btn.is-speaking{background:var(--gold);border-color:var(--gold);color:var(--primary-dark)}
+.lec-oir{margin:0 0 16px}
 .lec-preg .topic-card{margin-top:0}
 .lec-preg h4,.lec-escribe h4{font-size:19px;margin:0 0 6px}
 .lec-preg h4 .ti,.lec-escribe h4 .ti{color:var(--c-ejer)}

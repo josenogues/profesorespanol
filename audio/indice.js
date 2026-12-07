@@ -553,5 +553,17 @@ window.JN_AUDIOS = {
 "¿Y si no me eligen?": "audio/y-si-no-me-eligen-3db867.mp3",
 "¿Y tú? ¡Tienes tus cosas por todo el salón!": "audio/y-tu-tienes-tus-cosas-por-todo-el-salon-f493a3.mp3",
 "Ya, ya… Te entiendo.": "audio/ya-ya-te-entiendo-0b6169.mp3",
-"¡Estoy flipando!": "audio/estoy-flipando-60003d.mp3"
+"¡Estoy flipando!": "audio/estoy-flipando-60003d.mp3",
+"termina": "audio/termina-3428d8.mp3",
+"enfrente": "audio/enfrente-91c628.mp3",
+"magdalena": "audio/magdalena-ada3e9.mp3",
+"caja": "audio/caja-862448.mp3",
+"local": "audio/local-939bb4.mp3",
+"por fin": "audio/por-fin-5aeb71.mp3",
+"horno": "audio/horno-ed071b.mp3",
+"madrugar": "audio/madrugar-fb6dff.mp3",
+"el valor": "audio/el-valor-a8030c.mp3",
+"exigentes": "audio/exigentes-fbd11e.mp3",
+"salgan": "audio/salgan-f97626.mp3",
+"Rosa tiene setenta años y trabaja en la panadería de la calle Mayor desde 1975. Todos los días abre a las siete, prepara café para los vecinos y termina de trabajar a las dos. Los clientes compran el pan, hablan un rato con ella y vuelven a casa contentos. Yo vivo enfrente y la conozco desde niña.\nCuando yo era pequeña, la panadería era muy diferente. Rosa y su marido, Andrés, trabajaban juntos. Él preparaba el pan por la noche y ella lo vendía por la mañana. Yo entraba cada tarde al salir del colegio y Andrés siempre me regalaba una magdalena. Toda la calle olía a pan caliente.\nPero el lunes pasado pasó algo. Entré a comprar el pan y encontré a Rosa muy seria. Me miró, cerró la caja y me explicó la noticia:\n—El 31 de diciembre cerraré la panadería para siempre. Venderé el local y viviré con mi hija en Valencia. Pasearé por la playa y descansaré, por fin.\n—¿Y nadie trabajará aquí? —le pregunté.\n—Me gustaría encontrar a alguien joven. Le enseñaría todas mis recetas, le dejaría el horno de Andrés y le presentaría a todos los clientes. No quiero que la calle se quede sin pan. Pero no creo que nadie quiera madrugar tanto.\nEsa noche no dormí. Pensé en mi trabajo: ocho horas en una oficina, delante de un ordenador. ¿Qué haría si tuviera el valor? Dejaría la oficina, aprendería las recetas de Rosa y abriría la puerta cada mañana a las siete. Si Andrés estuviera aquí, seguro que me diría: «Hazlo».\nEsta mañana, a las siete, he entrado en la panadería y le he preguntado a Rosa:\n—¿A qué hora empezamos mañana?\nRosa me ha mirado y se ha reído.\n—A las cinco. Cuando llegues, quiero que prepares el café. Y es importante que lo hagas bien: los vecinos son muy exigentes.\n—¿Y cuando te vayas a Valencia?\n—Cuando me vaya, te llamaré todos los días hasta que aprendas a hacer las magdalenas de Andrés. Ojalá te salgan tan buenas como las suyas.": "audio/lectura-desinenze-it.mp3"
 };
