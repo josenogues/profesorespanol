@@ -302,6 +302,22 @@ window.JN_CLASES = [
                 'porque', 'como']
   },
   {
+    num: 305,
+    id: 'no-me-digas',
+    temas: ['expresiones-comunes'],
+    pagina: 'clase-no-me-digas',
+    nivel: 'A2',
+    perfil: 'cualquiera',
+    pistas: ['it', 'en'],
+    titulo: {
+      es: '¡No me digas! Reaccionar a lo que te cuentan',
+      it: '¡No me digas! Reagire a quello che ti raccontano',
+      en: '¡No me digas! Reacting to someone\'s news'
+    },
+    etiquetas: ['expresiones', 'reaccionar', 'qué bien', 'qué pena', 'menos mal',
+                'enhorabuena', 'no me digas']
+  },
+  {
     num: 310,
     id: 'menos-piezas',
     temas: ['sujeto-innecesario', 'gerundio'],
