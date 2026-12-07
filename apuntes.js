@@ -308,7 +308,7 @@
     return new Promise(function(listo){
       if(window.jnClasePorId){ listo(); return; }
       const s = document.createElement('script');
-      s.src = 'clases.js?v=ad7796a80c';
+      s.src = 'clases.js?v=9fa4606f34';
       s.onload = s.onerror = function(){ listo(); };
       document.head.appendChild(s);
     });

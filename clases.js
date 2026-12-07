@@ -475,7 +475,9 @@ window.JN_CLASES = [
     },
     etiquetas: ['conjugación', 'terminaciones', 'presente', 'imperfecto',
                 'indefinido', 'futuro', 'condicional', 'hablo', 'hablaba',
-                'hablé', 'hablaré', 'hablaría', 'tres conjugaciones']
+                'hablé', 'hablaré', 'hablaría', 'tres conjugaciones',
+                'pretérito perfecto simple', 'cuándo se usa', 'he hablado o hablé',
+                'imperfecto o indefinido']
   },
   {
     num: 395,
