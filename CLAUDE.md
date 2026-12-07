@@ -89,8 +89,16 @@ bueno; lo pequeño y claro, hacerlo.
   archivo); `lectura-XX.html?clase=<id>` es una sola página por pista
   (`lectura.js`); el botón «Lectura» del panel sale solo en las clases que
   tienen una. Para una nueva: escribir texto y preguntas, **enseñárselos a
-  José y esperar su visto bueno**, añadirla a `lecturas.js` y pasar
-  `prueba_lectura.py`.
+  José y esperar su visto bueno**, añadirla a `lecturas.js`, **grabarla**
+  (abajo) y pasar `prueba_lectura.py`.
+- **Con voz (7 dic 2026, José: «Lucía habla bien, voz clara, alegre»):** botón
+  «Escuchar el texto» encima del texto y un altavoz en la burbuja de cada
+  palabra del glosario. Las graba el estudio:
+  `audios_web.py --solo-lecturas [--clase <id>]` (solo eso; la voz de cada
+  lectura, la de quien la cuenta, en `LECTURA_CLASE_VOZ`: una nueva hay que
+  añadirla ahí). Las palabras sueltas que salían con acento se sacan del
+  propio texto o con su frase de contexto (`DEL_TEXTO`) o con artículo
+  (`DECIR`). Cambiar un párrafo = volver a grabar ese párrafo.
 
 **Audios y «Escuchar» (en la web desde el 4 dic 2026)**
 - Los altavoces de la web (`.speak-btn`) y las lecturas de Práctica suenan con
