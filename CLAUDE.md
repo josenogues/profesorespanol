@@ -117,6 +117,19 @@ bueno; lo pequeño y claro, hacerlo.
   `escuchas.js` (y su acento a `JN_ACENTOS`, bandera en `banderas/`) y grabar.
 - José **rechazó clonar su voz** (lo probó y no le convenció): no proponerlo.
 
+**Mini-clases de expresiones (dic 2026, pedidas por José)**
+- Clases cortas (15–20 min) que José usa de relleno, en it y en: cada una gira
+  en torno a **una situación** (nada de expresiones sueltas): la escena
+  (Lucía y Javi, con audio), las expresiones (cuándo, tono, si es solo de
+  España), «A hablar» (José lee noticias o situaciones, el alumno reacciona;
+  sin baterías de preguntas) y 8 ejercicios para después.
+- Ocho: 315 ¡No me digas! · 325 ¿Quedamos? · 415 ¡Ánimo! · 425 Me da igual ·
+  435 ¡Estoy harto! · 455 ¡Qué fuerte! · 515 Hacer las paces · 615 ¡Qué cara!
+  (la B2 sin traducciones).
+- Salen de `herramientas/miniclases.py` (datos y página): **no tocar las
+  `clase-*.html` a mano**; tras cambiar una frase con altavoz, grabarla desde
+  el estudio.
+
 **Bienvenida (en la web desde el 24 nov 2026)**
 - `bienvenida.html`: lo que ve quien llega a hablaconjose.com sin haber
   entrado nunca (la portada le manda ahí; con `?entrar`, con el enlace del

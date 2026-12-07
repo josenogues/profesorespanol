@@ -302,22 +302,6 @@ window.JN_CLASES = [
                 'porque', 'como']
   },
   {
-    num: 305,
-    id: 'no-me-digas',
-    temas: ['expresiones-comunes'],
-    pagina: 'clase-no-me-digas',
-    nivel: 'A2',
-    perfil: 'cualquiera',
-    pistas: ['it', 'en'],
-    titulo: {
-      es: '¡No me digas! Reaccionar a lo que te cuentan',
-      it: '¡No me digas! Reagire a quello che ti raccontano',
-      en: '¡No me digas! Reacting to someone\'s news'
-    },
-    etiquetas: ['expresiones', 'reaccionar', 'qué bien', 'qué pena', 'menos mal',
-                'enhorabuena', 'no me digas']
-  },
-  {
     num: 310,
     id: 'menos-piezas',
     temas: ['sujeto-innecesario', 'gerundio'],
@@ -334,6 +318,22 @@ window.JN_CLASES = [
                 'presente', 'me duele la cabeza']
   },
   {
+    num: 315,
+    id: 'no-me-digas',
+    temas: ['expresiones-comunes'],
+    pagina: 'clase-no-me-digas',
+    nivel: 'A2',
+    perfil: 'cualquiera',
+    pistas: ['it', 'en'],
+    titulo: {
+      es: '¡No me digas! Reaccionar a lo que te cuentan',
+      it: '¡No me digas! Reagire a quello che ti raccontano',
+      en: '¡No me digas! Reacting to someone\'s news'
+    },
+    etiquetas: ['expresiones', 'reaccionar', 'qué bien', 'qué pena', 'menos mal',
+                'enhorabuena', 'no me digas']
+  },
+  {
     num: 320,
     id: 'dos-sentidos',
     temas: ['ser-estar'],
@@ -348,6 +348,21 @@ window.JN_CLASES = [
     },
     etiquetas: ['ser', 'estar', 'es aburrido', 'está aburrido', 'es listo',
                 'está bueno', 'adjetivos']
+  },
+  {
+    num: 325,
+    id: 'quedamos',
+    temas: ['expresiones-comunes'],
+    pagina: 'clase-quedamos',
+    nivel: 'A2',
+    perfil: 'cualquiera',
+    pistas: ['it', 'en'],
+    titulo: {
+      es: '¿Quedamos? Hacer planes (y decir que no)',
+      it: '¿Quedamos? Fare programmi (e dire di no)',
+      en: '¿Quedamos? Making plans (and saying no)'
+    },
+    etiquetas: ['expresiones', 'quedamos', 'te viene bien', 'te apuntas', 'me apunto', 'venga, vale', 'me viene fatal']
   },
   {
     num: 330,
@@ -496,6 +511,21 @@ window.JN_CLASES = [
                 'le', 'les', 'se lo', 'cómpralas', 'orden de las palabras']
   },
   {
+    num: 415,
+    id: 'animo',
+    temas: ['expresiones-comunes'],
+    pagina: 'clase-animo',
+    nivel: 'A2–B1',
+    perfil: 'cualquiera',
+    pistas: ['it', 'en'],
+    titulo: {
+      es: '¡Ánimo! Tranquilizar y dar ánimos',
+      it: '¡Ánimo! Tranquillizzare e fare coraggio',
+      en: '¡Ánimo! Reassuring and encouraging someone'
+    },
+    etiquetas: ['expresiones', 'ánimo', 'tú puedes', 'mucha suerte', 'tranquilo / tranquila', 'no pasa nada', 'seguro que sale bien']
+  },
+  {
     num: 420,
     id: 'would',
     temas: ['indicativo'],
@@ -513,6 +543,21 @@ window.JN_CLASES = [
                 'de niño iba']
   },
   {
+    num: 425,
+    id: 'me-da-igual',
+    temas: ['expresiones-comunes'],
+    pagina: 'clase-me-da-igual',
+    nivel: 'A2–B1',
+    perfil: 'cualquiera',
+    pistas: ['it', 'en'],
+    titulo: {
+      es: 'Me da igual: decidir con un amigo indeciso',
+      it: 'Me da igual: decidere con un amico indeciso',
+      en: 'Me da igual: deciding with an indecisive friend'
+    },
+    etiquetas: ['expresiones', 'me da igual', 'me da lo mismo', 'lo que tú quieras', 'como quieras', 'ni fu ni fa', 'está regular']
+  },
+  {
     num: 430,
     id: 'formas-pasado',
     temas: ['indicativo', 'irregulares'],
@@ -528,7 +573,21 @@ window.JN_CLASES = [
                 'verbos irregulares', 'fui', 'hice', 'dije',
                 'busqué', 'leyó', 'durmió']
   },
-
+  {
+    num: 435,
+    id: 'estoy-harto',
+    temas: ['expresiones-comunes'],
+    pagina: 'clase-estoy-harto',
+    nivel: 'A2–B1',
+    perfil: 'cualquiera',
+    pistas: ['it', 'en'],
+    titulo: {
+      es: '¡Estoy harto! Quejarse (y que te calmen)',
+      it: '¡Estoy harto! Lamentarsi (e farsi calmare)',
+      en: '¡Estoy harto! Complaining (and calming down)'
+    },
+    etiquetas: ['expresiones', 'estoy harto / harta de', 'estoy hasta las narices', 'no aguanto más', 'siempre igual', 'me saca de quicio', 'es un palo']
+  },
   // ─── Para angloparlantes de nivel básico. Solo en inglés. ───,
   {
     num: 440,
@@ -581,6 +640,22 @@ window.JN_CLASES = [
     },
     etiquetas: ['pretérito perfecto', 'estar + gerundio', 'ir a + infinitivo',
                 'haber', 'estar', 'ir']
+  },
+
+  {
+    num: 455,
+    id: 'que-fuerte',
+    temas: ['expresiones-comunes'],
+    pagina: 'clase-que-fuerte',
+    nivel: 'A2–B1',
+    perfil: 'cualquiera',
+    pistas: ['it', 'en'],
+    titulo: {
+      es: '¡Qué fuerte! Sorpresa y cotilleo',
+      it: '¡Qué fuerte! Sorpresa e pettegolezzi',
+      en: '¡Qué fuerte! Surprise and gossip'
+    },
+    etiquetas: ['expresiones', 'en serio', 'anda ya', 'no me lo puedo creer', 'qué fuerte', 'me he quedado de piedra', 'flipar']
   },
   {
     num: 460,
@@ -667,6 +742,21 @@ window.JN_CLASES = [
                 'pluscuamperfecto', 'imperfecto continuo']
   },
   {
+    num: 515,
+    id: 'hacer-las-paces',
+    temas: ['expresiones-comunes'],
+    pagina: 'clase-hacer-las-paces',
+    nivel: 'B1–B2',
+    perfil: 'cualquiera',
+    pistas: ['it', 'en'],
+    titulo: {
+      es: 'Hacer las paces: discutir y arreglarlo',
+      it: 'Hacer las paces: litigare e fare pace',
+      en: 'Hacer las paces: arguing and making up'
+    },
+    etiquetas: ['expresiones', 'me pone de los nervios', 'no te pongas así', 'eso no tiene nada que ver', 'se me fue de las manos', 'no era mi intención', 'hacer las paces']
+  },
+  {
     num: 520,
     id: 'llamada',
     temas: ['profesional-telefono', 'profesional-deletrear'],
@@ -742,6 +832,21 @@ window.JN_CLASES = [
     },
     etiquetas: ['reuniones', 'pedir la palabra', 'interrumpir', 'opinar', 'acuerdo',
                 'repartir tareas', 'videollamada']
+  },
+  {
+    num: 615,
+    id: 'que-cara',
+    temas: ['modismos'],
+    pagina: 'clase-que-cara',
+    nivel: 'B2',
+    perfil: 'cualquiera',
+    pistas: ['it', 'en'],
+    titulo: {
+      es: '¡Qué cara! Hablar de un compañero',
+      it: '¡Qué cara! Parlare di un collega',
+      en: '¡Qué cara! Talking about a colleague'
+    },
+    etiquetas: ['expresiones', 'tener cara / ser un caradura', 'no tener pelos en la lengua', 'estar en las nubes', 'meter la pata', 'dar la lata', 'tomar el pelo']
   },
   {
     num: 620,
