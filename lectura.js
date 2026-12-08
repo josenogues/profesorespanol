@@ -21,21 +21,21 @@
           elige: 'Elige', escribe: 'Escríbelo', hecho: 'Hecho', placeholder: 'Escribe la respuesta', comprobar: 'Comprobar',
           trad: 'Traducción', escribir: 'Ahora escribe tú',
           escribirNota: 'Se guarda solo, aunque cierres la página. Lo vemos juntos en la próxima clase.',
-          sitio: 'Escribe aquí…', escuchar: 'Escuchar el texto', oir: 'Escuchar', verClase: 'Ver la clase', volver: 'Volver a mis clases',
+          sitio: 'Escribe aquí…', escuchar: 'Escuchar el texto', pausa: 'Pausa', seguir: 'Seguir', barra: 'Ir a otro punto del audio', oir: 'Escuchar', verClase: 'Ver la clase', volver: 'Volver a mis clases',
           noHay: 'Esta lectura todavía no existe.' },
     it: { eyebrow: 'Lettura', de: 'Lettura della lezione', leer: 'Leggi il testo. Se non capisci una parola sottolineata, toccala.',
           preguntas: 'Domande', pregSub: 'Tutte sul testo: tornaci ogni volta che vuoi. Se non capisci una domanda, premi «Traduzione».',
           elige: 'Scegli', escribe: 'Scrivilo', hecho: 'Fatto', placeholder: 'Scrivi la risposta', comprobar: 'Controlla',
           trad: 'Traduzione', escribir: 'Ora scrivi tu',
           escribirNota: 'Si salva da solo, anche se chiudi la pagina. Lo guardiamo insieme alla prossima lezione.',
-          sitio: 'Scrivi qui in spagnolo…', escuchar: 'Ascolta il testo', oir: 'Ascolta', verClase: 'Vedi la lezione', volver: 'Torna alle mie lezioni',
+          sitio: 'Scrivi qui in spagnolo…', escuchar: 'Ascolta il testo', pausa: 'Pausa', seguir: 'Continua', barra: 'Vai a un altro punto dell’audio', oir: 'Ascolta', verClase: 'Vedi la lezione', volver: 'Torna alle mie lezioni',
           noHay: 'Questa lettura non esiste ancora.' },
     en: { eyebrow: 'Reading', de: 'Reading from the class', leer: 'Read the text. If you don’t understand an underlined word, tap it.',
           preguntas: 'Questions', pregSub: 'All about the text: go back to it whenever you like. If a question is unclear, press “Translation”.',
           elige: 'Choose', escribe: 'Write it', hecho: 'Done', placeholder: 'Type your answer', comprobar: 'Check',
           trad: 'Translation', escribir: 'Now you write',
           escribirNota: 'It saves by itself, even if you close the page. We’ll go over it together in our next class.',
-          sitio: 'Write here in Spanish…', escuchar: 'Listen to the text', oir: 'Listen', verClase: 'See the class', volver: 'Back to my classes',
+          sitio: 'Write here in Spanish…', escuchar: 'Listen to the text', pausa: 'Pause', seguir: 'Resume', barra: 'Jump to another point in the audio', oir: 'Listen', verClase: 'See the class', volver: 'Back to my classes',
           noHay: 'This reading doesn’t exist yet.' }
   }[track];
 
@@ -82,8 +82,12 @@
   // estudio). La clave del audio es el texto limpio, párrafo por línea: el
   // script del estudio lo limpia igual. Sin grabación, lee el navegador.
   const limpio = p => p.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1').replace(/<[^>]+>/g, '').trim();
-  const oir = '<button type="button" class="speak-btn speak-btn-all lec-oir" data-text="' +
-    esc(lec.parrafos.map(limpio).join('\n')) + '"><i class="ti ti-volume" aria-hidden="true"></i> ' + esc(T.escuchar) + '</button>';
+  // El botón va sin data-text (el de script.js solo para y vuelve a empezar):
+  // aquí se pausa y se sigue desde donde iba, y la barrita deja saltar.
+  const textoOir = lec.parrafos.map(limpio).join('\n');
+  const oir = '<div class="lec-oir-fila"><button type="button" class="speak-btn speak-btn-all lec-oir">' +
+    '<i class="ti ti-volume" aria-hidden="true"></i> <span>' + esc(T.escuchar) + '</span></button>' +
+    '<input type="range" class="lec-oir-barra" min="0" max="1000" value="0" step="1" aria-label="' + esc(T.barra) + '" hidden></div>';
   const texto = '<article class="lec-texto" lang="es">' + oir +
     lec.parrafos.map(p => '<p>' + conGlosas(p) + '</p>').join('') + '</article>';
 
@@ -162,6 +166,53 @@
   window.addEventListener('resize', cierra);
   const caja = cont.querySelector('.lec-texto');
   caja.addEventListener('scroll', cierra);
+
+  // ── escuchar el texto: pausa y sigue donde iba ──
+  (function(){
+    const btn = cont.querySelector('.lec-oir');
+    const barra = cont.querySelector('.lec-oir-barra');
+    let audio = null;
+    function pinta(){
+      const suena = audio && !audio.paused;
+      btn.classList.toggle('is-speaking', !!suena);
+      btn.querySelector('i').className = 'ti ' + (suena ? 'ti-player-pause' : audio && audio.currentTime > 0 ? 'ti-player-play' : 'ti-volume');
+      btn.querySelector('span').textContent = suena ? T.pausa : (audio && audio.currentTime > 0 ? T.seguir : T.escuchar);
+    }
+    function indice(){
+      if(window.JN_AUDIOS) return Promise.resolve(window.JN_AUDIOS);
+      return new Promise(res => {
+        const sc = document.createElement('script');
+        sc.src = 'audio/indice.js';
+        sc.onload = () => res(window.JN_AUDIOS || {});
+        sc.onerror = () => res({});
+        document.head.appendChild(sc);
+      });
+    }
+    btn.addEventListener('click', function(){
+      if(audio){ if(audio.paused) audio.play(); else audio.pause(); return; }
+      indice().then(function(aud){
+        const ruta = aud[textoOir];
+        if(!ruta){ window.jnSpeak && window.jnSpeak(textoOir, btn); return; }  // sin grabar: la voz del navegador
+        audio = new Audio(ruta);
+        audio.addEventListener('play', pinta);
+        audio.addEventListener('pause', pinta);
+        audio.addEventListener('timeupdate', function(){
+          if(audio.duration) barra.value = Math.round(audio.currentTime / audio.duration * 1000);
+        });
+        audio.addEventListener('ended', function(){ audio.currentTime = 0; barra.value = 0; pinta(); });
+        barra.hidden = false;
+        audio.play();
+      });
+    });
+    barra.addEventListener('input', function(){
+      if(audio && audio.duration) audio.currentTime = barra.value / 1000 * audio.duration;
+    });
+    // otro altavoz (una palabra del glosario) pausa el texto
+    document.addEventListener('click', function(e){
+      const otro = e.target.closest('.speak-btn');
+      if(otro && otro !== btn && audio && !audio.paused) audio.pause();
+    }, true);
+  })();
 
   // ── la escritura: el recuadro de los apuntes, que llega con apuntes.js ──
   document.addEventListener('DOMContentLoaded', function(){
