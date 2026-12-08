@@ -285,6 +285,8 @@ for s in CUERPO.values():
     for base in re.findall(r'data-base="([a-z0-9-]+)"', s):
         enlazadas |= {f"{base}-{L}.html" for L in PISTAS}
 SUELTAS_OK = {"index.html", "panel-profesor.html"}
+# la 404 la sirve Cloudflare sola cuando una dirección no existe
+SUELTAS_OK.add("404.html")
 # a la bienvenida lleva la portada a quien no ha entrado, y la puerta (con JavaScript)
 SUELTAS_OK.add("bienvenida.html")
 # a las páginas escaparate se llega desde Google y los vídeos

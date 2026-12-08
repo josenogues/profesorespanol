@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- Página para direcciones que no existen. Sin ella, Cloudflare Pages
+     contesta a cualquier dirección inventada con la portada y un «200»,
+     y el botón de idioma creía que existía, por ejemplo, la 390 en
+     español (solo está en italiano) y saltaba a la portada. Con ella la
+     respuesta es un 404 de verdad y el botón avisa de que no hay esa
+     versión. Al visitante se le lleva a la portada, como antes. -->
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habla Español con José</title>
+<script>location.replace(/\.github\.io$/.test(location.hostname)?"https://hablaconjose.com/":"/")</script>
+</head>
+<body>
+<p><a href="/">hablaconjose.com</a></p>
+</body>
+</html>
