@@ -466,8 +466,8 @@ window.JN_CLASES = [
     temas: ['regulares', 'indicativo'],
     pagina: 'clase-desinenze',
     nivel: 'A2',
-    perfil: 'italianos y angloparlantes',
-    pistas: ['it', 'en'],
+    perfil: 'italianos',
+    pistas: ['it'],
     titulo: {
       es: 'Las terminaciones del indicativo',
       it: 'Le desinenze dell’indicativo',
@@ -605,6 +605,8 @@ window.JN_CLASES = [
       en: 'The three pasts on one table'
     },
     etiquetas: ['indefinido', 'imperfecto', 'perfecto compuesto',
+                'pretérito perfecto simple', 'passato remoto', 'he hablado o hablé',
+                'imperfecto o indefinido', 'contar una historia',
                 'hablé', 'he hablado', 'hablaba']
   },
   {

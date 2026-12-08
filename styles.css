@@ -1996,3 +1996,8 @@ body.menu-fijo #panel-ejer .panel-fijar{background:var(--c-ejer-t);color:var(--c
   .apu-boton,.cita-boton{bottom:calc(14px + var(--barra) + var(--abajo))}
   .apu-panel{bottom:calc(74px + var(--barra) + var(--abajo))}
 }
+/* Clase 440: cada pasado subrayado con su color (imperfecto, simple, compuesto) */
+.tp-imp,.tp-sim,.tp-com{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.tp-imp{text-decoration-color:var(--c-clases)}
+.tp-sim{text-decoration-color:var(--c-teoria)}
+.tp-com{text-decoration-color:var(--c-ejer)}
