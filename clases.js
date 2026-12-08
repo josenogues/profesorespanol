@@ -605,6 +605,8 @@ window.JN_CLASES = [
       en: 'The three pasts on one table'
     },
     etiquetas: ['indefinido', 'imperfecto', 'perfecto compuesto',
+                'pretérito perfecto simple', 'passato remoto', 'he hablado o hablé',
+                'imperfecto o indefinido', 'contar una historia',
                 'hablé', 'he hablado', 'hablaba']
   },
   {
