@@ -145,6 +145,12 @@ bueno; lo pequeño y claro, hacerlo.
   el estudio.
 
 **Otras notas de clases**
+- **Buscador de «Mis clases»** (8 dic 2026, idea de José: los títulos son abstractos
+  y hay alumnos con muchas clases): busca por título, etiquetas, temas (idioma del
+  alumno y español), nivel, fecha («ottobre», «24/11»), deberes y **el texto de dentro**
+  de cada clase y su lectura (`clases-texto-XX.js`, lo saca `indexar.py`; se pide al
+  tocar el buscador). Si lo encontrado está dentro, sale el trozo. Tocar una etiqueta
+  la busca; debajo, las seis más repetidas. Prueba: `prueba_buscar_clases.py`.
 - **La 390 («Las terminaciones del indicativo», A2)** existe en it y en (8 dic 2026):
   cada tiempo con su tabla «cuándo se usa» (ejemplos de la lectura de Rosa) y el
   contraste con el idioma del alumno; el indefinido se nombra también «pretérito
