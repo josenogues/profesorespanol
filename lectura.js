@@ -88,8 +88,19 @@
   const oir = '<div class="lec-oir-fila"><button type="button" class="speak-btn speak-btn-all lec-oir">' +
     '<i class="ti ti-volume" aria-hidden="true"></i> <span>' + esc(T.escuchar) + '</span></button>' +
     '<input type="range" class="lec-oir-barra" min="0" max="1000" value="0" step="1" aria-label="' + esc(T.barra) + '" hidden></div>';
+  // Cada párrafo, partido en frases (para marcar la que suena). Se corta igual
+  // que en audios_web.py del estudio (FRASE_FIN), que saca cuándo empieza cada una.
+  function frases(p){
+    const re = /[.!?…]+[»”]?\s+(?=[—¿¡«"A-ZÁÉÍÓÚÑ])/g;
+    const out = []; let ini = 0, m;
+    while((m = re.exec(p))){ out.push(p.slice(ini, re.lastIndex)); ini = re.lastIndex; }
+    out.push(p.slice(ini));
+    return out.filter(f => f.trim());
+  }
   const texto = '<article class="lec-texto" lang="es">' + oir +
-    lec.parrafos.map(p => '<p>' + conGlosas(p) + '</p>').join('') + '</article>';
+    lec.parrafos.map((p, i) => '<p>' + frases(p).map((f, k) =>
+      '<span class="lec-frase" data-p="' + i + '" data-f="' + k + '">' + conGlosas(f) + '</span>').join('') + '</p>').join('') +
+    '</article>';
 
   const preguntas = lec.preguntas.map(function(q, i){
     const exid = 'lec-' + lec.clase + '-' + (i + 1);
@@ -178,15 +189,33 @@
       btn.querySelector('i').className = 'ti ' + (suena ? 'ti-player-pause' : audio && audio.currentTime > 0 ? 'ti-player-play' : 'ti-volume');
       btn.querySelector('span').textContent = suena ? T.pausa : (audio && audio.currentTime > 0 ? T.seguir : T.escuchar);
     }
-    function indice(){
-      if(window.JN_AUDIOS) return Promise.resolve(window.JN_AUDIOS);
+    function carga(src, nombre){
+      if(window[nombre]) return Promise.resolve(window[nombre]);
       return new Promise(res => {
         const sc = document.createElement('script');
-        sc.src = 'audio/indice.js';
-        sc.onload = () => res(window.JN_AUDIOS || {});
+        sc.src = src;
+        sc.onload = () => res(window[nombre] || {});
         sc.onerror = () => res({});
         document.head.appendChild(sc);
       });
+    }
+    const indice = () => carga('audio/indice.js', 'JN_AUDIOS');
+    // la frase que suena, marcada; [inicio, span] en orden
+    let marcas = [], marcada = null;
+    function marca(){
+      let actual = null;
+      if(audio && audio.currentTime > 0 && marcas.length){
+        for(const [t, el] of marcas){ if(t <= audio.currentTime + 0.2) actual = el; else break; }
+      }
+      if(actual === marcada) return;
+      if(marcada) marcada.classList.remove('is-leyendo');
+      marcada = actual;
+      if(!actual) return;
+      actual.classList.add('is-leyendo');
+      // que se vea, sin mover nada si ya está a la vista
+      const r = actual.getBoundingClientRect(), c = caja.getBoundingClientRect();
+      const arriba = Math.max(c.top, 0), abajo = Math.min(c.bottom, innerHeight);
+      if(!audio.paused && (r.top < arriba || r.bottom > abajo)) actual.scrollIntoView({block: 'center', behavior: 'smooth'});
     }
     btn.addEventListener('click', function(){
       if(audio){ if(audio.paused) audio.play(); else audio.pause(); return; }
@@ -198,14 +227,35 @@
         audio.addEventListener('pause', pinta);
         audio.addEventListener('timeupdate', function(){
           if(audio.duration) barra.value = Math.round(audio.currentTime / audio.duration * 1000);
+          marca();
         });
-        audio.addEventListener('ended', function(){ audio.currentTime = 0; barra.value = 0; pinta(); });
+        audio.addEventListener('ended', function(){ audio.currentTime = 0; barra.value = 0; pinta(); marca(); });
+        carga('audio/lecturas-tiempos.js', 'JN_LECTURA_TIEMPOS').then(function(tt){
+          const t = tt[lec.clase];
+          if(!t) return;
+          cont.querySelectorAll('.lec-frase').forEach(function(el){
+            const v = (t[el.dataset.p] || [])[el.dataset.f];
+            if(v != null) marcas.push([v, el]);
+          });
+          marcas.sort((x, y) => x[0] - y[0]);
+          caja.classList.add('lec-con-voz');
+        });
         barra.hidden = false;
         audio.play();
       });
     });
     barra.addEventListener('input', function(){
       if(audio && audio.duration) audio.currentTime = barra.value / 1000 * audio.duration;
+    });
+    // tocar una frase (no una palabra del glosario) lleva el audio ahí
+    caja.addEventListener('click', function(e){
+      if(!audio || !marcas.length || e.target.closest('.lec-pal, .lec-oir-fila')) return;
+      const el = e.target.closest('.lec-frase');
+      const m = el && marcas.find(x => x[1] === el);
+      if(!m) return;
+      audio.currentTime = Math.max(0, m[0] - 0.15);
+      marca();
+      if(audio.paused) audio.play();
     });
     // otro altavoz (una palabra del glosario) pausa el texto
     document.addEventListener('click', function(e){

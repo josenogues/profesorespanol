@@ -99,6 +99,12 @@ bueno; lo pequeño y claro, hacerlo.
   añadirla ahí). Las palabras sueltas que salían con acento se sacan del
   propio texto o con su frase de contexto (`DEL_TEXTO`) o con artículo
   (`DECIR`). Cambiar un párrafo = volver a grabar ese párrafo.
+  El botón **pausa y sigue donde iba** (Escuchar / Pausa / Seguir, con
+  barrita para saltar) y **marca la frase que suena** (fondo dorado suave);
+  tocar una frase lleva el audio ahí (8 dic 2026, José). Los tiempos de cada
+  frase, en `audio/lecturas-tiempos.js` (los saca el mismo script con
+  Whisper, gratis); las frases se cortan igual en `lectura.js` y en
+  `audios_web.py` (`FRASE_FIN`).
 
 **Audios y «Escuchar» (en la web desde el 4 dic 2026)**
 - Los altavoces de la web (`.speak-btn`) y las lecturas de Práctica suenan con

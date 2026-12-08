@@ -1319,6 +1319,9 @@ body[data-category="clases"] .eyebrow{background:var(--c-clases-t);color:var(--c
 .lec-burbuja .speak-btn:hover,.lec-burbuja .speak-btn.is-speaking{background:var(--gold);border-color:var(--gold);color:var(--primary-dark)}
 .lec-oir-fila{display:flex;align-items:center;gap:12px;margin:0 0 16px}
 .lec-oir.is-speaking{animation:none}
+.lec-frase{border-radius:3px;transition:background-color .25s}
+.lec-frase.is-leyendo{background:var(--c-ejer-t);box-shadow:0 0 0 3px var(--c-ejer-t)}
+.lec-con-voz .lec-frase{cursor:pointer}
 .lec-oir-barra{flex:1;min-width:0;accent-color:var(--c-ejer);cursor:pointer}
 .lec-preg .topic-card{margin-top:0}
 .lec-preg h4,.lec-escribe h4{font-size:19px;margin:0 0 6px}
