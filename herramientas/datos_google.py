@@ -36,34 +36,34 @@ REDES = ["https://www.tiktok.com/@hablaconjose",
 
 TXT = {
     "es": {
-        "profe": "Profesor de español",
-        "quien": "Profesor nativo de español. Da clases online por videollamada, a solas o en grupos "
-                 "pequeños, con recursos para alumnos que hablan italiano o inglés.",
+        "profe": "Tutor de español",
+        "quien": "Nativo de España. Enseña español online por videollamada, a solas o en grupos "
+                 "pequeños, con recursos para quien habla italiano o inglés.",
         "clases": "Clases de español online",
-        "clases_desc": "Clases de español por videollamada con un profesor nativo, solo tú o en un grupo "
+        "clases_desc": "Clases de español por videollamada con un nativo de España, solo tú o en un grupo "
                        "pequeño, y una web que sale de tus clases: ejercicios, lecturas y teoría.",
         "indiv": "Clase individual (50 minutos)",
-        "grupo": "Clase en grupo (1 hora, hasta 4 personas; precio por persona)",
+        "grupo": "Clase en grupo (55 minutos, hasta 4 personas; precio por persona)",
     },
     "it": {
-        "profe": "Insegnante di spagnolo",
-        "quien": "Insegnante madrelingua di spagnolo. Fa lezioni online in videochiamata, da solo o in "
+        "profe": "Tutor di spagnolo",
+        "quien": "Tutor di spagnolo madrelingua. Fa lezioni online in videochiamata, da solo o in "
                  "piccoli gruppi, con materiale per studenti che parlano italiano o inglese.",
         "clases": "Lezioni di spagnolo online",
-        "clases_desc": "Lezioni di spagnolo in videochiamata con un insegnante madrelingua, da solo o in un "
+        "clases_desc": "Lezioni di spagnolo in videochiamata con un tutor madrelingua, da solo o in un "
                        "piccolo gruppo, e un sito che nasce dalle tue lezioni: esercizi, letture e teoria.",
         "indiv": "Lezione individuale (50 minuti)",
-        "grupo": "Lezione di gruppo (1 ora, fino a 4 persone; prezzo a persona)",
+        "grupo": "Lezione di gruppo (55 minuti, fino a 4 persone; prezzo a persona)",
     },
     "en": {
-        "profe": "Spanish teacher",
-        "quien": "Native Spanish teacher. Online lessons by video call, one-to-one or in small groups, "
+        "profe": "Spanish tutor",
+        "quien": "Native Spanish tutor from Spain. Online lessons by video call, one-to-one or in small groups, "
                  "with resources for students who speak Italian or English.",
         "clases": "Online Spanish lessons",
-        "clases_desc": "Spanish lessons by video call with a native teacher, one-to-one or in a small group, "
+        "clases_desc": "Spanish lessons by video call with a native Spanish tutor, one-to-one or in a small group, "
                        "plus a website built from your lessons: exercises, readings and theory.",
         "indiv": "One-to-one lesson (50 minutes)",
-        "grupo": "Group lesson (1 hour, up to 4 people; price per person)",
+        "grupo": "Group lesson (55 minutes, up to 4 people; price per person)",
     },
 }
 

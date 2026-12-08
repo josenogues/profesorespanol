@@ -74,11 +74,11 @@ with sync_playwright() as p:
 
     print("\n═══ la ruta, el pie y los rótulos ═══")
     for pista, pagina, miga, pie, tema, menu in (
-            ("it", "ser-estar-it.html", "Home / Verbi / Ser y estar", "Insegnante di spagnolo · Chi sono · Privacy",
+            ("it", "ser-estar-it.html", "Home / Verbi / Ser y estar", "Lezioni di spagnolo · Chi sono · Privacy",
              "Modalità scura", "Tieni fisso il menù"),
-            ("en", "perifrasis-en.html", "Home / Verbs / Verbal periphrases", "Spanish teacher · About me · Privacy",
+            ("en", "perifrasis-en.html", "Home / Verbs / Verbal periphrases", "Spanish lessons · About me · Privacy",
              "Dark mode", "Keep the menu open"),
-            ("es", "ser-estar-es.html", "Inicio / Verbos / Ser y estar", "Profesor de español · Sobre mí · Privacidad",
+            ("es", "ser-estar-es.html", "Inicio / Verbos / Ser y estar", "Clases de español · Sobre mí · Privacidad",
              "Modo oscuro", "Dejar el menú fijo")):
         c, pg = abre(br, pagina, pista)
         comprueba(pg.locator(".breadcrumb").inner_text().strip() == miga, "%s: la ruta dice «%s»" % (pista, miga))
@@ -93,7 +93,7 @@ with sync_playwright() as p:
     pg.locator('.lang-track-btn[data-track="it"]').click()
     pg.wait_for_timeout(300)
     comprueba(pg.locator(".breadcrumb").inner_text().strip() == "Home / Informativa sulla privacy"
-              and "Insegnante di spagnolo" in pg.locator("footer").inner_text()
+              and "Lezioni di spagnolo" in pg.locator("footer").inner_text()
               and pg.locator(".theme-switch").get_attribute("title") == "Modalità scura",
               "en una página común, cambiar a italiano cambia ruta, pie y rótulos al momento")
     c.close()

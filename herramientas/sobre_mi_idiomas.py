@@ -25,11 +25,11 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTE = os.path.join(REPO, "sobre-mi.html")
 
 CABECERA = {
-    "it": ("Chi sono: José, insegnante madrelingua di spagnolo | Habla Español con José",
-           "José, insegnante madrelingua di spagnolo: lezioni online in videochiamata, da solo o in un "
+    "it": ("Chi sono: José, tutor di spagnolo madrelingua | Habla Español con José",
+           "José, tutor di spagnolo madrelingua: lezioni online in videochiamata, da solo o in un "
            "piccolo gruppo, per studenti di tutto il mondo. Chi sono e cosa dicono i miei studenti."),
-    "en": ("About me: José, native Spanish teacher | Habla Español con José",
-           "José, native Spanish teacher: online lessons by video call, one-to-one or in a small group, "
+    "en": ("About me: José, native Spanish tutor from Spain | Habla Español con José",
+           "José, native Spanish tutor from Spain: online lessons by video call, one-to-one or in a small group, "
            "for students all over the world. Who I am and what my students say."),
 }
 LOCALE = {"it": "it_IT", "en": "en_GB"}

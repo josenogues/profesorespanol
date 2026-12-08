@@ -87,8 +87,8 @@ with sync_playwright() as p:
     c.close()
 
     print("\n═══ la bienvenida: una página por idioma ═══")
-    for navegador, l, frase in (("it-IT", "it", "Le tue lezioni"), ("en-GB", "en", "Your Spanish lessons"),
-                                ("es-ES", "es", "Tus clases"), ("de-DE", "en", "Your Spanish lessons")):
+    for navegador, l, frase in (("it-IT", "it", "Lezioni di spagnolo con"), ("en-GB", "en", "Spanish lessons with"),
+                                ("es-ES", "es", "Clases de español con"), ("de-DE", "en", "Spanish lessons with")):
         c = nuevo(br, navegador=navegador); pg = pagina(c)
         pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(600)
         pag = "bienvenida.html" if l == "es" else "bienvenida-%s.html" % l
@@ -102,7 +102,7 @@ with sync_playwright() as p:
 
     # lo que ve Google: cada dirección, en su idioma, aunque el navegador diga otro
     c = nuevo(br, navegador="en-US"); pg = pagina(c)
-    for pag, l, frase in (("bienvenida.html", "es", "Tus clases"), ("bienvenida-it.html", "it", "Le tue lezioni")):
+    for pag, l, frase in (("bienvenida.html", "es", "Clases de español con"), ("bienvenida-it.html", "it", "Lezioni di spagnolo con")):
         r = pg.request.get(B + "/" + pag).text()
         comprueba(('<html lang="%s"' % l) in r and frase in r, "%s ya viene escrita en %s (sin esperar al JavaScript)" % (pag, l))
         comprueba(r.count('hreflang=') == 4, "  y dice a Google cuáles son las otras")
@@ -114,7 +114,7 @@ with sync_playwright() as p:
     c = nuevo(br); pg = pagina(c)
     pg.goto(B + "/bienvenida.html", wait_until="load"); pg.wait_for_timeout(400)
     pg.locator('.bv-idiomas button[data-l="en"]').click(); pg.wait_for_load_state("load"); pg.wait_for_timeout(500)
-    comprueba(pg.url.endswith("/bienvenida-en.html") and "Your Spanish" in pg.locator("h1").inner_text()
+    comprueba(pg.url.endswith("/bienvenida-en.html") and "Spanish lessons with" in pg.locator("h1").inner_text()
               and pg.evaluate("localStorage.getItem('jn_track')") == "en",
               "cambiar de idioma lleva a la página de ese idioma y se recuerda")
     comprueba(pg.locator("#bv-video").get_attribute("src") == "bienvenida/recorrido-en.mp4", "y el vídeo")

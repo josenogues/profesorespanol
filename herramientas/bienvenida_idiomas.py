@@ -25,12 +25,12 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTE = os.path.join(REPO, "bienvenida.html")
 
 CABECERA = {
-    "it": ("Lezioni di spagnolo online con insegnante madrelingua | Habla Español con José",
-           "Lezioni di spagnolo in videochiamata con un insegnante madrelingua, da solo o in un "
+    "it": ("Lezioni di spagnolo online con un tutor madrelingua | Habla Español con José",
+           "Lezioni di spagnolo in videochiamata con un tutor madrelingua, da solo o in un "
            "piccolo gruppo (da 14,50 €). E un sito che nasce dalle tue lezioni: esercizi, letture "
            "e teoria. Prova una lezione gratis."),
-    "en": ("Online Spanish lessons with a native teacher | Habla Español con José",
-           "Spanish lessons by video call with a native teacher, one-to-one or in a small group "
+    "en": ("Online Spanish lessons with a native tutor from Spain | Habla Español con José",
+           "Spanish lessons by video call with a native Spanish tutor, one-to-one or in a small group "
            "(from €14.50). Plus a website built from your lessons: exercises, readings and theory. "
            "Try a lesson for free."),
 }

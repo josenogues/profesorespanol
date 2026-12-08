@@ -380,7 +380,7 @@ for pag, s in CUERPO.items():
         if resto in s:
             apunta("restos en español en páginas it/en", f"{pag}: «{re.sub('<[^>]+>', '', resto)}»")
 for pag, s in CUERPO.items():
-    if "<footer>" in s and "· Profesor de español ·" in s:
+    if "<footer>" in s and "· Clases de español ·" in s:
         apunta("restos en español en páginas it/en", f"{pag}: el pie no se traduce")
 
 # ── L. restos de páginas retiradas ──────────────────────────────────────

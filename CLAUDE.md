@@ -161,6 +161,12 @@ bueno; lo pequeño y claro, hacerlo.
   las clases de un solo idioma. Lleva a la portada; no quitarla.
 
 **Bienvenida (en la web desde el 24 nov 2026)**
+- **José no se llama «profesor»** (8 dic 2026: «te enseño español»): ni en
+  textos, títulos, pie («Clases de español») ni ficha de Google. En inglés e
+  italiano, «tutor». Las reseñas de Preply se dejan tal cual. Titular del saludo:
+  «Clases de español con una persona de verdad»; debajo, el bloque «Aquí no hay
+  chatbots ni rachas» (persona, no chatbot · sin rachas · tarea libre). No poner
+  «sin IA» a secas: las voces de Lucía y Javi son de IA.
 - `bienvenida.html`: lo que ve quien llega a hablaconjose.com sin haber
   entrado nunca (la portada le manda ahí; con `?entrar`, con el enlace del
   correo o esperándolo, no). Es para captar alumnos: la idea que vende es que
@@ -248,14 +254,14 @@ bueno; lo pequeño y claro, hacerlo.
   de abajo · la primera clase, la de bienvenida · te enseño la web · sigues a
   tu ritmo y, para más clases, vuelve al paso 1, sin permanencia. Debajo,
   **dos tarjetas iguales**: «Clase individual» (18 € / 15 £, 50 min) y «Clase
-  grupal» (14,50 € / 12 £ por persona, 1 h, hasta 4; si no se apunta nadie
+  grupal» (14,50 € / 12 £ por persona, 55 min —Meet gratis corta a los 60 con 3 o más—, hasta 4; si no se apunta nadie
   más, se cancela y se devuelve el dinero), con los precios escritos así,
   con barra, y cada una con su botón dorado de TidyCal con su nombre. La
   primera clase en grupo también abre la web. Se cobra al reservar (TidyCal
   con Stripe); los alumnos con precio antiguo, con un cupón. **Pósit
-  amarillo de Navidad**: −50 % en la primera clase con el código
-  NAVIDAD50, con una ramita de acebo, solo en diciembre de 2026 (se esconde
-  solo el 1 de enero).
+  amarillo**: «Tu primera clase, a mitad de precio», código NAVIDAD50, **todo
+  el año** (José, 8 dic 2026: Navidad es solo el envoltorio de urgencia); la
+  ramita de acebo se esconde sola el 1 de enero.
   Con **Lucía y Javi**
   contentos (los bocadillos con cara de los vídeos, sacados de
   `estudio-profesorespanol/src/personajes.tsx`: `bienvenida/lucia.svg` y
