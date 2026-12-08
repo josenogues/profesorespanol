@@ -83,6 +83,39 @@ def ruta_parte(parte):
     return os.path.join(RAIZ, "search-index-%s.js" % parte)
 
 
+# ── El texto de cada clase, para el buscador de «Mis clases» ─────────────
+# Las clases llevan «noindex» (son de cada alumno) y no entran en el índice de
+# arriba. Pero en «Mis clases» el alumno busca entre SUS clases, y los títulos
+# no siempre le recuerdan qué vimos: tiene que poder buscar por lo que hay
+# dentro («cuando llegues», «gerundio»…). Un archivo por pista, que
+# mis-clases.js solo pide cuando el alumno toca el buscador.
+def ruta_textos(pista):
+    return os.path.join(RAIZ, "clases-texto-%s.js" % pista)
+
+
+def textos_clases():
+    cambiadas = []
+    for pista in ("es", "it", "en"):
+        textos = {}
+        for ruta in sorted(glob.glob(os.path.join(RAIZ, "clase-*-%s.html" % pista))):
+            s = open(ruta, encoding="utf-8").read()
+            m = re.search(r"<main\b[^>]*>(.*?)</main>", s, re.S | re.I)
+            if not m:
+                continue
+            base = os.path.basename(ruta)[:-len("-%s.html" % pista)]
+            textos[base] = limpia(m.group(1))
+        texto = ("(window.JN_TEXTO_CLASES = window.JN_TEXTO_CLASES || {}).%s = " % pista
+                 + json.dumps(textos, ensure_ascii=False, sort_keys=True) + ";\n")
+        destino = ruta_textos(pista)
+        viejo = open(destino, encoding="utf-8").read() if os.path.exists(destino) else None
+        if viejo != texto:
+            with open(destino, "w", encoding="utf-8") as f:
+                f.write(texto)
+            cambiadas.append(os.path.basename(destino))
+        print(f"{len(textos):4} clases → {os.path.basename(destino)}")
+    return cambiadas
+
+
 def main():
     entradas = []
     saltadas = []
@@ -112,6 +145,7 @@ def main():
             cambiadas.append(os.path.basename(destino))
         print(f"{len(suyas):4} páginas → {os.path.basename(destino)}")
 
+    cambiadas += textos_clases()
     if cambiadas:
         print("Han cambiado: " + ", ".join(cambiadas)
               + " — pasa herramientas/versiones.py para que se pidan los nuevos.")

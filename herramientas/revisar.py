@@ -248,19 +248,21 @@ import indexar as _indexar
 
 
 def _indices():
-    return {parte: (open(_indexar.ruta_parte(parte), encoding="utf-8").read()
-                    if os.path.exists(_indexar.ruta_parte(parte)) else None)
-            for parte in _indexar.PARTES}
+    rutas = {parte: _indexar.ruta_parte(parte) for parte in _indexar.PARTES}
+    # y el texto de las clases, para el buscador de «Mis clases»
+    rutas.update({"clases-" + p: _indexar.ruta_textos(p) for p in ("es", "it", "en")})
+    return {parte: (open(r, encoding="utf-8").read() if os.path.exists(r) else None)
+            for parte, r in rutas.items()}
 
 
 antes = _indices()
 subprocess.run([sys.executable, os.path.join(REPO, "herramientas", "indexar.py")],
                capture_output=True, text=True)
 ahora = _indices()
-for parte in _indexar.PARTES:
+for parte in antes:
     if antes[parte] != ahora[parte]:
         apunta("índice del buscador",
-               f"search-index-{parte}.js estaba desfasado respecto a las páginas "
+               f"el índice {parte} estaba desfasado respecto a las páginas "
                "(ya regenerado; pasa herramientas/versiones.py)")
 script_js = open(os.path.join(REPO, "script.js"), encoding="utf-8").read()
 for parte in _indexar.PARTES:

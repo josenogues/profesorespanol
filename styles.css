@@ -1212,6 +1212,25 @@ body[data-category="clases"] .eyebrow{background:var(--c-clases-t);color:var(--c
 .cl-buscar input{width:100%;padding:12px 14px 12px 40px;border-radius:6px;border:1px solid var(--border);
   background:var(--card-bg);color:var(--text);font-family:var(--font-body);font-size:15.5px}
 .cl-buscar input:focus{outline:none;border-color:var(--primary-light)}
+.cl-buscar input{padding-right:40px}
+.cl-buscar input::-webkit-search-cancel-button{display:none}
+.cl-buscar .cl-borrar{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;
+  display:flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:none;
+  color:var(--muted);cursor:pointer}
+.cl-buscar .cl-borrar i{position:static;transform:none;font-size:17px}
+.cl-buscar .cl-borrar:hover{background:var(--tint);color:var(--text)}
+.cl-buscar .cl-borrar[hidden]{display:none}
+/* debajo del buscador: unas etiquetas para tocar */
+.cl-prueba{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:9px 2px 0;font-size:13.5px;color:var(--muted)}
+.cl-prueba span{margin-right:2px}
+.cl-prueba .cl-chip{border:0;font-family:var(--font-body);cursor:pointer}
+.cl-prueba .cl-chip:nth-child(n+4){display:inline}
+.cl-chip[data-etiqueta]{cursor:pointer;transition:background .12s,color .12s}
+.cl-chip[data-etiqueta]:hover{background:var(--c-clases-t);color:var(--c-clases-d)}
+/* lo que se buscaba solo estaba dentro de la clase: el trozo donde sale */
+.cl-donde{grid-column:2;grid-row:3;margin-top:8px;font-size:14px;line-height:1.45;color:var(--text-secondary)}
+.cl-donde[hidden]{display:none}
+.cl-donde b{background:var(--c-ejer-t);color:var(--text);border-radius:3px;padding:0 2px;font-weight:700}
 /* la lista: filas separadas por una línea fina */
 .cl-lista{display:flex;flex-direction:column;background:var(--card-bg);border-top:1px solid var(--border)}
 .cl-row{display:grid;grid-template-columns:64px 1fr auto;gap:2px 18px;align-items:center;
@@ -1289,6 +1308,7 @@ body[data-category="clases"] .eyebrow{background:var(--c-clases-t);color:var(--c
 @media(max-width:620px){
   .cl-con-hijas{grid-template-columns:52px 1fr}
   .cl-hijas{grid-column:2;grid-row:3;margin-top:10px}
+  .cl-con-hijas .cl-donde{grid-row:4}
   .cl-suelta{grid-template-columns:52px 1fr auto}
   .cl-tipo{grid-row:1;align-self:start;padding-top:3px}
   .cl-tipo > span{display:none}
@@ -1839,9 +1859,16 @@ body[data-category="ejercicios"] .grammar-section > h2::after{background:var(--c
 .mc-barra .cl-buscar{flex:1;min-width:200px;order:1}
 .mc-barra .aula-boton{order:2;padding:11px 13px;font-size:14.5px;margin-left:0}
 .mc-barra .mc-nota{order:3;flex-basis:100%;margin:-2px 2px 0}
+.mc-barra .cl-prueba{order:4;flex-basis:100%;margin:-2px 2px 0}
 @media(max-width:620px){
   .mc-barra .cl-buscar{flex-basis:100%}
   .mc-barra .mc-nota{order:2;margin:-4px 2px 4px}
+  /* en el móvil, las etiquetas en una sola línea que se desliza */
+  .mc-barra .cl-prueba{order:2;flex-wrap:nowrap;overflow-x:auto;margin:-6px 0 6px;padding:0 2px 2px;
+    min-width:0;contain:inline-size;
+    scrollbar-width:none}
+  .mc-barra .cl-prueba::-webkit-scrollbar{display:none}
+  .mc-barra .cl-prueba > *{flex:none}
   .mc-barra .aula-boton{order:3}
 }
 

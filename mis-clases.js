@@ -22,7 +22,8 @@
       ejercicios: 'ejercicios hechos', ejercicio: 'ejercicio hecho',
       proxima: 'La próxima:', porDefinir: 'por definir',
       buscar: 'Busca una clase…',
-      buscarNota: 'Por título o por tema: subjuntivo, por/para, ser y estar…',
+      buscarNota: 'Por tema, tiempo verbal, fecha o cualquier frase que recuerdes de la clase.',
+      prueba: 'Prueba:', borrar: 'Borrar', buscaEsto: t => 'Buscar «' + t + '»',
       recorrido: 'Tu camino', mas: n => '+ otros ' + n,
       nada: 'Ninguna de tus clases habla de eso.',
       sinClases: 'Todavía no hay nada aquí',
@@ -49,7 +50,8 @@
       ejercicios: 'esercizi fatti', ejercicio: 'esercizio fatto',
       proxima: 'La prossima:', porDefinir: 'da definire',
       buscar: 'Cerca una lezione…',
-      buscarNota: 'Per titolo o per argomento: congiuntivo, por/para, ser y estar…',
+      buscarNota: 'Per argomento, tempo verbale, data o qualsiasi frase che ricordi della lezione.',
+      prueba: 'Prova:', borrar: 'Cancella', buscaEsto: t => 'Cerca «' + t + '»',
       recorrido: 'Il tuo percorso', mas: n => '+ altri ' + n,
       nada: 'Nessuna delle tue lezioni parla di questo.',
       sinClases: 'Qui non c’è ancora niente',
@@ -76,7 +78,8 @@
       ejercicios: 'exercises done', ejercicio: 'exercise done',
       proxima: 'Next up:', porDefinir: 'to be decided',
       buscar: 'Find a class…',
-      buscarNota: 'By title or by topic: subjunctive, por/para, ser y estar…',
+      buscarNota: 'By topic, tense, date or anything you remember from the class.',
+      prueba: 'Try:', borrar: 'Clear', buscaEsto: t => 'Search for «' + t + '»',
       recorrido: 'Your journey', mas: n => '+ ' + n + ' more',
       nada: 'None of your classes is about that.',
       sinClases: 'Nothing here yet',
@@ -182,6 +185,31 @@
   // también el cuaderno para su lista de «Todos mis apuntes»
   const claveApuntes = window.jnClaveApuntes;
 
+  // ── Lo que mira el buscador ───────────────────────────────────────────
+  // Los títulos no siempre le recuerdan al alumno qué vimos, así que se busca
+  // también por los temas (en su idioma y en español), el nivel, la fecha
+  // escrita de varias maneras y el texto entero de la clase o de la lectura.
+  const quita = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ');
+  function textoTema(id){
+    const t = window.jnTemaPorId && window.jnTemaPorId(id);
+    if(!t) return '';
+    const n = t.nombre || {}, r = t.regla || {};
+    return [n[track], n.es, quita(r[track] || r.es), (t.etiquetas || []).join(' ')].join(' ');
+  }
+  function textoDe(c){
+    const pista = (c.pistas && c.pistas.indexOf(track) < 0) ? c.pistas[0] : track;
+    return { pista: pista, pagina: c.pagina };
+  }
+  // «2026-10-12» → «2026-10-12 12 ottobre 2026 12/10/2026 10/2026»
+  function fechaBusca(iso){
+    const d = iso ? new Date(iso + 'T12:00:00') : null;
+    if(!d || isNaN(d)) return '';
+    const dd = String(d.getDate()).padStart(2, '0'), mm = String(d.getMonth() + 1).padStart(2, '0');
+    return [iso, d.toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' }),
+            d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(),
+            dd + '/' + mm + '/' + d.getFullYear(), mm + '/' + d.getFullYear()].join(' ');
+  }
+
   function render(asignadas, apuntes){
     apuntes = apuntes || {};
     const hayApuntes = function(clave){
@@ -214,7 +242,13 @@
         const tit = base
           ? (tipo === 'rep' ? T.repTit : T.lecTit) + ': ' + nomBase
           : (r.titulo || (fechaLarga(a.fecha) || T.sinF));
+        // lo que se busca: el nombre y la regla de cada tema, y los deberes
+        const meta = [tit, nomBase, base && base.nivel, r.deberes];
+        temas.forEach(id => meta.push(textoTema(id)));
         return {
+          meta: meta,
+          // el texto de dentro: el de la lectura, o el de la clase que repasa
+          texto: base ? (tipo === 'lec' ? { lec: base.id } : textoDe(base)) : null,
           titulo: tit,
           // en la fila ya lo dice la etiqueta: «Repaso: …» sería repetirlo
           tituloFila: base ? nomBase : tit,
@@ -237,6 +271,8 @@
       const pista = (c.pistas && c.pistas.indexOf(track) < 0) ? c.pistas[0] : track;
       const tc = (c.titulo && (c.titulo[track] || c.titulo.es)) || a.id;
       return {
+        meta: [tc, c.titulo && c.titulo.es, c.nivel].concat((c.temas || []).map(textoTema)),
+        texto: { pista: pista, pagina: c.pagina },
         titulo: tc,
         tituloFila: tc,
         id: c.id,
@@ -286,6 +322,16 @@
 
     const temas = new Set();
     filas.forEach(f => f.etiquetas.forEach(t => temas.add(t)));
+    // debajo del buscador, unas cuantas etiquetas para tocar: las que más
+    // se repiten en sus clases, que es de lo que más hemos hablado
+    // (a igualdad, las de la clase más reciente)
+    const cuantas = {}, primera = {};
+    orden.forEach((f, i) => f.etiquetas.forEach(t => {
+      cuantas[t] = (cuantas[t] || 0) + 1;
+      if(!(t in primera)) primera[t] = i;
+    }));
+    const sugeridas = Object.keys(cuantas)
+      .sort((a, b) => cuantas[b] - cuantas[a] || primera[a] - primera[b]).slice(0, 6);
 
     // «Cinco minutos de tus clases»: lo que ya se ha dado (ver jnVisto en clases.js)
     const visto = window.jnVisto(asignadas, hoy);
@@ -323,10 +369,17 @@
     const lista = vista.map(f => {
       // se ven las tres primeras (el resto lo esconde la hoja de estilos) y
       // se cuenta lo que queda; el buscador sigue mirando todas
-      const chips = f.etiquetas.map(t => '<span class="cl-chip">' + esc(t) + '</span>').join('') +
+      // cada etiqueta busca las demás clases que la llevan
+      const chips = f.etiquetas.map(t => '<span class="cl-chip" role="button" tabindex="-1" data-etiqueta="' +
+        esc(t) + '" title="' + esc(T.buscaEsto(t)) + '">' + esc(t) + '</span>').join('') +
         (f.etiquetas.length > 3 ? '<span class="cl-mas">' + esc(T.mas(f.etiquetas.length - 3)) + '</span>' : '');
-      const busca = (f.titulo + ' ' + (f.hijas || []).map(h => h.titulo).join(' ') + ' ' +
-        f.etiquetas.join(' ')).toLowerCase();
+      // lo que no es texto de dentro: va en la fila y se busca al instante
+      const yHijas = [f].concat(f.hijas || []);
+      const busca = yHijas.map(h => [h.titulo, fechaBusca(h.fecha)].concat(h.meta || [], h.etiquetas)
+        .filter(Boolean).join(' ')).join(' ');
+      // y lo de dentro, que llega después: de qué página o lectura sale
+      const dentro = yHijas.filter(h => h.texto).map(h =>
+        (h.texto.lec ? 'lec:' + h.texto.lec : h.texto.pista + ':' + h.texto.pagina)).join(' ');
       const agenda = fechaAgenda(f.fecha);
       const pendiente = f.fecha && f.fecha > hoy;
       const hijas = (f.hijas || []).map(h => {
@@ -357,17 +410,18 @@
                     // estirado por la hoja de estilos a toda la fila
                     ? '<a class="cl-enlace" href="' + esc(f.href) + '">' + esc(f.tituloFila) + '</a>'
                     : esc(f.tituloFila)) + marca + '</span>' +
-                  '<span class="cl-temas">' + chips + '</span>';
+                  '<span class="cl-temas">' + chips + '</span>' +
+                  '<span class="cl-donde" hidden></span>';
       if(hijas){
-        return '<div class="' + clases + '" data-busca="' + esc(busca) + '">' + cab +
+        return '<div class="' + clases + '" data-busca="' + esc(busca) + '" data-dentro="' + esc(dentro) + '">' + cab +
                '<span class="cl-hijas">' + hijas + '</span>' +
                '<i class="ti ti-chevron-right cl-flecha" aria-hidden="true"></i></div>';
       }
       if(!f.rapida){
-        return '<a class="' + clases + '" href="' + esc(f.href) + '" data-busca="' + esc(busca) + '">' +
+        return '<a class="' + clases + '" href="' + esc(f.href) + '" data-busca="' + esc(busca) + '" data-dentro="' + esc(dentro) + '">' +
                cab + '<i class="ti ti-chevron-right cl-flecha" aria-hidden="true"></i></a>';
       }
-      return '<div class="' + clases + '" data-busca="' + esc(busca) + '" tabindex="0" role="button">' +
+      return '<div class="' + clases + '" data-busca="' + esc(busca) + '" data-dentro="' + esc(dentro) + '" tabindex="0" role="button">' +
              cab + tipo + '<i class="ti ti-chevron-down cl-flecha" aria-hidden="true"></i>' +
              '<div class="cl-detalle">' + detalleRapida(f.rapida, f.clave) + '</div></div>';
     }).join('\n');
@@ -381,8 +435,15 @@
         : '') +
       '<p class="panel-empty" id="cl-vacio" style="display:none;margin-top:14px">' + esc(T.nada) + '</p>',
       '<div class="cl-buscar"><i class="ti ti-search" aria-hidden="true"></i>' +
-      '<input type="text" id="cl-filtro" placeholder="' + esc(T.buscar) + '" aria-label="' + esc(T.buscar) +
-      '" autocomplete="off"></div><p class="mc-nota">' + esc(T.buscarNota) + '</p>',
+      '<input type="search" id="cl-filtro" placeholder="' + esc(T.buscar) + '" aria-label="' + esc(T.buscar) +
+      '" autocomplete="off" enterkeyhint="search">' +
+      '<button type="button" class="cl-borrar" id="cl-borrar" hidden aria-label="' + esc(T.borrar) + '">' +
+      '<i class="ti ti-x" aria-hidden="true"></i></button></div>' +
+      '<p class="mc-nota">' + esc(T.buscarNota) + '</p>' +
+      (sugeridas.length
+        ? '<p class="cl-prueba"><span>' + esc(T.prueba) + '</span>' + sugeridas.map(t =>
+            '<button type="button" class="cl-chip" data-etiqueta="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</p>'
+        : ''),
       tarjetaHoy + prox +
       '<h4>' + esc(T.recorrido) + '</h4><div class="cl-nums">' + nums + '</div>'
     );
@@ -482,22 +543,132 @@
     return bloques + deb + apu;
   }
 
+  // ── El buscador ────────────────────────────────────────────────────────
+  // Cada palabra que se escribe tiene que estar en la clase (en cualquier
+  // orden: «congiuntivo ottobre»). Sin tildes ni mayúsculas. Lo de la fila
+  // (títulos, temas, etiquetas, fechas) se busca al instante; el texto de
+  // dentro de las clases y de las lecturas se pide la primera vez que el
+  // alumno toca el buscador, y cuando llega se vuelve a buscar. Si lo que
+  // busca solo está dentro, debajo del título sale el trozo donde aparece.
+  const TEXTOS = {
+    es: 'clases-texto-es.js?v=3ec066e680',
+    it: 'clases-texto-it.js?v=a6c1c80893',
+    en: 'clases-texto-en.js?v=9375957101'
+  };
+  const LECTURAS = 'lecturas.js?v=2f4ee272c3';
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const pedidos = {};
+  function carga(src){
+    if(!pedidos[src]){
+      pedidos[src] = new Promise((ok, mal) => {
+        const sc = document.createElement('script');
+        sc.src = src; sc.onload = ok; sc.onerror = mal;
+        document.head.appendChild(sc);
+      });
+      pedidos[src].catch(() => { delete pedidos[src]; });
+    }
+    return pedidos[src];
+  }
+  // «lec:si-tuviera» o «it:clase-motor» → el texto, o '' si aún no ha llegado
+  const textoCache = {};
+  function texto(clave){
+    if(textoCache[clave] != null) return textoCache[clave];
+    const i = clave.indexOf(':'), tipo = clave.slice(0, i), id = clave.slice(i + 1);
+    let t = null;
+    if(tipo === 'lec'){
+      const l = (window.JN_LECTURAS || []).find(x => x.clase === id);
+      if(l) t = [l.titulo].concat(l.parrafos || []).join(' ')
+        .replace(/\[\[([^|\]]*)\|[^\]]*\]\]/g, '$1').replace(/<[^>]+>/g, '');
+      else if(window.JN_LECTURAS) t = '';
+    } else {
+      const todas = window.JN_TEXTO_CLASES && window.JN_TEXTO_CLASES[tipo];
+      if(todas) t = todas[id] || '';
+    }
+    if(t == null) return '';
+    // se normaliza letra a letra para que las posiciones casen con el
+    // original y el trozo que se enseña salga con sus tildes
+    return (textoCache[clave] = { t: t, n: t.split('').map(c => norm(c)[0] || c).join('') });
+  }
+
+  // tocar una etiqueta (la de una fila o una de las de debajo del
+  // buscador) busca esa etiqueta, en vez de abrir la clase
+  document.addEventListener('click', function(ev){
+    const chip = ev.target.closest('[data-etiqueta]');
+    const inp = document.getElementById('cl-filtro');
+    if(!chip || !inp) return;
+    ev.preventDefault(); ev.stopPropagation();
+    inp.value = chip.dataset.etiqueta;
+    inp.dispatchEvent(new Event('input'));
+    const bus = document.getElementById('mc-bus');
+    if(bus && bus.getBoundingClientRect().top < 0) bus.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, true);
+
   function filtro(){
     const inp = document.getElementById('cl-filtro');
     const lista = document.getElementById('cl-lista');
     const vacio = document.getElementById('cl-vacio');
+    const borrar = document.getElementById('cl-borrar');
     if(!inp) return;
-    const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-    inp.addEventListener('input', function(){
+    const filas = Array.from(lista.querySelectorAll('.cl-row'));
+    filas.forEach(r => { r._busca = norm(r.dataset.busca); });
+
+    let pedido = false;
+    function pideTextos(){
+      if(pedido) return;
+      pedido = true;
+      const claves = filas.map(r => r.dataset.dentro).join(' ');
+      const src = Object.keys(TEXTOS).filter(p => claves.indexOf(p + ':') >= 0).map(p => TEXTOS[p]);
+      if(claves.indexOf('lec:') >= 0) src.push(LECTURAS);
+      src.forEach(u => carga(u).then(busca, () => { pedido = false; }));
+    }
+
+    function trozo(t, n, pal){
+      const i = n.indexOf(pal);
+      const ini = Math.max(0, i - 50), fin = Math.min(t.length, i + pal.length + 70);
+      // sin cortar palabras por la mitad
+      let a = ini ? t.indexOf(' ', ini) + 1 : 0;
+      if(a <= 0 || a > i) a = ini;
+      let b = t.lastIndexOf(' ', fin);
+      if(b < i + pal.length || fin === t.length) b = fin;
+      return (a ? '…' : '') + esc(t.slice(a, i)) + '<b>' + esc(t.slice(i, i + pal.length)) + '</b>' +
+             (b < t.length ? esc(t.slice(i + pal.length, b).replace(/[.,;:]+$/, '')) + '…'
+                           : esc(t.slice(i + pal.length)));
+    }
+
+    function busca(){
       const q = norm(inp.value.trim());
+      const pals = q.split(/\s+/).filter(Boolean);
+      if(borrar) borrar.hidden = !inp.value;
       let n = 0;
-      lista.querySelectorAll('.cl-row').forEach(function(r){
-        const ok = !q || norm(r.dataset.busca).includes(q);
+      filas.forEach(function(r){
+        const donde = r.querySelector('.cl-donde');
+        let ok = true, falta = [];
+        pals.forEach(p => { if(r._busca.indexOf(p) < 0) falta.push(p); });
+        let muestra = '';
+        if(falta.length){
+          const textos = r.dataset.dentro.split(' ').filter(Boolean).map(texto).filter(Boolean);
+          // todas las que faltan tienen que estar dentro (en el mismo texto o no)
+          ok = falta.every(p => textos.some(x => x.n.indexOf(p) >= 0));
+          if(ok){
+            // el trozo, del primer texto que tenga la frase entera si la hay
+            const frase = pals.join(' ');
+            const conFrase = pals.length > 1 && textos.find(x => x.n.indexOf(frase) >= 0);
+            const x = conFrase || textos.find(x => x.n.indexOf(falta[0]) >= 0);
+            muestra = trozo(x.t, x.n, conFrase ? frase : falta[0]);
+          }
+        }
         r.style.display = ok ? '' : 'none';
+        if(donde){ donde.innerHTML = muestra; donde.hidden = !muestra; }
         if(ok) n++;
       });
       vacio.style.display = n ? 'none' : '';
-    });
+    }
+
+    inp.addEventListener('focus', pideTextos);
+    inp.addEventListener('input', function(){ pideTextos(); busca(); });
+    if(borrar) borrar.addEventListener('click', function(){ inp.value = ''; busca(); inp.focus(); });
+
+    busca();
   }
 
   // firebase-sync.js es un módulo y carga después de este script, así que se

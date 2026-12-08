@@ -20,7 +20,7 @@ ningún icono y que no se haya colado nada de un servidor de fuera.
 | Herramienta | Para qué |
 |---|---|
 | `versiones.py` | El `?v=` de cada archivo es la huella de su contenido. Se pasa después de tocar cualquier `.js`, `.css` o fuente. |
-| `indexar.py` | Regenera el índice del buscador (`search-index-*.js`). `revisar.py` ya lo llama. |
+| `indexar.py` | Regenera el índice del buscador (`search-index-*.js`) y el texto de las clases para el buscador de «Mis clases» (`clases-texto-*.js`). `revisar.py` ya lo llama. |
 | `iconos.py` | Recorta la fuente de iconos a los que usa la web. Se pasa cuando `revisar.py` dice que falta uno. |
 | `logo.py` | Dibuja `logo.svg`, `logo-apilado.svg` (puerta de entrada), `icono.png` (pestaña) e `icono-movil.png` con las letras ya convertidas en trazos. Solo hace falta si se cambia el logo. Necesita `uharfbuzz`. |
 | `revisar.py` | La revisión general, sin navegador. |
@@ -42,6 +42,7 @@ python3 -m http.server 8947
 | `prueba_entrada.py` | La puerta: pedir el enlace, entrar, quién pasa y quién no. |
 | `prueba_panel.py` | El panel del profesor: tabla, ficha, asignar clases, catálogo. |
 | `prueba_repaso.py` | Las clases de repaso, del panel al hub de ejercicios. |
+| `prueba_buscar_clases.py` | El buscador de «Mis clases» (etiquetas, fechas, texto de dentro) en las tres pistas. |
 | `prueba_lectura.py` | La lectura de una clase: el botón del panel, el botón en «Mis clases», el texto con su glosario, las preguntas con su traducción, lo que escribe el alumno y cómo lo ve José. |
 | `prueba_ejercicios.py` | Los ejercicios de todas las páginas de clase, con respuestas buenas y malas. |
 | `prueba_banco.py` | Una muestra del banco del hub pasada por el motor que corrige. |
