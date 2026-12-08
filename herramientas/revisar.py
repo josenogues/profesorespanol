@@ -51,6 +51,12 @@ _dg = subprocess.run([sys.executable, os.path.join(REPO, "herramientas", "datos_
 if _dg.returncode:
     apunta("ficha para Google", (_dg.stdout or _dg.stderr).strip()[-200:] + " (pasa herramientas/datos_google.py)")
 
+# la teoría y «Escuchar» abiertas a Google: título, canonical, robots y sitemap
+_ab = subprocess.run([sys.executable, os.path.join(REPO, "herramientas", "abiertas.py"), "--mira"],
+                     capture_output=True, text=True)
+if _ab.returncode:
+    apunta("páginas abiertas", (_ab.stdout or _ab.stderr).strip()[-200:] + " (pasa herramientas/abiertas.py)")
+
 PAGINAS = sorted(os.path.basename(p) for p in glob.glob(REPO + "/*.html"))
 EXISTE = set(PAGINAS)
 CUERPO = {p: open(os.path.join(REPO, p), encoding="utf-8").read() for p in PAGINAS}

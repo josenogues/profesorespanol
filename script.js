@@ -29,6 +29,10 @@ window.jnBienvenida = function(l){
 window.jnIdioma = function(){
   const elegido = localStorage.getItem('jn_track');
   if(elegido === 'es' || elegido === 'it' || elegido === 'en') return elegido;
+  // en una página abierta (teoría, «Escuchar») quien llega de Google ve todo
+  // en el idioma de la página que buscó, no en el de su navegador
+  const sufijo = (location.pathname.match(/-(es|it|en)(?:\.html)?$/) || [])[1];
+  if(sufijo && document.querySelector('meta[name="jn-abierta"]')) return sufijo;
   const delNavegador = (navigator.languages && navigator.languages.length)
     ? navigator.languages : [navigator.language || ''];
   for(let i = 0; i < delNavegador.length; i++){
@@ -684,7 +688,8 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
           pega:'Pegar el enlace', pegaph:'Pega aquí el enlace', entrando:'Entrando...',
           nopega:'No encuentro el enlace en lo que has copiado. Vuelve al correo, mantén el dedo sobre el enlace y elige «Copiar».',
           nuevo:'¿Todavía no eres alumno?', nuevoir:'Mira cómo funciona',
-          muestra:'Estás viendo una clase de muestra, tal cual la ve un alumno.', muestrair:'Reserva una clase y se abre todo' },
+          muestra:'Estás viendo una clase de muestra, tal cual la ve un alumno.', muestrair:'Reserva una clase y se abre todo',
+          abierta:'Esto es parte de la web de mis alumnos, abierta para todos. Las clases son conmigo, una persona de verdad.', abiertair:'Mira cómo funcionan' },
     it: { titulo:'Accesso per studenti', ph:'tua@email.com',
           pide:'Scrivi l’email con cui prenoti le lezioni. Ti mando un link per entrare.',
           boton:'Mandami il link', mandando:'Invio...',
@@ -705,7 +710,8 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
           pega:'Incolla il link', pegaph:'Incolla qui il link', entrando:'Entro...',
           nopega:'Non trovo il link in quello che hai copiato. Torna alla mail, tieni il dito premuto sul link e scegli «Copia».',
           nuevo:'Non sei ancora studente?', nuevoir:'Guarda come funziona',
-          muestra:'Stai guardando una lezione di prova, così come la vede uno studente.', muestrair:'Prenota una lezione e si apre tutto' },
+          muestra:'Stai guardando una lezione di prova, così come la vede uno studente.', muestrair:'Prenota una lezione e si apre tutto',
+          abierta:'Questa è una parte del sito dei miei studenti, aperta a tutti. Le lezioni sono con me, una persona vera.', abiertair:'Guarda come funzionano' },
     en: { titulo:'Student access', ph:'you@email.com',
           pide:'Enter the email you book your lessons with. I’ll send you a link to get in.',
           boton:'Send me the link', mandando:'Sending...',
@@ -726,7 +732,8 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
           pega:'Paste the link', pegaph:'Paste the link here', entrando:'Signing in...',
           nopega:'I can’t find the link in what you copied. Go back to the email, press and hold the link and choose “Copy”.',
           nuevo:'Not a student yet?', nuevoir:'See how it works',
-          muestra:'You’re looking at a sample lesson, exactly as a student sees it.', muestrair:'Book a lesson and it all opens up' }
+          muestra:'You’re looking at a sample lesson, exactly as a student sees it.', muestrair:'Book a lesson and it all opens up',
+          abierta:'This is part of my students’ website, open to everyone. The lessons are with me, a real person.', abiertair:'See how they work' }
   };
   let t = T[window.jnIdioma()] || T.es;
 
@@ -991,14 +998,26 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
   // Y las páginas escaparate (falsi-amici-spagnolo-it…), hechas para quien
   // llega desde Google o los vídeos: van también en robots.txt y el sitemap.
   if(/^(sobre-mi(-it|-en)?|privacidad|falsi-amici-spagnolo-it|ser-or-estar-spanish-en|spanish-false-friends-en)(\.html)?$/.test(pag) && !pista && !/[?&]oobCode=/.test(location.search)) return;
-  if(esMuestra && !pista && !/[?&]oobCode=/.test(location.search)){
+  // La teoría y «Escuchar» también están abiertas (8 dic 2026, para Google):
+  // lo dice su <meta name="jn-abierta">, que pone herramientas/abiertas.py.
+  // Al visitante, en vez de la puerta, una franja que lleva a la bienvenida.
+  const abierta = !!document.querySelector('meta[name="jn-abierta"]');
+  if((esMuestra || abierta) && !pista && !/[?&]oobCode=/.test(location.search)){
     const pon = function(){
       const main = document.querySelector('main');
       if(!main || document.querySelector('.muestra-franja')) return;
       const f = document.createElement('div');
       f.className = 'muestra-franja';
-      f.innerHTML = '<i class="ti ti-eye" aria-hidden="true"></i><span>' + esc(t.muestra) + '</span>' +
-        '<a href="' + jnBienvenida(T.it === t ? 'it' : T.en === t ? 'en' : 'es') + '#reservar">' + esc(t.muestrair) + ' →</a>';
+      // la de muestra, en el idioma del visitante; la de una página abierta, en
+      // el de la página (quien llega de Google la buscó en ese idioma)
+      const L = (!esMuestra && (pag.match(/-(es|it|en)(?:\.html)?$/) || [])[1]) ||
+        (T.it === t ? 'it' : T.en === t ? 'en' : 'es');
+      const tp = T[L] || t;
+      f.innerHTML = esMuestra
+        ? '<i class="ti ti-eye" aria-hidden="true"></i><span>' + esc(tp.muestra) + '</span>' +
+          '<a href="' + jnBienvenida(L) + '#reservar">' + esc(tp.muestrair) + ' →</a>'
+        : '<i class="ti ti-eye" aria-hidden="true"></i><span>' + esc(tp.abierta) + '</span>' +
+          '<a href="' + jnBienvenida(L) + '">' + esc(tp.abiertair) + ' →</a>';
       main.insertBefore(f, main.firstChild);
     };
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pon); else pon();
@@ -1456,9 +1475,9 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
   // tres pistas. El ?v= de cada uno lo pone herramientas/versiones.py.
   const PARTES = {
     comun: 'search-index-comun.js?v=c823c6c91a',
-    es: 'search-index-es.js?v=4de04bab4b',
-    it: 'search-index-it.js?v=fdeffcf1b3',
-    en: 'search-index-en.js?v=39b57a10c4'
+    es: 'search-index-es.js?v=3f371abd4c',
+    it: 'search-index-it.js?v=31c12338c8',
+    en: 'search-index-en.js?v=7399db5ff5'
   };
   const pedidas = {};   // parte → promesa de su descarga
   function pide(parte){

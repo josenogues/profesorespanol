@@ -318,6 +318,16 @@ bueno; lo pequeño y claro, hacerlo.
   de los vídeos: `ser-or-estar-spanish-en.html` (serie «Ser or estar?») y
   `spanish-false-friends-en.html` (vídeos 011 y 014). Llamada final: reservar
   en TidyCal o lista de espera de grupos, **sin fechas de grupo**.
+- **Teoría y «Escuchar», abiertas a todos y a Google** (8 dic 2026, José: «hazlo
+  cuando y como quieras»; lo que se paga son las clases, no la teoría). La lista,
+  con un título pensado para búsquedas en cada idioma, está en
+  `herramientas/abiertas.py`, que pone en cada página `<meta name="jn-abierta">`
+  (script.js no saca la puerta: pone una franja «parte de la web de mis alumnos,
+  con una persona de verdad» que lleva a la bienvenida), canonical, hreflang,
+  descripción y vista previa, y el bloque «abiertas» de robots.txt y sitemap.xml.
+  Para abrir otra: añadirla ahí y pasarlo (revisar.py avisa si algo se desfasa).
+  Siguen cerradas Mis clases, las clases (salvo la de muestra), las lecturas y los
+  ejercicios.
 - La puerta enlaza con la bienvenida («¿Todavía no eres alumno?»).
 - Si cambia el aspecto de la web, los vídeos se vuelven a grabar con
   `herramientas/graba_recorrido.py` (sin nada: los recorridos y las escenas;

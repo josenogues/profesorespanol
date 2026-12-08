@@ -31,7 +31,7 @@ DB = {
   PROF: {"email": PROF, "nombre": "Yo", "activo": True, "updatedAt": hora(0)}
 }
 
-PAG = "/ser-estar-es.html"
+PAG = "/clase-motor-es.html"
 
 
 def nuevo(br, reglas, track="es", ancho=1200, navegador=None):
@@ -225,11 +225,11 @@ with sync_playwright() as p:
     # dice nada, el idioma de la página.
     print("\n═══ alumno nuevo, sin recorrido elegido ═══")
     CASOS = (
-        ("en-GB", "/ser-estar-es.html",     "Enter the email",  "inglés en una página española"),
-        ("it-IT", "/ser-estar-es.html",     "Scrivi l’email",   "italiano en una página española"),
-        ("es-ES", "/ser-estar-es.html",     "Escribe el email", "español"),
+        ("en-GB", "/clase-motor-es.html",     "Enter the email",  "inglés en una página española"),
+        ("it-IT", "/clase-motor-es.html",     "Scrivi l’email",   "italiano en una página española"),
+        ("es-ES", "/clase-motor-es.html",     "Escribe el email", "español"),
         ("de-DE", "/clase-sonidos-en.html", "Enter the email",  "navegador raro, página inglesa"),
-        ("de-DE", "/ser-estar-es.html",     "Escribe el email", "navegador raro, página española"),
+        ("de-DE", "/clase-motor-es.html",     "Escribe el email", "navegador raro, página española"),
     )
     for navegador, pag, trozo, qué in CASOS:
         c = nuevo(br, True, track=None, navegador=navegador)
