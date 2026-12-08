@@ -84,7 +84,7 @@ bueno; lo pequeño y claro, hacerlo.
   regla B1/B2). El texto no se traduce: solo las palabras difíciles, al
   tocarlas.
 - En el panel, lo escrito por el alumno sale en un desplegable dentro de esa
-  clase. Hay ocho: «El décimo», de la 540 («Si tuviera dinero…»); «¿Qué tal el tiempo por ahí?», de la 160 («Hablar del tiempo», A1, con el glosario más amplio); y, del 27 nov 2026, «Mis martes» (140, el presente), «El tren de las diez» (145, desde hace, ¿te ayudo?, casi) y «Ya estoy en Granada» (150, ser, estar y hay); y, del 3 dic 2026, «¿Tienes gato?» (170, preguntas sin «do», no, nada, nadie, nunca, tampoco) y «¡Remontamos!» (445, «El partido del Barça, contado en pasado», solo en inglés: he visto / vi, al Barça, los verbos del fútbol; partido inventado contra el Sevilla, jugadores sin nombre a propósito); y, del 7 dic 2026, «La panadería de Rosa» (390, solo en italiano: los cinco tiempos regulares y, a petición de José, más condicional y subjuntivo —si tuviera, quiero que, cuando llegues, ojalá— para preparar la 550 y la 540).
+  clase. Hay ocho: «El décimo», de la 540 («Si tuviera dinero…»); «¿Qué tal el tiempo por ahí?», de la 160 («Hablar del tiempo», A1, con el glosario más amplio); y, del 27 nov 2026, «Mis martes» (140, el presente), «El tren de las diez» (145, desde hace, ¿te ayudo?, casi) y «Ya estoy en Granada» (150, ser, estar y hay); y, del 3 dic 2026, «¿Tienes gato?» (170, preguntas sin «do», no, nada, nadie, nunca, tampoco) y «¡Remontamos!» (445, «El partido del Barça, contado en pasado», solo en inglés: he visto / vi, al Barça, los verbos del fútbol; partido inventado contra el Sevilla, jugadores sin nombre a propósito); y, del 7 dic 2026, «La panadería de Rosa» (390, en italiano y, desde el 8 dic 2026, también en inglés: los cinco tiempos regulares y, a petición de José, más condicional y subjuntivo —si tuviera, quiero que, cuando llegues, ojalá— para preparar la 550 y la 540).
 - Cómo está hecha: los textos en `lecturas.js` (formato explicado arriba del
   archivo); `lectura-XX.html?clase=<id>` es una sola página por pista
   (`lectura.js`); el botón «Lectura» del panel sale solo en las clases que
@@ -143,6 +143,16 @@ bueno; lo pequeño y claro, hacerlo.
 - Salen de `herramientas/miniclases.py` (datos y página): **no tocar las
   `clase-*.html` a mano**; tras cambiar una frase con altavoz, grabarla desde
   el estudio.
+
+**Otras notas de clases**
+- **La 390 («Las terminaciones del indicativo», A2)** existe en it y en (8 dic 2026):
+  cada tiempo con su tabla «cuándo se usa» (ejemplos de la lectura de Rosa) y el
+  contraste con el idioma del alumno; el indefinido se nombra también «pretérito
+  perfecto simple». Orden de José: presente · imperfecto · indefinido · los dos
+  pasados · ejercicios · futuro · condicional · ejercicios.
+- **`404.html`** (8 dic 2026): sin ella Cloudflare devolvía la portada con un 200
+  a cualquier dirección inventada y el botón de idioma saltaba a la portada en
+  las clases de un solo idioma. Lleva a la portada; no quitarla.
 
 **Bienvenida (en la web desde el 24 nov 2026)**
 - `bienvenida.html`: lo que ve quien llega a hablaconjose.com sin haber

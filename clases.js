@@ -466,8 +466,8 @@ window.JN_CLASES = [
     temas: ['regulares', 'indicativo'],
     pagina: 'clase-desinenze',
     nivel: 'A2',
-    perfil: 'italianos',
-    pistas: ['it'],
+    perfil: 'italianos y angloparlantes',
+    pistas: ['it', 'en'],
     titulo: {
       es: 'Las terminaciones del indicativo',
       it: 'Le desinenze dell’indicativo',
