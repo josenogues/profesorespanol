@@ -27,7 +27,7 @@
 <link rel="preload" href="fuentes/iconos.woff2?v=86682b1cf0" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="icono.png">
 <link rel="apple-touch-icon" href="icono-movil.png">
-<link rel="stylesheet" href="styles.css?v=0c146e106c">
+<link rel="stylesheet" href="styles.css?v=e812029949">
 <script>if(localStorage.getItem('jn_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
 <script>
 // Hay una bienvenida por idioma (bienvenida, -it, -en: así Google ve las
@@ -115,14 +115,24 @@ html{scroll-behavior:smooth}
    En el ordenador la escena se queda quieta (fondo fijo) y, al seguir
    bajando, van apareciendo uno detrás de otro. En pantallas estrechas,
    uno debajo de otro, apareciendo al llegar. */
-.bv-sin{margin:56px 0 0}
-.bv-sin h2{font:800 28px/1.2 var(--font-head);color:var(--text);margin:0 0 20px;text-align:center}
+.bv-sin{margin:72px 0 0}
+.bv-eslogan{margin:0 auto 34px;max-width:980px;text-align:center;font:900 46px/1.25 var(--font-head);letter-spacing:-.015em;color:var(--text);text-wrap:balance}
+.bv-eslogan-l{display:block}
+.bv-eslogan-l+.bv-eslogan-l{margin-top:6px}
+.bv-eslogan mark.bv-m{background:linear-gradient(transparent 58%, rgba(242,171,39,.5) 58%);padding:0 .1em}
+s.bv-tacha{position:relative;text-decoration:none;color:var(--muted);font-weight:700;white-space:nowrap}
+s.bv-tacha::after{content:"";position:absolute;left:-.12em;right:-.12em;top:50%;height:.13em;border-radius:.1em;background:var(--c-teoria);transform:rotate(-1.6deg);transform-origin:left center}
+.bv-eslogan.anim s.bv-tacha::after{transform:rotate(-1.6deg) scaleX(0);transition:transform .55s cubic-bezier(.65,0,.35,1)}
+.bv-eslogan.anim .bv-eslogan-l+.bv-eslogan-l s.bv-tacha::after{transition-delay:.45s}
+.bv-eslogan.anim.visto s.bv-tacha::after{transform:rotate(-1.6deg) scaleX(1)}
 .bv-sin-fila{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .bv-sin-c{padding:22px 22px 24px;background:var(--card-bg);border:1px solid var(--border);border-radius:6px}
 .bv-sin-c .ti{font-size:26px;color:var(--c-clases)}
 .bv-sin-c h3{margin:10px 0 6px;font:800 19px/1.25 var(--font-head);color:var(--text)}
 .bv-sin-c p{margin:0;font-size:16px;line-height:1.5;color:var(--text-secondary)}
-@media (max-width:900px){.bv-sin{margin-top:44px}.bv-sin-fila{grid-template-columns:1fr;gap:12px}.bv-sin h2{font-size:24px;text-align:left}}
+@media (max-width:1180px){.bv-eslogan{font-size:38px}}
+@media (max-width:900px){.bv-sin{margin-top:48px}.bv-sin-fila{grid-template-columns:1fr;gap:12px}.bv-eslogan{font-size:29px;margin-bottom:24px}}
+@media (max-width:640px){.bv-eslogan{font-size:27px}s.bv-tacha{white-space:normal;text-decoration:line-through;text-decoration-color:var(--c-teoria);text-decoration-thickness:.13em}s.bv-tacha::after{display:none}}
 .bv-dos{margin:110px 0 0}
 .bv-dos h2{font-family:var(--font-head);font-weight:800;font-size:48px;line-height:1.12;letter-spacing:-.015em;margin:0 0 56px;color:var(--text);text-wrap:pretty}
 .bv-dos h2 .bv-mano{font-size:1.22em;letter-spacing:0;color:var(--c)}
@@ -570,7 +580,6 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <a class="bv-btn bv-btn-oro" href="#reservar"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Reserva una clase" data-it="Prenota una lezione" data-en="Book a lesson">Book a lesson</span></a>
 <a class="bv-btn bv-btn-linea" href="#muestra"><i class="ti ti-book" aria-hidden="true"></i> <span class="i18n" data-es="Prueba una clase" data-it="Prova una lezione" data-en="Try a lesson">Try a lesson</span></a>
 </div>
-<p class="bv-hola-grupo"><a href="#grupos" class="i18n" data-es="¿En grupo? Desde 14,50 € por persona →" data-it="In gruppo? Da 14,50 € a persona →" data-en="In a group? From €14.50 per person →">In a group? From €14.50 per person →</a></p>
 </div>
 <div class="bv-pantalla" id="bv-pantalla">
 <span class="bv-globo bv-globo-1 bv-mano" aria-hidden="true">¿Qué tal?</span>
@@ -584,14 +593,16 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 </div>
 </section>
 
-<section class="bv-sin" aria-labelledby="bv-sin-t">
-<h2 id="bv-sin-t" class="i18n" data-es="Aquí no hay chatbots ni rachas" data-it="Qui niente chatbot né serie da mantenere" data-en="No chatbots, no streaks">No chatbots, no streaks</h2>
+<section class="bv-sin" aria-label="Habla con una persona real">
+<p class="bv-eslogan"><span class="bv-eslogan-l i18n" data-html data-es="Habla con &lt;s class=&quot;bv-tacha&quot;&gt;la IA&lt;/s&gt; &lt;mark class=&quot;bv-m&quot;&gt;una persona real&lt;/mark&gt;." data-it="Parla con &lt;s class=&quot;bv-tacha&quot;&gt;l’IA&lt;/s&gt; &lt;mark class=&quot;bv-m&quot;&gt;una persona vera&lt;/mark&gt;." data-en="Talk to &lt;s class=&quot;bv-tacha&quot;&gt;an AI&lt;/s&gt; &lt;mark class=&quot;bv-m&quot;&gt;a real person&lt;/mark&gt;.">Talk to <s class="bv-tacha">an AI</s> <mark class="bv-m">a real person</mark>.</span> <span class="bv-eslogan-l i18n" data-html data-es="&lt;s class=&quot;bv-tacha&quot;&gt;Mantén tu racha diaria&lt;/s&gt; &lt;mark class=&quot;bv-m&quot;&gt;Sigue tu propio ritmo&lt;/mark&gt;." data-it="&lt;s class=&quot;bv-tacha&quot;&gt;Mantieni la tua serie quotidiana&lt;/s&gt; &lt;mark class=&quot;bv-m&quot;&gt;Segui il tuo ritmo&lt;/mark&gt;." data-en="&lt;s class=&quot;bv-tacha&quot;&gt;Keep your daily streak&lt;/s&gt; &lt;mark class=&quot;bv-m&quot;&gt;Go at your own pace&lt;/mark&gt;."><s class="bv-tacha">Keep your daily streak</s> <mark class="bv-m">Go at your own pace</mark>.</span></p>
 <div class="bv-sin-fila">
-<div class="bv-sin-c"><i class="ti ti-user" aria-hidden="true"></i><h3 class="i18n" data-es="Una persona, no un chatbot" data-it="Una persona, non un chatbot" data-en="A person, not a chatbot">A person, not a chatbot</h3><p class="i18n" data-es="Hablas conmigo. Te escucho, te corrijo y te explico yo. Nada de conversaciones con una IA." data-it="Parli con me. Ti ascolto, ti correggo e ti spiego io. Niente conversazioni con un’IA." data-en="You talk to me. I listen, I correct you and I explain. No conversations with an AI.">You talk to me. I listen, I correct you and I explain. No conversations with an AI.</p></div>
-<div class="bv-sin-c"><i class="ti ti-seeding" aria-hidden="true"></i><h3 class="i18n" data-es="Sin rachas ni presión" data-it="Niente serie né pressione" data-en="No streaks, no pressure">No streaks, no pressure</h3><p class="i18n" data-es="Ninguna app te va a reñir por no entrar hoy. Entre clase y clase, decides tú qué hacer." data-it="Nessuna app ti sgriderà se oggi non entri. Tra una lezione e l’altra, decidi tu cosa fare." data-en="No app will tell you off for not logging in today. Between lessons, you decide what to do.">No app will tell you off for not logging in today. Between lessons, you decide what to do.</p></div>
+<div class="bv-sin-c"><i class="ti ti-user" aria-hidden="true"></i><h3 class="i18n" data-es="Habla con una persona" data-it="Parla con una persona" data-en="Talk to a person">Talk to a person</h3><p class="i18n" data-es="Me adapto a lo que necesitas y vamos al ritmo que te va bien, asegurándome de que avances." data-it="Mi adatto a quello che ti serve e andiamo al ritmo che fa per te, assicurandomi che tu faccia progressi." data-en="I adapt to what you need and we go at the pace that suits you, while I make sure you keep moving forward.">I adapt to what you need and we go at the pace that suits you, while I make sure you keep moving forward.</p></div>
+<div class="bv-sin-c"><i class="ti ti-seeding" aria-hidden="true"></i><h3 class="i18n" data-es="Tú decides cuándo" data-it="Decidi tu quando" data-en="You decide when">You decide when</h3><p class="i18n" data-es="Entre clase y clase, practicas cuando te apetece. Nadie te va a reñir por no entrar hoy." data-it="Tra una lezione e l’altra, ti eserciti quando ne hai voglia. Nessuno ti sgriderà se oggi non entri." data-en="Between lessons, you practise when you feel like it. Nobody will tell you off for not logging in today.">Between lessons, you practise when you feel like it. Nobody will tell you off for not logging in today.</p></div>
 <div class="bv-sin-c"><i class="ti ti-pencil" aria-hidden="true"></i><h3 class="i18n" data-es="Una tarea libre" data-it="Un compito libero" data-en="Optional homework">Optional homework</h3><p class="i18n" data-es="Al final de cada clase te propongo una tarea. Si la haces, la corregimos juntos en la siguiente. Si no puedes, no pasa nada: seguimos." data-it="Alla fine di ogni lezione ti propongo un compito. Se lo fai, lo correggiamo insieme la volta dopo. Se non puoi, nessun problema: andiamo avanti." data-en="At the end of each lesson I suggest a task. If you do it, we go over it together next time. If you can’t, no problem: we carry on.">At the end of each lesson I suggest a task. If you do it, we go over it together next time. If you can’t, no problem: we carry on.</p></div>
 </div>
 </section>
+<script>/* el eslogan: las rayas se dibujan al llegar */
+(function(){var l=document.querySelector('.bv-eslogan');if(!l||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;l.classList.add('anim');new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){l.classList.add('visto');o.disconnect()}})},{threshold:.6}).observe(l)})();</script>
 
 <section class="bv-dos" id="dos" style="--c:var(--c-clases)">
 <div class="bv-dos-pista">

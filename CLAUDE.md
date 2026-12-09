@@ -165,7 +165,13 @@ bueno; lo pequeño y claro, hacerlo.
   textos, títulos, pie («Clases de español») ni ficha de Google. En inglés e
   italiano, «tutor». Las reseñas de Preply se dejan tal cual. Titular del saludo:
   «Clases de español con una persona de verdad»; debajo, el bloque «Aquí no hay
-  chatbots ni rachas» (persona, no chatbot · sin rachas · tarea libre). No poner
+  chatbots ni rachas», rehecho el 9 dic 2026 (José: «más impactante, como
+  eslogan»): «Habla con ~~la IA~~ una persona real. ~~Mantén tu racha
+  diaria~~ Sigue tu propio ritmo.», grande, con rayas rosas que se dibujan al
+  llegar; debajo, tres tarjetas que no lo repiten (habla con una persona y me
+  adapto · tú decides cuándo · tarea libre). «Sobre mí»: el texto a todo lo
+  ancho y las reseñas de tres en tres en pantalla ancha (dos en mediana, una en
+  el móvil). No poner
   «sin IA» a secas: las voces de Lucía y Javi son de IA.
 - `bienvenida.html`: lo que ve quien llega a hablaconjose.com sin haber
   entrado nunca (la portada le manda ahí; con `?entrar`, con el enlace del
@@ -267,8 +273,8 @@ bueno; lo pequeño y claro, hacerlo.
   `estudio-profesorespanol/src/personajes.tsx`: `bienvenida/lucia.svg` y
   `javi.svg`).
 - **Captación (4 dic 2026, aprobado por José):** el saludo nombra los grupos
-  («solo tú o en un grupo pequeño» + enlace «¿En grupo? Desde 14,50 €» a
-  `#grupos`); cada botón de precio va a su tipo de TidyCal en € y debajo
+  («solo tú o en un grupo pequeño»; desde el 9 dic 2026, **sin precios en el
+  saludo**: José no quería ver solo el del grupo); cada botón de precio va a su tipo de TidyCal en € y debajo
   «Pagar en libras (£) · Con PayPal» (PayPal = la portada de TidyCal); el grupo
   dice «Sale en cuanto sois dos…»; tres reseñas cortas de Preply (Edward,
   Violetta, Marco) bajo los precios; redes @hablaconjose: iconos arriba junto a las banderas (solo ordenador; José, 4 dic) y logo + nombre en el pie. Vista previa

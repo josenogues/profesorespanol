@@ -1359,15 +1359,15 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
   const dotsWrap = document.getElementById('reviews-dots');
   const prevBtn = document.querySelector('.reviews-prev');
   const nextBtn = document.querySelector('.reviews-next');
-  // Dos reseñas por página en pantalla ancha y una en el móvil (lo decide el
-  // CSS, a 760px). Antes iba siempre de dos en dos, y en el móvil, con una
-  // por pantalla, la mitad de las reseñas no salía nunca.
+  // Tres reseñas por página en pantalla ancha (José, 9 dic 2026), dos en una
+  // mediana y una en el móvil (lo decide el CSS, a 1100 y 760px).
   const estrecho = window.matchMedia('(max-width:760px)');
+  const medio = window.matchMedia('(max-width:1100px)');
   let perPage, pages, dots, index = 0;
 
   function monta(){
     const primera = cards[index * (perPage || 1)];
-    perPage = estrecho.matches ? 1 : 2;
+    perPage = estrecho.matches ? 1 : (medio.matches ? 2 : 3);
     pages = Math.ceil(cards.length / perPage);
     index = Math.floor(cards.indexOf(primera) / perPage) || 0;
     dotsWrap.innerHTML = Array.from({length: pages}, (_, i) => `<button class="dot-btn" data-i="${i}"></button>`).join('');
@@ -1387,6 +1387,7 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
   prevBtn.addEventListener('click', () => go(-1));
   nextBtn.addEventListener('click', () => go(1));
   estrecho.addEventListener('change', monta);
+  medio.addEventListener('change', monta);
   window.addEventListener('resize', update);
   monta();
 })();

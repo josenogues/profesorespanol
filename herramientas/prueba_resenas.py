@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """El carrusel de reseñas de «Sobre mí»: todas se pueden ver, en el móvil
-(de una en una) y en el ordenador (de dos en dos)."""
+(de una en una), en pantalla mediana (de dos en dos) y ancha (de tres en tres)."""
 import sys
 sys.path.insert(0,"/home/user/profesorespanol/herramientas")
 from firebase_falso import monta
@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 mal=0
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/opt/pw-browsers/chromium")
-    for w in (390,1200):
+    for w in (390,1000,1440):
         c=b.new_context(viewport={"width":w,"height":900},reduced_motion="reduce")
         monta(c,{"anna@x.com":{"email":"anna@x.com","nombre":"Anna","activo":True,"clases":[]}})
         c.add_init_script("localStorage.setItem('__falso_usuario','anna@x.com');localStorage.setItem('jn_student_email','anna@x.com');localStorage.setItem('jn_access_granted','true');localStorage.setItem('jn_track','it')")
