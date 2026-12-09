@@ -254,7 +254,7 @@ bueno; lo pequeño y claro, hacerlo.
   de abajo · la primera clase, la de bienvenida · te enseño la web · sigues a
   tu ritmo y, para más clases, vuelve al paso 1, sin permanencia. Debajo,
   **dos tarjetas iguales**: «Clase individual» (18 € / 15 £, 50 min) y «Clase
-  grupal» (14,50 € / 12 £ por persona, 55 min —Meet gratis corta a los 60 con 3 o más—, hasta 4; si no se apunta nadie
+  grupal» (14,50 € / 12 £ por persona, 50 min (José, 9 dic), hasta 4; si no se apunta nadie
   más, se cancela y se devuelve el dinero), con los precios escritos así,
   con barra, y cada una con su botón dorado de TidyCal con su nombre. La
   primera clase en grupo también abre la web. Se cobra al reservar (TidyCal

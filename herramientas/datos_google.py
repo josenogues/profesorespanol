@@ -43,7 +43,7 @@ TXT = {
         "clases_desc": "Clases de español por videollamada con un nativo de España, solo tú o en un grupo "
                        "pequeño, y una web que sale de tus clases: ejercicios, lecturas y teoría.",
         "indiv": "Clase individual (50 minutos)",
-        "grupo": "Clase en grupo (55 minutos, hasta 4 personas; precio por persona)",
+        "grupo": "Clase en grupo (50 minutos, hasta 4 personas; precio por persona)",
     },
     "it": {
         "profe": "Tutor di spagnolo",
@@ -53,7 +53,7 @@ TXT = {
         "clases_desc": "Lezioni di spagnolo in videochiamata con un tutor madrelingua, da solo o in un "
                        "piccolo gruppo, e un sito che nasce dalle tue lezioni: esercizi, letture e teoria.",
         "indiv": "Lezione individuale (50 minuti)",
-        "grupo": "Lezione di gruppo (55 minuti, fino a 4 persone; prezzo a persona)",
+        "grupo": "Lezione di gruppo (50 minuti, fino a 4 persone; prezzo a persona)",
     },
     "en": {
         "profe": "Spanish tutor",
@@ -63,7 +63,7 @@ TXT = {
         "clases_desc": "Spanish lessons by video call with a native Spanish tutor, one-to-one or in a small group, "
                        "plus a website built from your lessons: exercises, readings and theory.",
         "indiv": "One-to-one lesson (50 minutes)",
-        "grupo": "Group lesson (55 minutes, up to 4 people; price per person)",
+        "grupo": "Group lesson (50 minutes, up to 4 people; price per person)",
     },
 }
 
