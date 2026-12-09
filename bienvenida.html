@@ -83,9 +83,7 @@ html{scroll-behavior:smooth}
 .bv-res figcaption{font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:6px}
 .bv-res-mas{margin:12px 0 0!important;font-size:14.5px!important}
 .bv-res-mas a{color:var(--muted);text-underline-offset:3px}
-.bv-hola-sub{font-size:19px;line-height:1.5;color:rgba(255,255,255,.88);max-width:36ch;margin:0}
-.bv-hola-yo{display:flex;align-items:flex-start;gap:16px;margin:0 0 30px}
-.bv-hola-yo img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 14px rgba(12,14,24,.25);margin-top:2px}
+.bv-hola-sub{font-size:19px;line-height:1.5;color:rgba(255,255,255,.88);max-width:36ch;margin:0 0 30px}
 .bv-botones{display:flex;flex-wrap:wrap;gap:12px}
 /* los dos botones de arriba, del mismo tamaño */
 .bv-hola-txt{container-type:inline-size}
@@ -152,6 +150,8 @@ s.bv-tacha::after{content:"";position:absolute;left:-.12em;right:-.12em;top:50%;
 .js-aparece .bv-mas.bv-aparece.visto{transform:none}
 /* fondo fijo (ordenador): la escena se queda y lo de dentro va apareciendo */
 .bv-fijo .bv-dos-pista{height:150vh}
+/* tras la escena fija ya queda aire: sin margen de más antes de «¡Pruébalo gratis!» */
+.bv-fijo .bv-dos+.bv-gratis{margin-top:20px}
 .bv-fijo .bv-dos-escena{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
 .bv-fijo .bv-dos h2{margin-bottom:40px}
 
@@ -499,7 +499,6 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
   .bv-hola .bv-saludo{font-size:52px}
   .bv-hola h1{font-size:32px}
   .bv-hola-sub{font-size:17.5px}
-  .bv-hola-yo{gap:12px}.bv-hola-yo img{width:50px;height:50px}
   .bv-hola .bv-botones{display:grid;grid-template-columns:1fr}
   .bv-dos{margin-top:64px}
   .bv-dos h2{font-size:30px;margin-bottom:32px}
@@ -560,7 +559,7 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <div class="bv-hola-txt">
 <p class="bv-saludo bv-mano">¡Hola!</p>
 <h1 class="i18n" data-es="Clases de español con una persona de verdad." data-it="Lezioni di spagnolo con una persona vera." data-en="Spanish lessons with a real person.">Clases de español con una persona de verdad.</h1>
-<div class="bv-hola-yo"><img src="profile.jpg" alt="José" width="64" height="64"><p class="bv-hola-sub i18n" data-es="Soy José, de España. Hablamos por videollamada, solo tú o en un grupo pequeño, y lo que hacemos en clase te espera en tu web para practicar cuando quieras, sin rachas ni presión." data-it="Sono José, spagnolo. Parliamo in videochiamata, da solo o in un piccolo gruppo, e quello che facciamo in classe ti aspetta sul tuo sito per esercitarti quando vuoi, senza serie da mantenere né pressioni." data-en="I’m José, from Spain. We talk by video call, one-to-one or in a small group, and what we do in class is waiting for you on your website, to practise whenever you like, with no streaks and no pressure.">Soy José, de España. Hablamos por videollamada, solo tú o en un grupo pequeño, y lo que hacemos en clase te espera en tu web para practicar cuando quieras, sin rachas ni presión.</p></div>
+<p class="bv-hola-sub i18n" data-es="Soy José, de España. Hablamos por videollamada, solo tú o en un grupo pequeño, y lo que hacemos en clase te espera en tu web para practicar cuando quieras, sin rachas ni presión." data-it="Sono José, spagnolo. Parliamo in videochiamata, da solo o in un piccolo gruppo, e quello che facciamo in classe ti aspetta sul tuo sito per esercitarti quando vuoi, senza serie da mantenere né pressioni." data-en="I’m José, from Spain. We talk by video call, one-to-one or in a small group, and what we do in class is waiting for you on your website, to practise whenever you like, with no streaks and no pressure.">Soy José, de España. Hablamos por videollamada, solo tú o en un grupo pequeño, y lo que hacemos en clase te espera en tu web para practicar cuando quieras, sin rachas ni presión.</p>
 <div class="bv-botones">
 <a class="bv-btn bv-btn-oro" href="#reservar"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Reserva una clase" data-it="Prenota una lezione" data-en="Book a lesson">Reserva una clase</span></a>
 <a class="bv-btn bv-btn-linea" href="#muestra"><i class="ti ti-book" aria-hidden="true"></i> <span class="i18n" data-es="Prueba una clase" data-it="Prova una lezione" data-en="Try a lesson">Prueba una clase</span></a>
