@@ -164,12 +164,13 @@ bueno; lo pequeño y claro, hacerlo.
 - **José no se llama «profesor»** (8 dic 2026: «te enseño español»): ni en
   textos, títulos, pie («Clases de español») ni ficha de Google. En inglés e
   italiano, «tutor». Las reseñas de Preply se dejan tal cual. Titular del saludo:
-  «Clases de español con una persona de verdad»; debajo, el bloque «Aquí no hay
-  chatbots ni rachas», rehecho el 9 dic 2026 (José: «más impactante, como
-  eslogan»): «Habla con ~~la IA~~ una persona real. ~~Mantén tu racha
-  diaria~~ Sigue tu propio ritmo.», grande, con rayas rosas que se dibujan al
-  llegar; debajo, tres tarjetas que no lo repiten (habla con una persona y me
-  adapto · tú decides cuándo · tarea libre). «Sobre mí»: el texto a todo lo
+  «Clases de español con una persona de verdad»; debajo, «Soy José, de España…»
+  con el «sin rachas ni presión» dentro de la misma frase. **Cohesión ante todo**
+  (José, 9 dic 2026): probó un bloque de eslogan tachado («Habla con ~~la IA~~
+  una persona real…») con tarjetas y lo quitó por parecer «metido ahí sin más»;
+  nada de bloques sueltos entre el saludo y la presentación, y **su foto una sola
+  vez** (la polaroid de la presentación; su vídeo irá en el saludo cuando lo
+  grabe). Sin precios en el saludo. «Sobre mí»: el texto a todo lo
   ancho y las reseñas de tres en tres en pantalla ancha (dos en mediana, una en
   el móvil). No poner
   «sin IA» a secas: las voces de Lucía y Javi son de IA.
