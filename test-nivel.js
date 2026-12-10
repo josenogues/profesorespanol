@@ -20,7 +20,10 @@
   // el formulario tenga la pregunta de nivel, aquí el enlace prellenado:
   // FORM_NIVEL = '…viewform?usp=pp_url&entry.NNNN=' y se le pega el nivel.
   const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScMesWsvBgf3rbGbb4C5htCAoUF4z0ZUkFaQhk6k729hMpU9A/viewform';
-  const FORM_NIVEL = '';
+  const FORM_NIVEL = FORM + '?usp=pp_url&entry.624940605=';
+  // las opciones de nivel del formulario, tal cual (José las dejó así el 10 dic 2026)
+  const OPCION_FORM = { A1: 'Beginner (A1–A2)', A2: 'Beginner (A1–A2)', B1: 'Intermediate (B1)',
+                        B2: 'Advanced (B2–C1)', C1: 'Advanced (B2–C1)' };
 
   const track = (location.pathname.match(/-(es|it|en)(?:\.html)?$/) || [])[1] || 'es';
   const T = {
@@ -217,7 +220,7 @@
       else if(++fallos === 2) break;
     }
     nivel = nivel || 'A1';
-    const enlace = FORM_NIVEL ? FORM_NIVEL + encodeURIComponent(nivel) : FORM;
+    const enlace = OPCION_FORM[nivel] ? FORM_NIVEL + encodeURIComponent(OPCION_FORM[nivel]) : FORM;
     const barras = NIVELES.map(n => {
       const x = p[n];
       const pts = x.hechas ? [0, 1, 2].map(j => '<i class="' + (j < x.bien ? 'tn-si' : '') + '"></i>').join('') : '';
