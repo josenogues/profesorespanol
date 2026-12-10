@@ -119,8 +119,8 @@ with sync_playwright() as p:
               "cambiar de idioma lleva a la página de ese idioma y se recuerda")
     comprueba(pg.locator("#bv-video").get_attribute("src") == "bienvenida/recorrido-en.mp4", "y el vídeo")
     comprueba(pg.locator("html").get_attribute("lang") == "en", "y el idioma declarado")
-    comprueba(pg.locator('a[href*="preply"]').count() == 0 and pg.locator('.bv-plan a.bv-btn[href^="https://tidycal.com/josenogues/"]').count() == 2
-              and pg.locator('.bv-otras a[href^="https://tidycal.com/josenogues"]').count() == 4,
+    comprueba(pg.locator('a[href*="preply"]').count() == 0 and pg.locator('.bv-plan a.bv-btn[href^="https://tidycal.com/hablaconjose/"]').count() == 2
+              and pg.locator('.bv-otras a[href^="https://tidycal.com/hablaconjose"]').count() == 4,
               "reservar: solo en mi calendario (Preply queda en «Sobre mí», con las reseñas)")
     comprueba(pg.locator('#dos a[href="sobre-mi-en.html"]').count() == 1 and pg.locator("#dos .bv-polaroid img").count() == 1,
               "la presentación lleva mi foto y el enlace a «Sobre mí», el de su idioma")

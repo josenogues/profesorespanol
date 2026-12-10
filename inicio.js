@@ -22,7 +22,7 @@
     en: { proxima: 'Your next class:', hoy: 'today', manana: 'tomorrow', dentro: n => 'in ' + n + ' days',
           primera: 'Your first class will show up here as soon as José adds it.', reservar: 'Book a class' }
   };
-  const RESERVAR = 'https://tidycal.com/josenogues';
+  const RESERVAR = 'https://tidycal.com/hablaconjose';
 
   // la fecha de hoy en la hora del alumno (no la de Londres): con toISOString,
   // en América la clase de hoy desaparecía por la tarde

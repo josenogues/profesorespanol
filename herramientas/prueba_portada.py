@@ -118,7 +118,7 @@ with sync_playwright() as p:
     comprueba(pg.locator("#hola-prox").is_visible() and "Tu primera clase saldrá aquí" in pg.locator("#hola-prox").inner_text(),
               "pero se le dice que su primera clase saldrá ahí")
     res = pg.locator("#hola-reservar")
-    comprueba(res.is_visible() and res.get_attribute("href") == "https://tidycal.com/josenogues" and "Reservar clase" in res.inner_text(),
+    comprueba(res.is_visible() and res.get_attribute("href") == "https://tidycal.com/hablaconjose" and "Reservar clase" in res.inner_text(),
               "y tiene «Reservar clase» a mano")
     comprueba(pg.locator(".hola-btn-linea").is_visible(), "sin quitarle «Entrar a clase», por si la primera es ya")
     comprueba(pg.locator('.puerta[data-base="mis-clases"]').is_visible(), "pero «Mis clases» está")
