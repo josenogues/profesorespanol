@@ -18,8 +18,8 @@
 @font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url("fuentes/nunito-latin.woff2?v=76388dbfe3") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* ── iconos:inicio ── generado por herramientas/iconos.py: no editar a mano ──
-   Tabler Icons 3.51.0 (MIT, https://tabler.io/icons): solo los 88 que usa la web. */
-@font-face{font-family:"tabler-icons";font-style:normal;font-weight:400;font-display:block;src:url("fuentes/iconos.woff2?v=86682b1cf0") format("woff2")}
+   Tabler Icons 3.51.0 (MIT, https://tabler.io/icons): solo los 89 que usa la web. */
+@font-face{font-family:"tabler-icons";font-style:normal;font-weight:400;font-display:block;src:url("fuentes/iconos.woff2?v=408aebcf71") format("woff2")}
 .ti{font-family:"tabler-icons" !important;speak:none;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .ti-adjustments-horizontal:before{content:"\ec38"}
 .ti-alert-triangle:before{content:"\ea06"}
@@ -99,6 +99,7 @@
 .ti-sunrise:before{content:"\ef1c"}
 .ti-tags:before{content:"\ef86"}
 .ti-target:before{content:"\eb35"}
+.ti-target-arrow:before{content:"\f51a"}
 .ti-temperature:before{content:"\eb38"}
 .ti-tools-kitchen-2:before{content:"\eeff"}
 .ti-trash:before{content:"\eb41"}
@@ -2029,3 +2030,72 @@ body.menu-fijo #panel-ejer .panel-fijar{background:var(--c-ejer-t);color:var(--c
 .tp-imp{text-decoration-color:var(--c-clases)}
 .tp-sim{text-decoration-color:var(--c-teoria)}
 .tp-com{text-decoration-color:var(--c-ejer)}
+
+/* Test de nivel (test-nivel-XX.html, test-nivel.js): una pregunta por pantalla */
+.tn-intro p{margin:0 0 12px}
+.tn-consejo{color:var(--muted);font-size:15.5px}
+.tn-niveles{display:flex;gap:6px;margin:16px 0 20px!important}
+.tn-niveles span{flex:1;text-align:center;padding:6px 0;border-radius:6px;background:var(--c-ejer-t);color:var(--c-ejer-d);font-weight:800;font-size:14px}
+.tn-progreso{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 0;font-weight:700;font-size:14.5px;color:var(--muted)}
+.tn-nivel{padding:2px 9px;border-radius:6px;background:var(--c-ejer-t);color:var(--c-ejer-d);font-size:13px}
+.tn-barra{flex:1 0 100%;height:6px;border-radius:3px;background:var(--border);overflow:hidden}
+.tn-barra div{height:100%;background:var(--c-ejer);transition:width .25s}
+.tn-preg{margin-top:12px}
+.tn-consigna{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+.tn-frase{font-size:20px;font-weight:700;margin:0 0 14px;line-height:1.8}
+.tn-hueco{display:inline-block;min-width:90px;border-bottom:3px solid var(--c-ejer);margin:0 3px;line-height:1.3;text-align:center}
+.tn-hueco .tn-in{font-size:18px;font-weight:700;min-width:0;width:170px;padding:4px 8px;text-align:center;border-radius:6px}
+.tn-pista{color:var(--muted);font-weight:600;font-size:17px}
+.tn-texto{margin:0 0 16px;padding:14px 18px;background:var(--c-ejer-t);border-radius:6px;font-size:17px;line-height:1.7;color:var(--text)}
+[data-theme="dark"] .tn-texto{background:rgba(227,154,18,.12)}
+.tn-oir{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+.tn-opciones{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.tn-op{padding:11px 18px;border-radius:10px;border:1px solid var(--border);background:var(--card-bg);color:var(--text);font-weight:600;cursor:pointer;font-size:16px;font-family:var(--font-body);text-align:left;transition:.1s}
+.tn-op:hover{border-color:var(--c-ejer)}
+.tn-op.tn-elegida{border-color:var(--c-ejer);background:var(--c-ejer-t);color:var(--c-ejer-d);box-shadow:inset 0 0 0 1px var(--c-ejer)}
+[data-theme="dark"] .tn-op.tn-elegida{background:rgba(227,154,18,.16);color:var(--text)}
+.tn-acciones{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.tn-nolose{background:none;border:0;padding:8px 0;color:var(--muted);font:600 15px var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tn-nolose:hover{color:var(--text)}
+.tn-sig:disabled{opacity:.45;cursor:default}
+.tn-res{text-align:center}
+.tn-res-eti{margin:0;color:var(--muted);font-weight:700}
+.tn-res-nivel{margin:0;font-family:'Caveat',cursive;font-size:84px;line-height:1.1;color:var(--c-ejer-d)}
+[data-theme="dark"] .tn-res-nivel{color:var(--c-ejer)}
+.tn-res-txt{max-width:520px;margin:4px auto 10px;font-size:17.5px;font-weight:600}
+.tn-res-nota{max-width:520px;margin:0 auto 20px;color:var(--muted);font-size:15px}
+.tn-res h4{font-size:15px;margin:0 0 8px}
+.tn-tabla{list-style:none;padding:0;margin:0 auto 20px;max-width:300px;text-align:left}
+.tn-tabla li{display:flex;align-items:center;gap:14px;padding:5px 10px;border-radius:6px}
+.tn-tabla li.tn-suyo{background:var(--c-ejer-t)}
+[data-theme="dark"] .tn-tabla li.tn-suyo{background:rgba(227,154,18,.14)}
+.tn-tabla b{width:28px}
+.tn-puntos{display:flex;align-items:center;gap:5px}
+.tn-puntos i{width:12px;height:12px;border-radius:50%;border:2px solid var(--c-ejer)}
+.tn-puntos i.tn-si{background:var(--c-ejer)}
+.tn-puntos small{color:var(--muted);font-size:13px;margin-left:4px}
+.tn-res-botones{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0}
+.tn-res-botones .button{padding:9px 16px;font-size:15px}
+.tn-repaso{text-align:left;list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--border)}
+.tn-repaso li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.tn-repaso p{margin:0;font-size:15.5px}
+.tn-r-niv{flex:0 0 auto;padding:1px 7px;height:fit-content;border-radius:6px;background:var(--c-ejer-t);color:var(--c-ejer-d);font-weight:800;font-size:12.5px}
+.tn-bien .ti-check{color:#2fa84f}
+.tn-mal .ti-x{color:#e0524f}
+.tn-r-trans{color:var(--muted);font-style:italic;font-size:14.5px!important;margin-top:4px!important}
+.tn-grupo{margin-top:20px;padding:22px 24px;border-radius:6px;background:linear-gradient(135deg,#5B4FB8,#8a5fc4 60%,#E04F96);color:#fff;text-align:center}
+.tn-grupo h3{color:#fff;margin:0 0 6px;font-family:'Caveat',cursive;font-size:34px;font-weight:700}
+.tn-grupo p{margin:0 auto 14px;max-width:520px}
+.tn-grupo-botones{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0!important}
+.tn-espera{background:var(--gold);color:#232220;font-weight:800}
+.tn-espera:hover{background:#ffbf47}
+.tn-clases{color:#fff;font-weight:700}
+@media (max-width:600px){
+  .tn-frase{font-size:18px}
+  .tn-hueco .tn-in{width:130px}
+  .tn-res-nivel{font-size:72px}
+}
+.ex-test-nivel{margin:6px 0 0;font-weight:700}
+.ex-test-nivel a{color:var(--c-ejer-d);text-decoration:none}
+.ex-test-nivel a:hover{text-decoration:underline}
+[data-theme="dark"] .ex-test-nivel a{color:var(--c-ejer)}

@@ -47,6 +47,17 @@ ABIERTAS = {
             "en": "Short dialogues recorded with native voices from Madrid, Seville, Mexico, Argentina, Cuba, Colombia and more, with questions, transcripts and dictations from A1 to B2.",
         },
     },
+    # test de nivel (10 dic 2026): lleva a la lista de espera de los grupos
+    "test-nivel": {
+        "es": "Test de nivel de español gratis: 15 preguntas, del A1 al C1",
+        "it": "Test di livello di spagnolo gratis: 15 domande, dall'A1 al C1",
+        "en": "Free Spanish level test: 15 questions, A1 to C1",
+        "d": {
+            "es": "¿Qué nivel de español tengo? Test rápido de 15 preguntas, con gramática, lectura y audios con voces nativas de España. Sin registrarte y en unos 5 minutos.",
+            "it": "Che livello di spagnolo ho? Test veloce di 15 domande, con grammatica, lettura e audio con voci native spagnole. Senza registrarti, in circa 5 minuti.",
+            "en": "What's my level of Spanish? A quick 15-question test with grammar, reading and audio recorded by native speakers from Spain. No sign-up, about 5 minutes.",
+        },
+    },
     # verbos
     "ser-estar": {"es": "Ser y estar: diferencias, usos y ejemplos",
                   "it": "Ser e estar in spagnolo: la differenza spiegata per italiani",
