@@ -278,7 +278,7 @@ with sync_playwright() as p:
     comprueba(vista == "tema" and hoja.locator('button[data-foto="tema"]').get_attribute("aria-pressed") == "true"
               and pg.evaluate(ARRIBA) == nombres.index("practica"), "«per argomento» cambia la foto, sin pasar la hoja")
     comprueba(pg.locator("#muestra.bv-gratis").count() == 1, "«¡Pruébalo gratis!» va aparte, en violeta")
-    comprueba(pg.locator('a[href^="https://tidycal.com"]').count() == 6 and pg.locator('#reservar a[href*="preply"]').count() == 0,
+    comprueba(pg.locator('a[href^="https://tidycal.com"]').count() == 7 and pg.locator('#reservar a[href*="preply"]').count() == 0,
               "reservar: solo en mi calendario (Preply queda como perfil con reseñas)")
     anchos = pg.locator(".bv-hola .bv-btn").evaluate_all("b => b.map(x => Math.round(x.getBoundingClientRect().width))")
     comprueba(len(set(anchos)) == 1, "los dos botones de arriba miden lo mismo: %s" % anchos)
