@@ -120,7 +120,7 @@ with sync_playwright() as p:
     comprueba(pg.locator("#bv-video").get_attribute("src") == "bienvenida/recorrido-en.mp4", "y el vídeo")
     comprueba(pg.locator("html").get_attribute("lang") == "en", "y el idioma declarado")
     comprueba(pg.locator('a[href*="preply"]').count() == 0 and pg.locator('.bv-plan a.bv-btn[href^="https://tidycal.com/hablaconjose/"]').count() == 2
-              and pg.locator('.bv-otras a[href^="https://tidycal.com/hablaconjose"]').count() == 5,
+              and pg.locator('.bv-otras a[href^="https://tidycal.com/hablaconjose"]').count() == 4,
               "reservar: solo en mi calendario (Preply queda en «Sobre mí», con las reseñas)")
     comprueba(pg.locator('#dos a[href="sobre-mi-en.html"]').count() == 1 and pg.locator("#dos .bv-polaroid img").count() == 1,
               "la presentación lleva mi foto y el enlace a «Sobre mí», el de su idioma")
@@ -277,7 +277,7 @@ with sync_playwright() as p:
     comprueba(vista == "tema" and hoja.locator('button[data-foto="tema"]').get_attribute("aria-pressed") == "true"
               and pg.evaluate(ARRIBA) == nombres.index("practica"), "«per argomento» cambia la foto, sin pasar la hoja")
     comprueba(pg.locator("#muestra.bv-gratis").count() == 1, "«¡Pruébalo gratis!» va aparte, en violeta")
-    comprueba(pg.locator('a[href^="https://tidycal.com"]').count() == 7 and pg.locator('#reservar a[href*="preply"]').count() == 0,
+    comprueba(pg.locator('a[href^="https://tidycal.com"]').count() == 6 and pg.locator('#reservar a[href*="preply"]').count() == 0,
               "reservar: solo en mi calendario (Preply queda como perfil con reseñas)")
     anchos = pg.locator(".bv-hola .bv-btn").evaluate_all("b => b.map(x => Math.round(x.getBoundingClientRect().width))")
     comprueba(len(set(anchos)) == 1, "los dos botones de arriba miden lo mismo: %s" % anchos)
