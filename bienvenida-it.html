@@ -439,7 +439,7 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 .bv-nav-t{font:700 27px/1.1 'Caveat',cursive}
 .bv-nav-cod{font:800 21px/1.2 var(--font-head);letter-spacing:.08em;padding:3px 10px;border:2px dashed #2b2716;border-radius:4px;margin:6px 0 3px;user-select:all}
 .bv-nav-s{font:600 13.5px var(--font-body);color:#5a5131}
-.bv-planes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px -110px 0;text-align:left}
+.bv-planes{display:grid;grid-template-columns:3fr 2fr;gap:18px;margin:8px -110px 0;text-align:left}
 .bv-plan{display:flex;flex-direction:column;padding:24px 24px 26px;background:var(--card-bg);border:1px solid var(--border);border-radius:6px}
 .bv-plan h3{margin:0 0 4px;font:800 21px/1.25 var(--font-head);color:var(--text)}
 .bv-fin-cta .bv-plan-precio{margin:0 0 14px;max-width:none;font:700 34px/1.1 'Caveat',cursive;color:var(--c-ejer-d);white-space:nowrap}
@@ -450,6 +450,19 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 .bv-plan li::before{content:"";position:absolute;left:3px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--c-clases)}
 .bv-plan .bv-btn{justify-content:center}
 /* lista de espera de grupos: debajo de la tarjeta «Clase grupal» (en el móvil, una columna, cae debajo sola) */
+.bv-vias-t{margin:0 0 10px!important;font:800 15px var(--font-head)!important;color:var(--c-clases)!important;text-transform:uppercase;letter-spacing:.04em}
+.bv-vias{display:grid;gap:10px}
+.bv-via{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:14px 16px;background:var(--c-clases-t);border:1px solid var(--border);border-radius:6px;text-decoration:none;color:var(--text);transition:border-color .15s}
+.bv-via:hover{border-color:var(--c-clases)}
+.bv-via>.ti{grid-row:1/3;font-size:26px;line-height:1;color:var(--c-clases);margin-top:2px}
+.bv-via-txt b{display:block;font:800 17px/1.3 var(--font-head);color:var(--text)}
+.bv-via-txt span{display:block;margin-top:2px;font-size:15px;line-height:1.45;color:var(--text-secondary)}
+.bv-via-btn{grid-column:2;justify-self:start;margin-top:8px;padding:7px 14px;border-radius:6px;background:var(--c-clases);font:800 15px var(--font-head);color:#fff}
+[data-theme="dark"] .bv-via-btn{color:#1b1a2e}
+.bv-plan-gru .bv-otras{line-height:1.5}
+.bv-plan-gru .bv-otras a{white-space:normal}
+.bv-plan-gru ul{flex:none;margin-bottom:18px}
+.bv-plan-gru{border:2px solid var(--c-clases)}
 .bv-espera{grid-column:2;text-align:center}
 .bv-espera p{margin:0 0 8px;font-size:15.5px;color:var(--muted)}
 .bv-btn-espera{justify-content:center;width:100%;box-sizing:border-box;padding:11px 18px;font-size:15.5px;background:var(--card-bg);color:var(--c-clases);border:2px solid var(--c-clases)}
@@ -560,7 +573,7 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <div class="bv-hola-txt">
 <p class="bv-saludo bv-mano">¡Hola!</p>
 <h1 class="i18n" data-es="Clases de español con una persona de verdad." data-it="Lezioni di spagnolo con una persona vera." data-en="Spanish lessons with a real person.">Lezioni di spagnolo con una persona vera.</h1>
-<p class="bv-hola-sub i18n" data-es="Soy José, de España. Hablamos por videollamada, solo tú o en un grupo pequeño, y lo que hacemos en clase te espera en tu web para practicar cuando quieras, sin rachas ni presión." data-it="Sono José, spagnolo. Parliamo in videochiamata, da solo o in un piccolo gruppo, e quello che facciamo in classe ti aspetta sul tuo sito per esercitarti quando vuoi, senza serie da mantenere né pressioni." data-en="I’m José, from Spain. We talk by video call, one-to-one or in a small group, and what we do in class is waiting for you on your website, to practise whenever you like, with no streaks and no pressure.">Sono José, spagnolo. Parliamo in videochiamata, da solo o in un piccolo gruppo, e quello che facciamo in classe ti aspetta sul tuo sito per esercitarti quando vuoi, senza serie da mantenere né pressioni.</p>
+<p class="bv-hola-sub i18n" data-es="Soy José, de España. Hablamos por videollamada, en un grupo pequeño o solo tú, y lo que hacemos en clase te espera en tu web para practicar cuando quieras, sin rachas ni presión." data-it="Sono José, spagnolo. Parliamo in videochiamata, in un piccolo gruppo o da solo, e quello che facciamo in classe ti aspetta sul tuo sito per esercitarti quando vuoi, senza serie da mantenere né pressioni." data-en="I’m José, from Spain. We talk by video call, in a small group or one-to-one, and what we do in class is waiting for you on your website, to practise whenever you like, with no streaks and no pressure.">Sono José, spagnolo. Parliamo in videochiamata, in un piccolo gruppo o da solo, e quello che facciamo in classe ti aspetta sul tuo sito per esercitarti quando vuoi, senza serie da mantenere né pressioni.</p>
 <div class="bv-botones">
 <a class="bv-btn bv-btn-oro" href="#reservar"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Reserva una clase" data-it="Prenota una lezione" data-en="Book a lesson">Prenota una lezione</span></a>
 <a class="bv-btn bv-btn-linea" href="#muestra"><i class="ti ti-book" aria-hidden="true"></i> <span class="i18n" data-es="Prueba una clase" data-it="Prova una lezione" data-en="Try a lesson">Prova una lezione</span></a>
@@ -648,6 +661,21 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <script>/* la primera clase a mitad de precio (código NAVIDAD50) sigue todo el año (José, 8 dic 2026); la ramita de acebo, solo en diciembre de 2026 */
 (function(){var n=document.querySelector('.bv-navidad .bv-acebo');if(n&&Date.now()>=Date.UTC(2026,11,31,23,0))n.style.display='none';})();</script>
 <div class="bv-planes">
+<div class="bv-plan bv-plan-gru" id="grupos">
+<h3 class="i18n" data-es="Clase grupal" data-it="Lezione di gruppo" data-en="Group lesson">Lezione di gruppo</h3>
+<p class="bv-plan-precio"><span class="i18n" data-es="14,50 € / 12 £" data-it="14,50 € / 12 £" data-en="€14.50 / £12">14,50 € / 12 £</span> <small class="i18n" data-es="por persona" data-it="a persona" data-en="per person">a persona</small></p>
+<ul>
+<li class="i18n" data-es="Lunes y miércoles a las 21:30 (hora de España e Italia), 50 minutos." data-it="Lunedì e mercoledì alle 21:30 (ora italiana), 50 minuti." data-en="Mondays and Wednesdays at 21:30 (Spain and Italy time), 50 minutes.">Lunedì e mercoledì alle 21:30 (ora italiana), 50 minuti.</li>
+<li class="i18n" data-es="De 2 a 4 personas de un nivel parecido, por videollamada." data-it="Da 2 a 4 persone di livello simile, in videochiamata." data-en="2 to 4 people at a similar level, on a video call.">Da 2 a 4 persone di livello simile, in videochiamata.</li>
+<li class="i18n" data-es="Hablas casi todo el rato: en parejas, por turnos y con papeles." data-it="Parli quasi sempre tu: in coppia, a turni e con dei ruoli." data-en="You talk most of the time: in pairs, taking turns and role-playing.">Parli quasi sempre tu: in coppia, a turni e con dei ruoli.</li>
+</ul>
+<p class="i18n bv-vias-t" data-es="Dos formas de apuntarte" data-it="Due modi per iscriverti" data-en="Two ways to join">Due modi per iscriverti</p>
+<div class="bv-vias">
+<a class="bv-via" href="https://docs.google.com/forms/d/e/1FAIpQLScMesWsvBgf3rbGbb4C5htCAoUF4z0ZUkFaQhk6k729hMpU9A/viewform" target="_blank" rel="noopener noreferrer"><i class="ti ti-user" aria-hidden="true"></i><span class="bv-via-txt"><b class="i18n" data-es="Vengo solo" data-it="Vengo da solo" data-en="On my own">Vengo da solo</b><span class="i18n" data-es="Apúntate con tu nivel, más o menos, y te aviso cuando haya un grupo para ti." data-it="Iscriviti con il tuo livello, più o meno, e ti avviso quando c’è un gruppo per te." data-en="Sign up with your level, roughly, and I’ll let you know when there’s a group for you.">Iscriviti con il tuo livello, più o meno, e ti avviso quando c’è un gruppo per te.</span></span><span class="i18n bv-via-btn" data-es="Apúntate →" data-it="Iscriviti →" data-en="Sign up →">Iscriviti →</span></a>
+<a class="bv-via" href="https://docs.google.com/forms/d/e/1FAIpQLScMesWsvBgf3rbGbb4C5htCAoUF4z0ZUkFaQhk6k729hMpU9A/viewform" target="_blank" rel="noopener noreferrer"><i class="ti ti-users" aria-hidden="true"></i><span class="bv-via-txt"><b class="i18n" data-es="Venimos en grupo" data-it="Veniamo in gruppo" data-en="We’re a group">Veniamo in gruppo</b><span class="i18n" data-es="Apuntaos juntos: tus datos y los nombres de tus compañeros. Mejor con un nivel parecido, para que nadie se quede atrás." data-it="Iscrivetevi insieme: i tuoi dati e i nomi dei tuoi compagni. Meglio con un livello simile, così nessuno resta indietro." data-en="Sign up together: your details and your friends’ names. Best at a similar level, so nobody gets left behind.">Iscrivetevi insieme: i tuoi dati e i nomi dei tuoi compagni. Meglio con un livello simile, così nessuno resta indietro.</span></span><span class="i18n bv-via-btn" data-es="Apuntaos juntos →" data-it="Iscrivetevi insieme →" data-en="Sign up together →">Iscrivetevi insieme →</span></a>
+</div>
+<p class="bv-otras"><span class="i18n" data-es="¿Ya te he confirmado el grupo? Reserva y paga:" data-it="Ti ho già confermato il gruppo? Prenota e paga:" data-en="Group confirmed? Book and pay:">Ti ho già confermato il gruppo? Prenota e paga:</span> <a href="https://tidycal.com/hablaconjose/group-lesson-eur" target="_blank" rel="noopener noreferrer" class="i18n" data-es="en euros (€)" data-it="in euro (€)" data-en="in euros (€)">in euro (€)</a> · <a href="https://tidycal.com/hablaconjose/group-lesson-gbp" target="_blank" rel="noopener noreferrer" class="i18n" data-es="en libras (£)" data-it="in sterline (£)" data-en="in pounds (£)">in sterline (£)</a> · <a href="https://tidycal.com/hablaconjose" target="_blank" rel="noopener noreferrer" class="i18n" data-es="con PayPal" data-it="con PayPal" data-en="with PayPal">con PayPal</a>. <span class="i18n" data-es="Si al final no sale, te aviso 24 horas antes y te devuelvo el dinero." data-it="Se alla fine non parte, ti avviso 24 ore prima e ti restituisco i soldi." data-en="If it doesn’t go ahead, I’ll tell you 24 hours before and refund you.">Se alla fine non parte, ti avviso 24 ore prima e ti restituisco i soldi.</span></p>
+</div>
 <div class="bv-plan bv-plan-ind">
 <h3 class="i18n" data-es="Clase individual" data-it="Lezione individuale" data-en="One-to-one lesson">Lezione individuale</h3>
 <p class="bv-plan-precio"><span class="i18n" data-es="18 € / 15 £" data-it="18 € / 15 £" data-en="€18 / £15">18 € / 15 £</span></p>
@@ -656,23 +684,8 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 <li class="i18n" data-es="Solo tú y yo: la clase se adapta a ti." data-it="Solo io e te: la lezione si adatta a te." data-en="Just you and me: the lesson fits you.">Solo io e te: la lezione si adatta a te.</li>
 <li class="i18n" data-es="Conversación, gramática o español para el trabajo: tú eliges." data-it="Conversazione, grammatica o spagnolo per il lavoro: scegli tu." data-en="Conversation, grammar or Spanish for work: you choose.">Conversazione, grammatica o spagnolo per il lavoro: scegli tu.</li>
 </ul>
-<a class="bv-btn bv-btn-oro" href="https://tidycal.com/hablaconjose/sigle-lesson-eur" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Clase individual" data-it="Lezione individuale" data-en="One-to-one lesson">Lezione individuale</span></a>
+<a class="bv-btn bv-btn-espera" href="https://tidycal.com/hablaconjose/sigle-lesson-eur" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Clase individual" data-it="Lezione individuale" data-en="One-to-one lesson">Lezione individuale</span></a>
 <p class="bv-otras"><a href="https://tidycal.com/hablaconjose/single-lesson" target="_blank" rel="noopener noreferrer" class="i18n" data-es="Pagar en libras (£)" data-it="Pagare in sterline (£)" data-en="Pay in pounds (£)">Pagare in sterline (£)</a> · <a href="https://tidycal.com/hablaconjose/single-lesson-eur-paypal" target="_blank" rel="noopener noreferrer" class="i18n" data-es="PayPal (€)" data-it="PayPal (€)" data-en="PayPal (€)">PayPal (€)</a> · <a href="https://tidycal.com/hablaconjose/single-lesson-paypal" target="_blank" rel="noopener noreferrer" class="i18n" data-es="PayPal (£)" data-it="PayPal (£)" data-en="PayPal (£)">PayPal (£)</a></p>
-</div>
-<div class="bv-plan bv-plan-gru" id="grupos">
-<h3 class="i18n" data-es="Clase grupal" data-it="Lezione di gruppo" data-en="Group lesson">Lezione di gruppo</h3>
-<p class="bv-plan-precio"><span class="i18n" data-es="14,50 € / 12 £" data-it="14,50 € / 12 £" data-en="€14.50 / £12">14,50 € / 12 £</span> <small class="i18n" data-es="por persona" data-it="a persona" data-en="per person">a persona</small></p>
-<ul>
-<li class="i18n" data-es="50 minutos, hasta 4 personas, por videollamada." data-it="50 minuti, fino a 4 persone, in videochiamata." data-en="50 minutes, up to 4 people, on a video call.">50 minuti, fino a 4 persone, in videochiamata.</li>
-<li class="i18n" data-es="Hablas casi todo el rato: en parejas, por turnos y con papeles." data-it="Parli quasi sempre tu: in coppia, a turni e con dei ruoli." data-en="You talk most of the time: in pairs, taking turns and role-playing.">Parli quasi sempre tu: in coppia, a turni e con dei ruoli.</li>
-<li class="i18n" data-es="Sale en cuanto sois dos. Si no, te aviso como mínimo 24 horas antes y te devuelvo el dinero." data-it="Si parte appena siete in due. Altrimenti ti avviso almeno 24 ore prima e ti restituisco i soldi." data-en="It goes ahead as soon as there are two of you. If not, I let you know at least 24 hours before and give you your money back.">Si parte appena siete in due. Altrimenti ti avviso almeno 24 ore prima e ti restituisco i soldi.</li>
-</ul>
-<a class="bv-btn bv-btn-oro" href="https://tidycal.com/hablaconjose/group-lesson-eur" target="_blank" rel="noopener noreferrer"><i class="ti ti-calendar" aria-hidden="true"></i> <span class="i18n" data-es="Clase grupal" data-it="Lezione di gruppo" data-en="Group lesson">Lezione di gruppo</span></a>
-<p class="bv-otras"><a href="https://tidycal.com/hablaconjose/group-lesson-gbp" target="_blank" rel="noopener noreferrer" class="i18n" data-es="Pagar en libras (£)" data-it="Pagare in sterline (£)" data-en="Pay in pounds (£)">Pagare in sterline (£)</a> · <a href="https://tidycal.com/hablaconjose" target="_blank" rel="noopener noreferrer" class="i18n" data-es="Con PayPal" data-it="Con PayPal" data-en="With PayPal">Con PayPal</a></p>
-</div>
-<div class="bv-espera">
-<p class="i18n" data-es="¿No estás seguro? Apúntate a la lista de espera y te aviso cuando pueda formar un grupo." data-it="Non sei sicuro? Iscriviti alla lista d’attesa e ti avviso quando posso formare un gruppo." data-en="Not sure yet? Join the waiting list and I’ll let you know when I can put a group together.">Non sei sicuro? Iscriviti alla lista d’attesa e ti avviso quando posso formare un gruppo.</p>
-<a class="bv-btn bv-btn-espera" href="https://docs.google.com/forms/d/e/1FAIpQLScMesWsvBgf3rbGbb4C5htCAoUF4z0ZUkFaQhk6k729hMpU9A/viewform" target="_blank" rel="noopener noreferrer"><i class="ti ti-bell" aria-hidden="true"></i> <span class="i18n" data-es="Apúntate a la lista de espera" data-it="Iscriviti alla lista d’attesa" data-en="Join the waiting list">Iscriviti alla lista d’attesa</span></a>
 </div>
 </div>
 <div class="bv-resenas">
