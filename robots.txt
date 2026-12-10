@@ -21,6 +21,9 @@ Allow: /spanish-false-friends-en
 Allow: /escucha-es
 Allow: /escucha-it
 Allow: /escucha-en
+Allow: /test-nivel-es
+Allow: /test-nivel-it
+Allow: /test-nivel-en
 Allow: /ser-estar-es
 Allow: /ser-estar-it
 Allow: /ser-estar-en

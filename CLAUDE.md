@@ -160,6 +160,16 @@ bueno; lo pequeño y claro, hacerlo.
   a cualquier dirección inventada y el botón de idioma saltaba a la portada en
   las clases de un solo idioma. Lleva a la portada; no quitarla.
 
+**Test de nivel (10 dic 2026, idea de José para la lista de espera de grupos)**
+- `test-nivel-XX.html` (abierta, en `abiertas.py`): 15 preguntas, 3 por nivel A1–C1
+  (elegir, hueco, lectura, escucha), una por pantalla, sin corregir hasta el final y con
+  «No lo sé». Un nivel se tiene con 2 de 3; para tras dos niveles seguidos sin llegar.
+  Al final: nivel orientativo, respuestas y botón a la lista de espera (formulario de
+  grupos; `FORM_NIVEL` en `test-nivel.js` para el enlace con el nivel ya marcado).
+  Preguntas en `test-nivel-datos.js`; las escuchas (Lucía/Javi, `audio/test-<id>.mp3`)
+  las graba el estudio: `audios_web.py --solo-test`. Enlazado desde la portada de
+  Práctica; la bienvenida lo enlaza el hilo de grupos.
+
 **Bienvenida (en la web desde el 24 nov 2026)**
 - **José no se llama «profesor»** (8 dic 2026: «te enseño español»): ni en
   textos, títulos, pie («Clases de español») ni ficha de Google. En inglés e
