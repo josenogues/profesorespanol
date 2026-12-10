@@ -195,8 +195,8 @@ bueno; lo pequeño y claro, hacerlo.
   **vídeo** entera dentro del violeta (los dos botones, del mismo tamaño).
   Desde el 4 dic 2026 (José, para bajar menos): saludo · presentación ·
   «¡Pruébalo gratis!» · «¿Empezamos?» (precios) · el bloc «¿Cómo funciona?»
-  al final. Bajo la tarjeta del grupo, la **lista de espera** (formulario de
-  Google de José; contado en Privacidad).
+  al final. En la tarjeta del grupo, la **lista de espera** («Vengo solo»;
+  formulario de Google de José; contado en Privacidad).
 - La **presentación**, en el ordenador con **fondo fijo**: la frase «Lo mejor
   de una plataforma online, con la conversación de un profesor nativo»
   (alineada a la izquierda, a todo lo ancho) y, al seguir bajando sin que
@@ -270,10 +270,17 @@ bueno; lo pequeño y claro, hacerlo.
   pasos, **sin decir «pagas»** (le sonaba agresivo): reserva con los botones
   de abajo · la primera clase, la de bienvenida · te enseño la web · sigues a
   tu ritmo y, para más clases, vuelve al paso 1, sin permanencia. Debajo,
-  **dos tarjetas iguales**: «Clase individual» (18 € / 15 £, 50 min) y «Clase
-  grupal» (14,50 € / 12 £ por persona, 50 min (José, 9 dic), hasta 4; si no se apunta nadie
-  más, se cancela y se devuelve el dinero), con los precios escritos así,
-  con barra, y cada una con su botón dorado de TidyCal con su nombre. La
+  dos tarjetas. **Desde el 10 dic 2026 el grupo es la opción principal** (José):
+  va primero, más ancha y con borde violeta; la individual (18 € / 15 £, 50 min)
+  a su derecha, con el botón sin relleno. «Clase grupal» (14,50 € / 12 £ por
+  persona): **lunes y miércoles a las 21:30** (hora de España e Italia), 50 min,
+  empieza en cuanto son dos (hasta 4), primer grupo B1; enlace al test de nivel; y
+  **«Dos formas de apuntarte»**: *Vengo solo* → formulario de la lista de espera,
+  **sin pagar** (José: nadie paga sin saber si sale; él avisa por email o WhatsApp)
+  y *Venimos en grupo* → TidyCal directo, cada uno su plaza. Debajo, en pequeño,
+  reservar en € o £ (el grupo no tiene PayPal) y el aviso de 24 h. El formulario
+  lo cambia `/mnt/project-files/negocio/formulario-grupos-dos-vias.gs` (Apps Script,
+  lo ejecuta José). Los precios escritos con barra. La
   primera clase en grupo también abre la web. Se cobra al reservar (TidyCal
   con Stripe); los alumnos con precio antiguo, con un cupón. **Pósit
   amarillo**: «Tu primera clase, a mitad de precio», código NAVIDAD50, **todo
@@ -284,10 +291,9 @@ bueno; lo pequeño y claro, hacerlo.
   `estudio-profesorespanol/src/personajes.tsx`: `bienvenida/lucia.svg` y
   `javi.svg`).
 - **Captación (4 dic 2026, aprobado por José):** el saludo nombra los grupos
-  («solo tú o en un grupo pequeño»; desde el 9 dic 2026, **sin precios en el
+  («en un grupo pequeño o solo tú», grupo primero desde el 10 dic; desde el 9 dic 2026, **sin precios en el
   saludo**: José no quería ver solo el del grupo); cada botón de precio va a su tipo de TidyCal en € y debajo
-  «Pagar en libras (£) · Con PayPal» (PayPal = la portada de TidyCal); el grupo
-  dice «Sale en cuanto sois dos…»; tres reseñas cortas de Preply (Edward,
+  «Pagar en libras (£)» y, en la individual, PayPal (€ y £); tres reseñas cortas de Preply (Edward,
   Violetta, Marco) bajo los precios; redes @hablaconjose: iconos arriba junto a las banderas (solo ordenador; José, 4 dic) y logo + nombre en el pie. Vista previa
   al compartir (Open Graph) en las bienvenidas, «Sobre mí» y falsos amigos, con
   las imágenes de `compartir/` (las de cada idioma las pone
