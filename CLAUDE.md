@@ -274,7 +274,7 @@ bueno; lo pequeño y claro, hacerlo.
   va primero, más ancha y con borde violeta; la individual (18 € / 15 £, 50 min)
   a su derecha, con el botón sin relleno. «Clase grupal» (14,50 € / 12 £ por
   persona): **lunes y miércoles a las 21:30** (hora de España e Italia), 50 min,
-  empieza en cuanto son dos (hasta 4), primer grupo B1; enlace al test de nivel; y
+  empieza en cuanto son dos (hasta 4), de un nivel parecido (sin nivel fijo: José, 10 dic); enlace al test de nivel; y
   **«Dos formas de apuntarte»**: *Vengo solo* → formulario de la lista de espera,
   **sin pagar** (José: nadie paga sin saber si sale; él avisa por email o WhatsApp)
   y *Venimos en grupo* → TidyCal directo, cada uno su plaza. Debajo, en pequeño,
