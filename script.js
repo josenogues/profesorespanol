@@ -1475,7 +1475,7 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
   // entonces se busca en todas. Antes era un solo archivo de 450 KB con las
   // tres pistas. El ?v= de cada uno lo pone herramientas/versiones.py.
   const PARTES = {
-    comun: 'search-index-comun.js?v=709349f50e',
+    comun: 'search-index-comun.js?v=3b303d5912',
     es: 'search-index-es.js?v=260f73aace',
     it: 'search-index-it.js?v=9f100ebccb',
     en: 'search-index-en.js?v=06b7ddae0c'
