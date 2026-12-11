@@ -453,7 +453,12 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 .bv-dos-btn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
 .bv-dos-btn .bv-btn{padding-left:10px;padding-right:10px;white-space:nowrap}
 .bv-plan-pie .bv-otras b{color:var(--text-secondary)}
-.bv-plan{display:flex;flex-direction:column;padding:24px 24px 26px;background:var(--card-bg);border:1px solid var(--border);border-radius:6px}
+.bv-plan{display:flex;flex-direction:column;padding:24px 24px 26px;background:var(--card-bg);border:2px solid var(--border);border-radius:6px;transition:border-color .2s,box-shadow .2s,transform .2s}
+/* José (11 dic): las dos tarjetas iguales; la que tiene el ratón encima (o el foco) se marca y se levanta */
+.bv-plan:hover,.bv-plan:focus-within{border-color:var(--c-clases);box-shadow:0 14px 30px rgba(60,50,140,.16)}
+.bv-plan-ind:hover .bv-btn-espera,.bv-plan-ind:focus-within .bv-btn-espera{background:var(--c-clases);color:#fff}
+[data-theme="dark"] .bv-plan-ind:hover .bv-btn-espera,[data-theme="dark"] .bv-plan-ind:focus-within .bv-btn-espera{color:#1b1a2e}
+@media (prefers-reduced-motion:no-preference){.bv-plan:hover,.bv-plan:focus-within{transform:translateY(-6px)}}
 .bv-plan h3{margin:0 0 4px;font:800 21px/1.25 var(--font-head);color:var(--text)}
 .bv-fin-cta .bv-plan-precio{margin:0 0 14px;max-width:none;font:700 34px/1.1 'Caveat',cursive;color:var(--c-ejer-d);white-space:nowrap}
 [data-theme="dark"] .bv-fin-cta .bv-plan-precio{color:var(--gold)}
@@ -476,7 +481,6 @@ html:not([data-theme="dark"]) .bv-hoja{--c-ejer:#b8760b}
 [data-theme="dark"] .bv-via-btn{color:#1b1a2e}
 .bv-plan-gru .bv-otras{line-height:1.5}
 .bv-plan-gru .bv-otras a{white-space:normal}
-.bv-plan-gru{border:2px solid var(--c-clases)}
 .bv-espera{grid-column:2;text-align:center}
 .bv-espera p{margin:0 0 8px;font-size:15.5px;color:var(--muted)}
 .bv-btn-espera{justify-content:center;width:100%;box-sizing:border-box;padding:11px 18px;font-size:15.5px;background:var(--card-bg);color:var(--c-clases);border:2px solid var(--c-clases)}
