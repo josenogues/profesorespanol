@@ -271,12 +271,16 @@ bueno; lo pequeño y claro, hacerlo.
   de abajo · la primera clase, la de bienvenida · te enseño la web · sigues a
   tu ritmo y, para más clases, vuelve al paso 1, sin permanencia. Debajo,
   dos tarjetas. **Desde el 10 dic 2026 el grupo es la opción principal** (José):
-  va primero, más ancha y con borde violeta; la individual (18 € / 15 £, 50 min)
-  a su derecha, con el botón sin relleno. «Clase grupal» (14,50 € / 12 £ por
+  va primero; la individual (18 € / 15 £, 50 min) a su derecha. **Desde el 11 dic
+  (José): todo el bloque a lo ancho (pasos y pósit en una fila, reseñas de tres en
+  tres) y las dos tarjetas iguales**, sin borde violeta fijo: la que tiene el ratón
+  encima se marca en violeta y se levanta. «Clase grupal» (14,50 € / 12 £ por
   persona): **lunes y miércoles a las 21:30** (hora de España e Italia), 50 min,
   empieza en cuanto son dos (hasta 4), de un nivel parecido (sin nivel fijo: José, 10 dic); enlace al test de nivel; y
-  **«Dos formas de apuntarte»**: *Vengo solo* → formulario de la lista de espera,
-  **sin pagar** (José: nadie paga sin saber si sale; él avisa por email o WhatsApp)
+  dos botones: *Vengo solo* → **primero el test de nivel**, que al final abre el
+  formulario de la lista de espera con el nivel marcado (nunca el test desde dentro
+  del formulario: se perdía lo escrito), **sin pagar** y **solo con email** (José, 11 dic:
+  sin WhatsApp)
   y *Venimos en grupo* → TidyCal directo, cada uno su plaza. Debajo, en pequeño,
   reservar en € o £ (el grupo no tiene PayPal) y el aviso de 24 h. El formulario
   lo cambia `/mnt/project-files/negocio/formulario-grupos-dos-vias.gs` (Apps Script,
