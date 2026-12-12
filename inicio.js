@@ -11,15 +11,28 @@
   if(!saludo) return;
   const prox = document.getElementById('hola-prox');
   const hoyBtn = document.getElementById('hola-hoy');
+  const hoyTxt = document.getElementById('hola-hoy-txt');
+  const hoyTxtNormal = hoyTxt.innerHTML;
+  // «cinco minutos» siempre está (para que práctica y teoría tengan cinco
+  // filas cada una); sin nada visto todavía, va apagado y sin enlace
+  function cincoMinutos(href, L){
+    if(href){
+      hoyBtn.href = href;
+      if(hoyTxt.dataset.luego){ hoyTxt.innerHTML = hoyTxtNormal; delete hoyTxt.dataset.luego; }
+    } else {
+      hoyBtn.removeAttribute('href');
+      if(ficha){ hoyTxt.textContent = (T[L] || T.es).hoyLuego; hoyTxt.dataset.luego = '1'; }
+    }
+  }
   const NOMBRE = 'jn_nombre';
 
   const T = {
     es: { proxima: 'Tu próxima clase:', hoy: 'hoy', manana: 'mañana', dentro: n => 'dentro de ' + n + ' días',
-          primera: 'Tu primera clase saldrá aquí en cuanto José la apunte.' },
+          primera: 'Tu primera clase saldrá aquí en cuanto José la apunte.', hoyLuego: 'Saldrá después de tu primera clase' },
     it: { proxima: 'La tua prossima lezione:', hoy: 'oggi', manana: 'domani', dentro: n => 'tra ' + n + ' giorni',
-          primera: 'La tua prima lezione apparirà qui appena José la segna.' },
+          primera: 'La tua prima lezione apparirà qui appena José la segna.', hoyLuego: 'Apparirà dopo la tua prima lezione' },
     en: { proxima: 'Your next class:', hoy: 'today', manana: 'tomorrow', dentro: n => 'in ' + n + ' days',
-          primera: 'Your first class will show up here as soon as José adds it.' }
+          primera: 'Your first class will show up here as soon as José adds it.', hoyLuego: 'It will show up after your first class' }
   };
 
   // la fecha de hoy en la hora del alumno (no la de Londres): con toISOString,
@@ -77,7 +90,7 @@
     const t = T[L] || T.es;
     oro(entrar, false);
     primeraVez(false);
-    if(!ficha){ prox.hidden = true; hoyBtn.hidden = true; return; }
+    if(!ficha){ prox.hidden = true; cincoMinutos('', L); return; }
     const hoy = hoyLocal();
     const clases = Array.isArray(ficha.clases) ? ficha.clases : [];
     prox.textContent = '';
@@ -91,7 +104,7 @@
       prox.classList.add('sin');
       prox.append(ico, ' ' + t.primera);
       prox.hidden = false;
-      hoyBtn.hidden = true;
+      cincoMinutos('', L);
       primeraVez(true);
       return;
     }
@@ -126,10 +139,9 @@
     // «cinco minutos», solo si ya ha dado alguna clase
     const visto = window.jnVisto ? window.jnVisto(clases, hoy) : [];
     if(visto.length){
-      hoyBtn.href = 'ejercicios-' + L + '.html?hoy=' + visto.join(',');
-      hoyBtn.hidden = false;
+      cincoMinutos('ejercicios-' + L + '.html?hoy=' + visto.join(','), L);
     } else {
-      hoyBtn.hidden = true;
+      cincoMinutos('', L);
     }
   }
 

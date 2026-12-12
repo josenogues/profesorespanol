@@ -101,8 +101,8 @@ with sync_playwright() as p:
                                    ('.prac-fila[data-q="modo=curso"]', "ejercicios-it.html?modo=curso", "la fila «Cursos»"),
                                    ('.prac-fila[data-q="modo=tema"]', "ejercicios-it.html?modo=tema", "la fila «Por tema»"),
                                    ('.prac-fila[data-base="escucha"]', "escucha-it.html", "la fila «Escuchar»"),
-                                   ('.tema-teo[data-base="vocabulario"]', "vocabulario-it.html", "la materia «Vocabulario»"),
-                                   ('.tema-teo[data-base="profesional"]', "profesional-it.html", "«Español profesional»"),
+                                   ('.bloque-teoria .prac-fila[data-base="vocabulario"]', "vocabulario-it.html", "la materia «Vocabulario»"),
+                                   ('.bloque-teoria .prac-fila[data-base="profesional"]', "profesional-it.html", "«Español profesional»"),
                                    (".sobre-tira", "sobre-mi-it.html", "la tira de «Sobre mí» (salta a la suya)")):
         pg.goto(B + "/index.html", wait_until="load")
         pg.wait_for_timeout(500)
@@ -111,8 +111,8 @@ with sync_playwright() as p:
         comprueba(pg.url.endswith(destino), "%s lleva a %s" % (que, destino))
     pg.goto(B + "/index.html", wait_until="load")
     pg.wait_for_timeout(300)
-    comprueba(pg.locator(".tema-teo").count() == 5 and pg.locator(".prac-fila").count() == 4 and pg.locator("#hola-hoy").is_visible() and pg.locator(".sobre-tira img").is_visible(),
-              "están las cinco materias, «cinco minutos» y las cuatro filas de práctica y la foto de José")
+    comprueba(pg.locator(".bloque-teoria .prac-fila").count() == 5 and pg.locator(".bloque-practica .prac-fila").count() == 5 and pg.locator(".sobre-tira img").is_visible(),
+              "están las cinco materias, cinco filas de práctica (con «cinco minutos») y la foto de José")
     aula = pg.locator("#hola-entrar")
     comprueba(aula.get_attribute("href") == "https://meet.google.com/xhh-wujz-ywi" and aula.get_attribute("target") == "_blank",
               "y el botón de entrar en clase abre la sala en otra pestaña")
@@ -124,7 +124,7 @@ with sync_playwright() as p:
     print("\n═══ sin nombre y sin clases ═══")
     c, pg = abre(br, "nueva@x.com", "es")
     comprueba(pg.locator("#hola-saludo").inner_text().strip() == "¡Hola!", "sin nombre en la ficha, saluda a secas")
-    comprueba(not pg.locator("#hola-hoy").is_visible(), "sin clases, no hay «cinco minutos»")
+    comprueba(pg.locator("#hola-hoy").get_attribute("href") is None and "Saldrá después" in pg.locator("#hola-hoy").inner_text(), "sin clases, «cinco minutos» está apagado y sin enlace")
     comprueba(pg.locator("#hola-prox").is_visible() and "Tu primera clase saldrá aquí" in pg.locator("#hola-prox").inner_text(),
               "pero se le dice que su primera clase saldrá ahí")
     res = pg.locator("#hola-reservar")
@@ -133,7 +133,7 @@ with sync_playwright() as p:
     comprueba("hola-btn-oro" in res.get_attribute("class"), "en dorado")
     comprueba(pg.locator("#hola-entrar").is_visible(), "sin quitarle «Entrar a clase», por si la primera es ya")
     comprueba(pg.locator('.hola-btn[data-base="mis-clases"]').is_visible(), "pero «Mis clases» está")
-    comprueba(pg.locator(".prac-fila:visible").count() == 4, "y la práctica, en sus cuatro filas (sin «cinco minutos»)")
+    comprueba(pg.locator(".bloque-practica .prac-fila").count() == 5, "y la práctica sigue con sus cinco filas")
     c.close()
 
     print("\n═══ el día de la clase ═══")

@@ -20,7 +20,7 @@ try{var bvl=localStorage.getItem('jn_track');if(!/^(es|it|en)$/.test(bvl||'')){b
 <link rel="icon" type="image/png" href="icono.png">
 <link rel="apple-touch-icon" href="icono-movil.png">
 <meta name="apple-mobile-web-app-title" content="Habla Español">
-<link rel="stylesheet" href="styles.css?v=5d1bd14c8a">
+<link rel="stylesheet" href="styles.css?v=d8bbdedec0">
 <script>if(localStorage.getItem('jn_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
 </head>
 <body>
@@ -145,29 +145,26 @@ try{var bvl=localStorage.getItem('jn_track');if(!/^(es|it|en)$/.test(bvl||'')){b
 <div class="hola-globos" aria-hidden="true"><span>¿Qué tal?</span><span>¡Vamos!</span><span>Poco a poco</span></div>
 </section>
 
-<section class="inicio-bloque bloque-practica">
+<section class="inicio-dos">
+<div class="inicio-bloque bloque-practica">
 <h2 class="inicio-mano"><span class="i18n" data-es="Practica" data-it="Esercitati" data-en="Practise">Practica</span></h2>
-<div class="practica">
-<a class="practica-hoy" id="hola-hoy" href="#" hidden><span class="practica-hoy-ico"><i class="ti ti-bolt" aria-hidden="true"></i></span><b><span class="i18n" data-es="Cinco minutos de tus clases" data-it="Cinque minuti delle tue lezioni" data-en="Five minutes of your classes">Cinco minutos de tus clases</span></b><span class="practica-hoy-txt"><span class="i18n" data-es="Un repaso rápido de lo que hemos visto juntos. Sin nota y sin prisa." data-it="Un ripasso veloce di quello che abbiamo visto insieme. Senza voto e senza fretta." data-en="A quick review of what we’ve done together. No marks, no rush.">Un repaso rápido de lo que hemos visto juntos. Sin nota y sin prisa.</span></span><span class="practica-hoy-ir"><span class="i18n" data-es="Empezar" data-it="Inizia" data-en="Start">Empezar</span> <i class="ti ti-arrow-right" aria-hidden="true"></i></span></a>
 <div class="practica-lista">
+<a class="prac-fila prac-hoy" id="hola-hoy"><span class="prac-ico"><i class="ti ti-bolt" aria-hidden="true"></i></span><span class="prac-txt"><b><span class="i18n" data-es="Cinco minutos de tus clases" data-it="Cinque minuti delle tue lezioni" data-en="Five minutes of your classes">Cinco minutos de tus clases</span></b><span id="hola-hoy-txt"><span class="i18n" data-es="Un repaso rápido de lo que hemos visto juntos" data-it="Un ripasso veloce di quello che abbiamo visto insieme" data-en="A quick review of what we’ve done together">Un repaso rápido de lo que hemos visto juntos</span></span></span><i class="ti ti-arrow-right prac-ir" aria-hidden="true"></i></a>
 <a class="prac-fila track-link" href="#" data-base="ejercicios" data-q="modo=curso"><span class="prac-ico"><i class="ti ti-route" aria-hidden="true"></i></span><span class="prac-txt"><b><span class="i18n" data-es="Cursos" data-it="Corsi" data-en="Courses">Cursos</span></b><span><span class="i18n" data-es="Paso a paso, siguen donde los dejaste" data-it="Passo passo, riprendono da dove eri rimasto" data-en="Step by step, they pick up where you left off">Paso a paso, siguen donde los dejaste</span></span></span><i class="ti ti-arrow-right prac-ir" aria-hidden="true"></i></a>
 <a class="prac-fila track-link" href="#" data-base="ejercicios" data-q="modo=nivel"><span class="prac-ico"><i class="ti ti-list-check" aria-hidden="true"></i></span><span class="prac-txt"><b><span class="i18n" data-es="Por nivel" data-it="Per livello" data-en="By level">Por nivel</span></b><span><span class="i18n" data-es="Del A1 al C1" data-it="Dall&#39;A1 al C1" data-en="From A1 to C1">Del A1 al C1</span></span></span><i class="ti ti-arrow-right prac-ir" aria-hidden="true"></i></a>
 <a class="prac-fila track-link" href="#" data-base="ejercicios" data-q="modo=tema"><span class="prac-ico"><i class="ti ti-target" aria-hidden="true"></i></span><span class="prac-txt"><b><span class="i18n" data-es="Por tema" data-it="Per argomento" data-en="By topic">Por tema</span></b><span><span class="i18n" data-es="Justo lo que quieres repasar" data-it="Proprio quello che vuoi ripassare" data-en="Just what you want to review">Justo lo que quieres repasar</span></span></span><i class="ti ti-arrow-right prac-ir" aria-hidden="true"></i></a>
 <a class="prac-fila track-link" href="#" data-base="escucha"><span class="prac-ico"><i class="ti ti-headphones" aria-hidden="true"></i></span><span class="prac-txt"><b><span class="i18n" data-es="Escuchar" data-it="Ascolto" data-en="Listening">Escuchar</span></b><span><span class="i18n" data-es="Diálogos con acentos de muchos países, y dictados" data-it="Dialoghi con accenti di tanti paesi, e dettati" data-en="Dialogues with accents from many countries, and dictations">Diálogos con acentos de muchos países, y dictados</span></span></span><i class="ti ti-arrow-right prac-ir" aria-hidden="true"></i></a>
 </div>
 </div>
-</section>
-<section class="inicio-bloque bloque-teoria">
-<div class="teoria-cab">
+<div class="inicio-bloque bloque-teoria">
 <h2 class="inicio-mano"><span class="i18n" data-es="La teoría" data-it="La teoria" data-en="The theory">La teoría</span></h2>
-<p class="inicio-nota"><span class="i18n" data-es="Para cuando se te olvide algo." data-it="Per quando ti dimentichi qualcosa: spiegata in italiano, con gli esempi in spagnolo." data-en="For when you forget something: explained in English, with the examples in Spanish.">Para cuando se te olvide algo.</span></p>
+<div class="practica-lista">
+<a class="prac-fila track-link" href="#" data-base="tiempos-verbales"><span class="prac-ico"><i class="ti ti-microphone" aria-hidden="true"></i></span><span class="prac-txt"><b><span class="i18n" data-es="Verbos" data-it="Verbi" data-en="Verbs">Verbos</span></b><span><span class="i18n" data-es="Tiempos, modos y los que se confunden" data-it="Tempi, modi e quelli che si confondono" data-en="Tenses, moods and the ones that get mixed up">Tiempos, modos y los que se confunden</span></span></span><i class="ti ti-arrow-right prac-ir" aria-hidden="true"></i></a>
+<a class="prac-fila track-link" href="#" data-base="articulos"><span class="prac-ico"><i class="ti ti-book-2" aria-hidden="true"></i></span><span class="prac-txt"><b><span class="i18n" data-es="Gramática" data-it="Grammatica" data-en="Grammar">Gramática</span></b><span><span class="i18n" data-es="Artículos, pronombres, preposiciones…" data-it="Articoli, pronomi, preposizioni…" data-en="Articles, pronouns, prepositions…">Artículos, pronombres, preposiciones…</span></span></span><i class="ti ti-arrow-right prac-ir" aria-hidden="true"></i></a>
+<a class="prac-fila track-link" href="#" data-base="vocabulario"><span class="prac-ico"><i class="ti ti-tags" aria-hidden="true"></i></span><span class="prac-txt"><b><span class="i18n" data-es="Vocabulario" data-it="Vocabolario" data-en="Vocabulary">Vocabulario</span></b><span><span class="i18n" data-es="La casa, la comida, los viajes, la hora…" data-it="La casa, il cibo, i viaggi, l’ora…" data-en="Home, food, travel, the time…">La casa, la comida, los viajes, la hora…</span></span></span><i class="ti ti-arrow-right prac-ir" aria-hidden="true"></i></a>
+<a class="prac-fila track-link" href="#" data-base="expresiones-comunes"><span class="prac-ico"><i class="ti ti-message-circle-2" aria-hidden="true"></i></span><span class="prac-txt"><b><span class="i18n" data-es="Expresiones" data-it="Espressioni" data-en="Expressions">Expresiones</span></b><span><span class="i18n" data-es="Lo que se dice de verdad, y los modismos" data-it="Quello che si dice davvero, e i modi di dire" data-en="What people really say, and idioms">Lo que se dice de verdad, y los modismos</span></span></span><i class="ti ti-arrow-right prac-ir" aria-hidden="true"></i></a>
+<a class="prac-fila track-link" href="#" data-base="profesional"><span class="prac-ico"><i class="ti ti-briefcase" aria-hidden="true"></i></span><span class="prac-txt"><b><span class="i18n" data-es="Español profesional" data-it="Spagnolo al lavoro" data-en="Business Spanish">Español profesional</span></b><span><span class="i18n" data-es="Emails, reuniones, teléfono, entrevistas" data-it="Email, riunioni, telefono, colloqui" data-en="Emails, meetings, phone calls, interviews">Emails, reuniones, teléfono, entrevistas</span></span></span><i class="ti ti-arrow-right prac-ir" aria-hidden="true"></i></a>
 </div>
-<div class="teoria-temas">
-<a class="tema-teo track-link" href="#" data-base="tiempos-verbales"><i class="ti ti-microphone" aria-hidden="true"></i><span class="tema-teo-txt"><b><span class="i18n" data-es="Verbos" data-it="Verbi" data-en="Verbs">Verbos</span></b><span><span class="i18n" data-es="Tiempos, modos y los que se confunden" data-it="Tempi, modi e quelli che si confondono" data-en="Tenses, moods and the ones that get mixed up">Tiempos, modos y los que se confunden</span></span></span></a>
-<a class="tema-teo track-link" href="#" data-base="articulos"><i class="ti ti-book-2" aria-hidden="true"></i><span class="tema-teo-txt"><b><span class="i18n" data-es="Gramática" data-it="Grammatica" data-en="Grammar">Gramática</span></b><span><span class="i18n" data-es="Artículos, pronombres, preposiciones…" data-it="Articoli, pronomi, preposizioni…" data-en="Articles, pronouns, prepositions…">Artículos, pronombres, preposiciones…</span></span></span></a>
-<a class="tema-teo track-link" href="#" data-base="vocabulario"><i class="ti ti-tags" aria-hidden="true"></i><span class="tema-teo-txt"><b><span class="i18n" data-es="Vocabulario" data-it="Vocabolario" data-en="Vocabulary">Vocabulario</span></b><span><span class="i18n" data-es="La casa, la comida, los viajes, la hora…" data-it="La casa, il cibo, i viaggi, l’ora…" data-en="Home, food, travel, the time…">La casa, la comida, los viajes, la hora…</span></span></span></a>
-<a class="tema-teo track-link" href="#" data-base="expresiones-comunes"><i class="ti ti-message-circle-2" aria-hidden="true"></i><span class="tema-teo-txt"><b><span class="i18n" data-es="Expresiones" data-it="Espressioni" data-en="Expressions">Expresiones</span></b><span><span class="i18n" data-es="Lo que se dice de verdad, y los modismos" data-it="Quello che si dice davvero, e i modi di dire" data-en="What people really say, and idioms">Lo que se dice de verdad, y los modismos</span></span></span></a>
-<a class="tema-teo track-link" href="#" data-base="profesional"><i class="ti ti-briefcase" aria-hidden="true"></i><span class="tema-teo-txt"><b><span class="i18n" data-es="Español profesional" data-it="Spagnolo al lavoro" data-en="Business Spanish">Español profesional</span></b><span><span class="i18n" data-es="Emails, reuniones, teléfono, entrevistas" data-it="Email, riunioni, telefono, colloqui" data-en="Emails, meetings, phone calls, interviews">Emails, reuniones, teléfono, entrevistas</span></span></span></a>
 </div>
 </section>
 <a class="sobre-tira" href="sobre-mi.html">
@@ -182,7 +179,7 @@ try{var bvl=localStorage.getItem('jn_track');if(!/^(es|it|en)$/.test(bvl||'')){b
 <script type="module" src="firebase-sync.js?v=128e14dd30"></script>
 <script src="clases.js?v=aa2cce3e68"></script>
 <script src="temas.js?v=29497494e8"></script>
-<script src="script.js?v=2083eecf16"></script>
-<script src="inicio.js?v=77508c4e2d"></script>
+<script src="script.js?v=4e2f2da737"></script>
+<script src="inicio.js?v=498e0efd09"></script>
 </body>
 </html>
