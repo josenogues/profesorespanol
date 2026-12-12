@@ -11,18 +11,16 @@
   if(!saludo) return;
   const prox = document.getElementById('hola-prox');
   const hoyBtn = document.getElementById('hola-hoy');
-  const botones = hoyBtn.parentNode;
   const NOMBRE = 'jn_nombre';
 
   const T = {
     es: { proxima: 'Tu próxima clase:', hoy: 'hoy', manana: 'mañana', dentro: n => 'dentro de ' + n + ' días',
-          primera: 'Tu primera clase saldrá aquí en cuanto José la apunte.', reservar: 'Reservar clase' },
+          primera: 'Tu primera clase saldrá aquí en cuanto José la apunte.' },
     it: { proxima: 'La tua prossima lezione:', hoy: 'oggi', manana: 'domani', dentro: n => 'tra ' + n + ' giorni',
-          primera: 'La tua prima lezione apparirà qui appena José la segna.', reservar: 'Prenota lezione' },
+          primera: 'La tua prima lezione apparirà qui appena José la segna.' },
     en: { proxima: 'Your next class:', hoy: 'today', manana: 'tomorrow', dentro: n => 'in ' + n + ' days',
-          primera: 'Your first class will show up here as soon as José adds it.', reservar: 'Book a class' }
+          primera: 'Your first class will show up here as soon as José adds it.' }
   };
-  const RESERVAR = 'https://tidycal.com/hablaconjose';
 
   // la fecha de hoy en la hora del alumno (no la de Londres): con toISOString,
   // en América la clase de hoy desaparecía por la tarde
@@ -57,29 +55,28 @@
     return d.toLocaleDateString({ es: 'es-ES', it: 'it-IT', en: 'en-GB' }[L], { weekday: 'long', day: 'numeric', month: 'long' });
   }
 
-  // el botón de reservar, solo para quien aún no tiene clases: sale en el
-  // sitio de «cinco minutos», que a esa persona todavía no le toca
-  let reservar = null;
-  function botonReservar(L){
-    if(!reservar){
-      reservar = document.createElement('a');
-      reservar.className = 'hola-btn hola-btn-oro';
-      reservar.id = 'hola-reservar';
-      reservar.href = RESERVAR;
-      reservar.target = '_blank';
-      reservar.rel = 'noopener noreferrer';
-      botones.insertBefore(reservar, botones.firstChild);
-    }
-    reservar.innerHTML = '<i class="ti ti-calendar" aria-hidden="true"></i> ';
-    reservar.append((T[L] || T.es).reservar);
-    reservar.hidden = false;
+  // los botones del morado: «Entrar a clase» va en dorado el día de la clase;
+  // «Reservar» dice «Reservar clase» (y en dorado) a quien aún no tiene ninguna
+  const entrar = document.getElementById('hola-entrar');
+  const reservar = document.getElementById('hola-reservar');
+  const resOtra = document.getElementById('hola-res-otra');
+  const resPrimera = document.getElementById('hola-res-primera');
+  function oro(btn, si){
+    btn.classList.toggle('hola-btn-oro', si);
+    btn.classList.toggle('hola-btn-linea', !si);
+  }
+  function primeraVez(si){
+    resOtra.hidden = si;
+    resPrimera.hidden = !si;
+    oro(reservar, si);
   }
 
   let ficha = null;
   function pinta(){
     const L = pista();
     const t = T[L] || T.es;
-    if(reservar) reservar.hidden = true;
+    oro(entrar, false);
+    primeraVez(false);
     if(!ficha){ prox.hidden = true; hoyBtn.hidden = true; return; }
     const hoy = hoyLocal();
     const clases = Array.isArray(ficha.clases) ? ficha.clases : [];
@@ -95,7 +92,7 @@
       prox.append(ico, ' ' + t.primera);
       prox.hidden = false;
       hoyBtn.hidden = true;
-      botonReservar(L);
+      primeraVez(true);
       return;
     }
 
@@ -121,6 +118,7 @@
       a.append(b, ' ' + (rel ? rel + ', ' : '') + fechaLarga(futura.fecha, L) + (titulo ? ' · ' + titulo : ''));
       prox.append(ico, ' ', a);
       prox.hidden = false;
+      oro(entrar, futura.fecha === hoy);
     } else {
       prox.hidden = true;
     }

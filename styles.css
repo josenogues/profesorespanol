@@ -2099,3 +2099,18 @@ body.menu-fijo #panel-ejer .panel-fijar{background:var(--c-ejer-t);color:var(--c
 .ex-test-nivel a{color:var(--c-ejer-d);text-decoration:none}
 .ex-test-nivel a:hover{text-decoration:underline}
 [data-theme="dark"] .ex-test-nivel a{color:var(--c-ejer)}
+/* La práctica, en tejas doradas como la teoría. «Cinco minutos» solo sale a
+   quien ya ha dado clases: sin ella son cuatro y la fila se reparte entre cuatro. */
+@media(min-width:1000px){
+  .tejas-ejer:has(#hola-hoy[hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.teja[hidden]{display:none}
+/* «Cinco minutos» es lo de cada día: su teja, con un fondo dorado suave. */
+#hola-hoy{background:var(--badge-gold-bg);border-color:#e8c96a}
+[data-theme="dark"] #hola-hoy{background:#332a12;border-color:#6b5a26}
+/* En el móvil los tres botones van uno debajo de otro (en dos columnas
+   «Reservar otra clase» no cabía); los dos de línea, algo más bajos. */
+@media(max-width:820px){
+  .hola-botones{gap:10px}
+  .hola-botones .hola-btn-linea{padding:9px 18px}
+}
