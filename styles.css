@@ -2123,8 +2123,10 @@ body.menu-fijo #panel-ejer .panel-fijar{background:var(--c-ejer-t);color:var(--c
 .prac-txt b{display:block;font-family:var(--font-head);font-weight:800;font-size:17px;color:var(--text)}
 .prac-txt > span{display:block;font-size:14px;color:var(--text-secondary);margin-top:1px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prac-ir{flex:none;color:var(--c);font-size:20px;transition:transform .15s}
-.prac-fila[href]:hover .prac-ir{transform:translateX(3px)}
+/* la flecha solo al pasar el ratón (diez flechas iguales hacían la lista monótona) */
+.prac-ir{flex:none;color:var(--c);font-size:20px;opacity:0;transition:opacity .15s,transform .15s}
+.prac-fila[href]:hover .prac-ir,.prac-fila[href]:focus-visible .prac-ir{opacity:1;transform:translateX(3px)}
+@media(hover:none){.prac-ir{opacity:1}}
 /* «Cinco minutos» destaca solo por su icono, dorado lleno. Antes de la
    primera clase sigue ahí (si no, quedaban cuatro filas contra cinco),
    apagado y sin enlace. */
