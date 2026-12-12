@@ -433,6 +433,10 @@ revisiones automáticas.
 - El email de José y los de los alumnos son privados: no mandarlos a ningún
   servicio de fuera. Si hace falta el de José, leerlo de `const PROFESOR` en
   `script.js`.
+- **Nada se pide a otros dominios al abrir una página** (12 dic 2026, RGPD/Garante): Firebase se
+  sirve desde la propia web (`firebase/10.14.1/`, copia del paquete npm con la importación de
+  `firebase-app.js` cambiada a relativa); sin `preconnect` a Google. Para cambiar de versión, carpeta
+  nueva. `revisar.py` avisa si se cuela un recurso de fuera. La privacidad nombra TidyCal, Stripe y PayPal.
 - Firebase de producción: **no se puede escribir desde aquí** (403 a
   propósito). Las reglas (`firestore.rules`) las publica José a mano en la
   consola de Firebase.

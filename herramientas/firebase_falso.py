@@ -136,7 +136,7 @@ def monta(ctx, db, reglas=False, profesor=None):
                 return route.fulfill(status=200, content_type="text/javascript", body=cuerpo)
         route.abort()
 
-    ctx.route("**gstatic.com/firebasejs/**", r)
+    ctx.route("**/firebase/10.14.1/**", r)
     for pat in ("**googleapis.com/**", "**jsdelivr.net/**", "**google.com/**"):
         ctx.route(pat, lambda x: x.abort())
 

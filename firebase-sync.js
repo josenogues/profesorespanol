@@ -14,12 +14,12 @@
 // las páginas: con la misma dirección el navegador lo trata como UN módulo.
 // Sin el ?v= eran dos direcciones distintas, y lo bajaba y lo ejecutaba dos
 // veces en cada página. La huella la pone herramientas/versiones.py.
-import { app } from "./firebase-init.js?v=2c6879e2ff";
+import { app } from "./firebase-init.js?v=d6510d606d";
 import { getAuth, onAuthStateChanged, sendSignInLinkToEmail,
          isSignInWithEmailLink, signInWithEmailLink, signOut }
-  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  from "./firebase/10.14.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, deleteField, serverTimestamp }
-  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  from "./firebase/10.14.1/firebase-firestore.js";
 
 function withTimeout(promise, ms, label){
   return Promise.race([

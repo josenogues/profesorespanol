@@ -9,8 +9,8 @@
 // signInAnonymously, y ahora eso tiraría abajo la sesión con la que el
 // profesor acaba de entrar y dejaría al panel sin permisos.
 
-import { app } from "./firebase-init.js?v=2c6879e2ff";
-import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { app } from "./firebase-init.js?v=d6510d606d";
+import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc } from "./firebase/10.14.1/firebase-firestore.js";
 
 function esc(s){
   return String(s == null ? '' : s).replace(/[&"<>]/g, c => ({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));

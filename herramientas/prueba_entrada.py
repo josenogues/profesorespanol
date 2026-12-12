@@ -182,7 +182,7 @@ with sync_playwright() as p:
     entra(pg, "anna@x.com")
     c2 = br.new_context(viewport={"width": 1200, "height": 900})
     monta(c2, json.loads(json.dumps(DB)), reglas=True, profesor=PROF)
-    c2.route("**gstatic.com/firebasejs/**", lambda x: x.abort())
+    c2.route("**/firebase/10.14.1/**", lambda x: x.abort())
     c2.add_init_script("localStorage.setItem('jn_access_granted','true');"
                        "localStorage.setItem('jn_student_email','anna@x.com');")
     pg2 = c2.new_page()
@@ -196,7 +196,7 @@ with sync_playwright() as p:
     # ── 7. sin Firebase y de nuevas: no se le deja pasar ──
     c = br.new_context(viewport={"width": 1200, "height": 900})
     monta(c, json.loads(json.dumps(DB)), reglas=True, profesor=PROF)
-    c.route("**gstatic.com/firebasejs/**", lambda x: x.abort())
+    c.route("**/firebase/10.14.1/**", lambda x: x.abort())
     pg = c.new_page()
     pg.goto(B + PAG, wait_until="domcontentloaded")
     pg.wait_for_timeout(12000)

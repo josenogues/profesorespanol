@@ -233,7 +233,7 @@ for problema in _iconos.comprueba():
 # estilos o un script de otro servidor, cada página espera por él antes de
 # pintarse, y además le cuenta a ese servidor quién la está abriendo. Firebase
 # es la excepción: sin él no hay acceso ni progreso.
-PERMITIDOS = ("https://www.gstatic.com/firebasejs/",)
+PERMITIDOS = ()  # Firebase también se sirve desde aquí (firebase/), desde el 12 dic 2026
 for pag, s in CUERPO.items():
     for m in re.finditer(r'<(?:link|script)\b[^>]*?(?:href|src)="(https?://[^"]+)"[^>]*>', s):
         etiqueta, url = m.group(0), m.group(1)

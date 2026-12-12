@@ -8,7 +8,7 @@
 // quitarla evita el banner, no deja nada que consentir y permite decir en la
 // política de privacidad, sin letra pequeña, que esta web no te rastrea.
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { initializeApp } from "./firebase/10.14.1/firebase-app.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBQQen7Hh0sgJZXm5xLepQiRT6fcNI3O7g",
