@@ -2109,12 +2109,7 @@ body.menu-fijo #panel-ejer .panel-fijar{background:var(--c-ejer-t);color:var(--c
 .hola-btn-linea:hover{background:#eef0f6;border-color:#eef0f6}
 .hola-btn-linea:focus-visible{outline-color:var(--gold)}
 .inicio-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:36px;align-items:start}
-.inicio-mano{font-family:'Caveat',cursive;font-weight:700;font-size:36px;line-height:1;margin:0 0 12px;color:var(--c);
-  display:flex;align-items:flex-end;gap:10px;min-height:60px}
-/* Lucía y Javi asoman sobre su columna, mirando al centro: Lucía a la
-   izquierda y Javi a la derecha, como en los vídeos. */
-.inicio-pj{flex:none;width:62px;height:auto;margin-bottom:-14px;position:relative;z-index:1}
-.bloque-practica .inicio-pj{margin-left:auto}
+.inicio-mano{font-family:'Caveat',cursive;font-weight:700;font-size:36px;line-height:1;margin:0 0 12px;color:var(--c)}
 .bloque-practica{--c:var(--c-ejer-d);--ci:var(--c-ejer);--ct:var(--c-ejer-t)}
 .bloque-teoria{--c:var(--c-teoria-d);--ci:var(--c-teoria);--ct:var(--c-teoria-t)}
 .practica-lista{border-top:1px solid var(--raya);margin:0 -12px}
@@ -2141,12 +2136,13 @@ body.menu-fijo #panel-ejer .panel-fijar{background:var(--c-ejer-t);color:var(--c
 .prac-hoy:not([href]) .prac-ir{visibility:hidden}
 /* Las dos columnas son las dos hojas de un cuaderno abierto, con la
    espiral en el centro (la misma idea que el cuaderno de los vídeos y el
-   bloc de la bienvenida): la práctica a la izquierda, con Lucía, y la
-   teoría a la derecha, con Javi. Las filas van sobre las rayas de la hoja. */
+   bloc de la bienvenida): la práctica a la izquierda y la teoría a la
+   derecha, con aire a los dos lados de la espiral (José: la teoría quedaba
+   pegada). Sin Lucía ni Javi: José los quitó. Las filas, sobre las rayas. */
 .cuaderno-abierto{--raya:#dfe5f1;position:relative;gap:0;align-items:stretch;background:var(--card-bg);border-radius:6px;
   box-shadow:0 12px 30px rgba(35,44,79,.13),0 2px 6px rgba(35,44,79,.07)}
-.cuaderno-abierto .inicio-bloque{padding:22px 40px 30px 34px}
-.cuaderno-abierto .bloque-teoria{padding:22px 34px 30px 40px}
+.cuaderno-abierto .inicio-bloque{padding:24px 62px 30px 36px}
+.cuaderno-abierto .bloque-teoria{padding:24px 36px 30px 62px}
 /* la curva de la hoja hacia la espiral */
 .cuaderno-abierto .bloque-practica{background:linear-gradient(to left,rgba(35,44,79,.07),rgba(35,44,79,0) 46px);border-radius:6px 0 0 6px}
 .cuaderno-abierto .bloque-teoria{background:linear-gradient(to right,rgba(35,44,79,.07),rgba(35,44,79,0) 46px);border-radius:0 6px 6px 0}

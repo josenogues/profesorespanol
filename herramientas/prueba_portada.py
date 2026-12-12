@@ -111,8 +111,8 @@ with sync_playwright() as p:
         comprueba(pg.url.endswith(destino), "%s lleva a %s" % (que, destino))
     pg.goto(B + "/index.html", wait_until="load")
     pg.wait_for_timeout(300)
-    comprueba(pg.locator(".bloque-teoria .prac-fila").count() == 5 and pg.locator(".bloque-practica .prac-fila").count() == 5 and pg.locator(".inicio-pj").count() == 2,
-              "están las cinco materias, cinco filas de práctica (con «cinco minutos») y Lucía y Javi")
+    comprueba(pg.locator(".bloque-teoria .prac-fila").count() == 5 and pg.locator(".bloque-practica .prac-fila").count() == 5,
+              "están las cinco materias y las cinco filas de práctica (con «cinco minutos»)")
     aula = pg.locator("#hola-entrar")
     comprueba(aula.get_attribute("href") == "https://meet.google.com/xhh-wujz-ywi" and aula.get_attribute("target") == "_blank",
               "y el botón de entrar en clase abre la sala en otra pestaña")
