@@ -2109,7 +2109,12 @@ body.menu-fijo #panel-ejer .panel-fijar{background:var(--c-ejer-t);color:var(--c
 .hola-btn-linea:hover{background:#eef0f6;border-color:#eef0f6}
 .hola-btn-linea:focus-visible{outline-color:var(--gold)}
 .inicio-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:36px;align-items:start}
-.inicio-mano{font-family:'Caveat',cursive;font-weight:700;font-size:36px;line-height:1;margin:0 0 12px;color:var(--c)}
+.inicio-mano{font-family:'Caveat',cursive;font-weight:700;font-size:36px;line-height:1;margin:0 0 12px;color:var(--c);
+  display:flex;align-items:flex-end;gap:10px;min-height:60px}
+/* Lucía y Javi asoman sobre su columna, mirando al centro: Lucía a la
+   izquierda y Javi a la derecha, como en los vídeos. */
+.inicio-pj{flex:none;width:62px;height:auto;margin-bottom:-14px;position:relative;z-index:1}
+.bloque-practica .inicio-pj{margin-left:auto}
 .bloque-practica{--c:var(--c-ejer-d);--ci:var(--c-ejer);--ct:var(--c-ejer-t)}
 .bloque-teoria{--c:var(--c-teoria-d);--ci:var(--c-teoria);--ct:var(--c-teoria-t)}
 .practica-lista{background:var(--card-bg);border:1px solid var(--border);border-radius:6px;overflow:hidden}
