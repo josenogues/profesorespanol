@@ -2099,18 +2099,69 @@ body.menu-fijo #panel-ejer .panel-fijar{background:var(--c-ejer-t);color:var(--c
 .ex-test-nivel a{color:var(--c-ejer-d);text-decoration:none}
 .ex-test-nivel a:hover{text-decoration:underline}
 [data-theme="dark"] .ex-test-nivel a{color:var(--c-ejer)}
-/* La práctica, en tejas doradas como la teoría. «Cinco minutos» solo sale a
-   quien ya ha dado clases: sin ella son cuatro y la fila se reparte entre cuatro. */
-@media(min-width:1000px){
-  .tejas-ejer:has(#hola-hoy[hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-.teja[hidden]{display:none}
-/* «Cinco minutos» es lo de cada día: su teja, con un fondo dorado suave. */
-#hola-hoy{background:var(--badge-gold-bg);border-color:#e8c96a}
-[data-theme="dark"] #hola-hoy{background:#332a12;border-color:#6b5a26}
-/* En el móvil los tres botones van uno debajo de otro (en dos columnas
-   «Reservar otra clase» no cabía); los dos de línea, algo más bajos. */
+/* ── Portada: práctica y teoría (12 dic 2026) ──
+   José: diez tarjetas en una cuadrícula de 2×5 eran «secas y esquemáticas».
+   Cada sección tiene ahora su forma: la práctica, «Cinco minutos» grande y
+   dorado (lo de cada día) junto a una agenda de filas; la teoría, una banda
+   rosa con sus materias. Títulos a mano, en el color de la sección. */
+.hola-btn-linea{background:#fff;color:var(--primary);border:2px solid #fff}
+.hola-btn-linea:hover{background:#eef0f6;border-color:#eef0f6}
+.hola-btn-linea:focus-visible{outline-color:var(--gold)}
+.inicio-bloque{margin-bottom:40px}
+.inicio-mano{font-family:'Caveat',cursive;font-weight:700;font-size:42px;line-height:1;margin:0 0 14px;color:var(--c)}
+.bloque-practica{--c:var(--c-ejer-d)}
+.bloque-teoria{--c:var(--c-teoria-d)}
+.practica{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:stretch}
+.practica:has(#hola-hoy[hidden]){grid-template-columns:1fr}
+.practica-hoy{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  padding:28px 28px 26px;border-radius:6px;text-decoration:none;color:#232220;
+  background:linear-gradient(140deg,#ffc94f 0%,#f2ab27 55%,#e39a12 100%);box-shadow:0 8px 20px rgba(227,154,18,.28);
+  transition:transform .15s,box-shadow .15s}
+.practica-hoy[hidden]{display:none}
+.practica-hoy::after{content:"";position:absolute;right:-30px;bottom:-40px;width:190px;height:190px;border-radius:50%;
+  background:rgba(255,255,255,.18)}
+.practica-hoy:hover,.practica-hoy:focus-visible{transform:translateY(-2px);box-shadow:0 12px 26px rgba(227,154,18,.36)}
+.practica-hoy-ico{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;
+  background:#fff;color:#e39a12;font-size:28px;margin-bottom:6px;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+.practica-hoy b{font-family:var(--font-head);font-weight:900;font-size:25px;line-height:1.15}
+.practica-hoy-txt{font-size:16px;line-height:1.5;max-width:32ch}
+.practica-hoy-ir{margin-top:auto;position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;
+  background:var(--primary);color:#fff;border-radius:999px;padding:10px 20px;font-family:var(--font-head);font-weight:700;font-size:15.5px}
+.practica-hoy b,.practica-hoy-txt{position:relative;z-index:1}
+.practica-hoy-txt + .practica-hoy-ir{margin-top:14px}
+.practica-lista{background:var(--card-bg);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.prac-fila{display:flex;align-items:center;gap:16px;padding:16px 20px;text-decoration:none;transition:background .12s}
+.prac-fila + .prac-fila{border-top:1px solid var(--border)}
+.prac-fila:hover,.prac-fila:focus-visible{background:var(--c-ejer-t)}
+.prac-ico{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:6px;
+  background:var(--c-ejer-t);color:var(--c-ejer-d);font-size:22px}
+.prac-fila:hover .prac-ico{background:var(--c-ejer);color:#fff}
+.prac-txt{flex:1;min-width:0}
+.prac-txt b{display:block;font-family:var(--font-head);font-weight:800;font-size:17.5px;color:var(--text)}
+.prac-txt > span{display:block;font-size:14.5px;color:var(--text-secondary);margin-top:1px}
+.prac-ir{flex:none;color:var(--c-ejer-d);font-size:20px;transition:transform .15s}
+.prac-fila:hover .prac-ir{transform:translateX(3px)}
+.bloque-teoria{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px 28px;align-items:center;
+  background:var(--c-teoria-t);border-radius:6px;padding:28px 30px}
+.bloque-teoria .inicio-mano{margin:0}
+.inicio-nota{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:var(--text-secondary)}
+.teoria-temas{display:flex;flex-wrap:wrap;gap:10px}
+.tema-teo{flex:1 1 200px;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:6px;text-decoration:none;
+  background:var(--card-bg);box-shadow:0 2px 6px rgba(168,50,109,.1);transition:transform .15s,box-shadow .15s}
+.tema-teo:hover,.tema-teo:focus-visible{transform:translateY(-2px);box-shadow:0 6px 14px rgba(168,50,109,.18)}
+.tema-teo > i{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
+  background:var(--c-teoria);color:#fff;font-size:20px}
+.tema-teo-txt{min-width:0}
+.tema-teo-txt b{display:block;font-family:var(--font-head);font-weight:800;font-size:16.5px;color:var(--text);line-height:1.25}
+.tema-teo-txt > span{display:block;font-size:13.5px;color:var(--text-secondary);line-height:1.35;margin-top:1px}
+.tema-teo-txt span span{display:inline}
 @media(max-width:820px){
-  .hola-botones{gap:10px}
-  .hola-botones .hola-btn-linea{padding:9px 18px}
+  .practica,.bloque-teoria{grid-template-columns:1fr}
+  .bloque-teoria{padding:22px 18px}
+  .practica-hoy{padding:22px}
+  .prac-fila{padding:14px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .practica-hoy,.prac-fila,.prac-ir,.tema-teo{transition:none}
+  .practica-hoy:hover,.tema-teo:hover{transform:none}
 }

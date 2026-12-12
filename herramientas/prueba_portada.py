@@ -6,8 +6,8 @@
   · saluda con el nombre de pila de la ficha, y a secas si no hay ficha;
   · enseña la próxima clase, en el idioma del alumno;
   · «cinco minutos» sale solo si ya ha dado alguna clase, y lleva a lo visto;
-  · los botones del morado (entrar a clase, Mis clases, reservar), las tejas de
-    práctica y de teoría y «Sobre mí» llevan a su sitio;
+  · los botones del morado (entrar a clase, Mis clases, reservar), las filas de
+    práctica, las materias de teoría y «Sobre mí» llevan a su sitio;
   · el día de la clase, «Entrar a clase» va en dorado;
   · en el móvil no se sale nada por los lados.
 """
@@ -98,11 +98,11 @@ with sync_playwright() as p:
     comprueba("ejercicios-en.html" in pg.url and pg.locator("#ex-uno-label").inner_text().strip() == "1 / 6",
               "«cinco minutos» abre la tanda")
     for selector, destino, que in (('.hola-btn[data-base="mis-clases"]', "mis-clases-it.html", "el botón «Mis clases»"),
-                                   ('.teja[data-q="modo=curso"]', "ejercicios-it.html?modo=curso", "la teja «Cursos»"),
-                                   ('.teja[data-q="modo=tema"]', "ejercicios-it.html?modo=tema", "la teja «Por tema»"),
-                                   ('.teja[data-base="escucha"]', "escucha-it.html", "la teja «Escuchar»"),
-                                   ('.teja[data-base="vocabulario"]', "vocabulario-it.html", "la materia «Vocabulario»"),
-                                   ('.teja[data-base="profesional"]', "profesional-it.html", "«Español profesional»"),
+                                   ('.prac-fila[data-q="modo=curso"]', "ejercicios-it.html?modo=curso", "la fila «Cursos»"),
+                                   ('.prac-fila[data-q="modo=tema"]', "ejercicios-it.html?modo=tema", "la fila «Por tema»"),
+                                   ('.prac-fila[data-base="escucha"]', "escucha-it.html", "la fila «Escuchar»"),
+                                   ('.tema-teo[data-base="vocabulario"]', "vocabulario-it.html", "la materia «Vocabulario»"),
+                                   ('.tema-teo[data-base="profesional"]', "profesional-it.html", "«Español profesional»"),
                                    (".sobre-tira", "sobre-mi-it.html", "la tira de «Sobre mí» (salta a la suya)")):
         pg.goto(B + "/index.html", wait_until="load")
         pg.wait_for_timeout(500)
@@ -111,8 +111,8 @@ with sync_playwright() as p:
         comprueba(pg.url.endswith(destino), "%s lleva a %s" % (que, destino))
     pg.goto(B + "/index.html", wait_until="load")
     pg.wait_for_timeout(300)
-    comprueba(pg.locator(".tejas:not(.tejas-ejer) .teja").count() == 5 and pg.locator(".tejas-ejer .teja:visible").count() == 5 and pg.locator(".sobre-tira img").is_visible(),
-              "están las cinco materias, las cinco tejas de práctica y la foto de José")
+    comprueba(pg.locator(".tema-teo").count() == 5 and pg.locator(".prac-fila").count() == 4 and pg.locator("#hola-hoy").is_visible() and pg.locator(".sobre-tira img").is_visible(),
+              "están las cinco materias, «cinco minutos» y las cuatro filas de práctica y la foto de José")
     aula = pg.locator("#hola-entrar")
     comprueba(aula.get_attribute("href") == "https://meet.google.com/xhh-wujz-ywi" and aula.get_attribute("target") == "_blank",
               "y el botón de entrar en clase abre la sala en otra pestaña")
@@ -133,7 +133,7 @@ with sync_playwright() as p:
     comprueba("hola-btn-oro" in res.get_attribute("class"), "en dorado")
     comprueba(pg.locator("#hola-entrar").is_visible(), "sin quitarle «Entrar a clase», por si la primera es ya")
     comprueba(pg.locator('.hola-btn[data-base="mis-clases"]').is_visible(), "pero «Mis clases» está")
-    comprueba(pg.locator(".tejas-ejer .teja:visible").count() == 4, "y la práctica, en cuatro tejas (sin «cinco minutos»)")
+    comprueba(pg.locator(".prac-fila:visible").count() == 4, "y la práctica, en sus cuatro filas (sin «cinco minutos»)")
     c.close()
 
     print("\n═══ el día de la clase ═══")
