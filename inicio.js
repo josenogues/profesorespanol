@@ -15,10 +15,13 @@
   const hoyTxtNormal = hoyTxt.innerHTML;
   // «cinco minutos» siempre está (para que práctica y teoría tengan cinco
   // filas cada una); sin nada visto todavía, va apagado y sin enlace
-  function cincoMinutos(href, L){
+  function cincoMinutos(href, L, nombres){
     if(href){
       hoyBtn.href = href;
-      if(hoyTxt.dataset.luego){ hoyTxt.innerHTML = hoyTxtNormal; delete hoyTxt.dataset.luego; }
+      if(nombres && nombres.length){
+        hoyTxt.textContent = (T[L] || T.es).repasa + ': ' + nombres.join(', ');
+        hoyTxt.dataset.luego = '1';
+      } else if(hoyTxt.dataset.luego){ hoyTxt.innerHTML = hoyTxtNormal; delete hoyTxt.dataset.luego; }
     } else {
       hoyBtn.removeAttribute('href');
       if(ficha){ hoyTxt.textContent = (T[L] || T.es).hoyLuego; hoyTxt.dataset.luego = '1'; }
@@ -28,11 +31,11 @@
 
   const T = {
     es: { proxima: 'Tu próxima clase:', hoy: 'hoy', manana: 'mañana', dentro: n => 'dentro de ' + n + ' días',
-          primera: 'Tu primera clase saldrá aquí en cuanto José la apunte.', hoyLuego: 'Saldrá después de tu primera clase' },
+          primera: 'Tu primera clase saldrá aquí en cuanto José la apunte.', hoyLuego: 'Saldrá después de tu primera clase', repasa: 'Repasa' },
     it: { proxima: 'La tua prossima lezione:', hoy: 'oggi', manana: 'domani', dentro: n => 'tra ' + n + ' giorni',
-          primera: 'La tua prima lezione apparirà qui appena José la segna.', hoyLuego: 'Apparirà dopo la tua prima lezione' },
+          primera: 'La tua prima lezione apparirà qui appena José la segna.', hoyLuego: 'Apparirà dopo la tua prima lezione', repasa: 'Ripassa' },
     en: { proxima: 'Your next class:', hoy: 'today', manana: 'tomorrow', dentro: n => 'in ' + n + ' days',
-          primera: 'Your first class will show up here as soon as José adds it.', hoyLuego: 'It will show up after your first class' }
+          primera: 'Your first class will show up here as soon as José adds it.', hoyLuego: 'It will show up after your first class', repasa: 'Review' }
   };
 
   // la fecha de hoy en la hora del alumno (no la de Londres): con toISOString,
@@ -139,7 +142,16 @@
     // «cinco minutos», solo si ya ha dado alguna clase
     const visto = window.jnVisto ? window.jnVisto(clases, hoy) : [];
     if(visto.length){
-      cincoMinutos('ejercicios-' + L + '.html?hoy=' + visto.join(','), L);
+      // lo que va a salir: lo último que hemos visto, con su nombre
+      const nombres = visto.slice(0, 2).map(function(id){
+        if(id.indexOf('t:') === 0){
+          const t = window.jnTemaPorId && window.jnTemaPorId(id.slice(2));
+          return t && t.nombre ? (t.nombre[L] || t.nombre.es) : '';
+        }
+        const c = window.jnClasePorId(id);
+        return c && c.titulo ? (c.titulo[L] || c.titulo.es) : '';
+      }).filter(Boolean);
+      cincoMinutos('ejercicios-' + L + '.html?hoy=' + visto.join(','), L, nombres);
     } else {
       cincoMinutos('', L);
     }

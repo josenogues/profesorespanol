@@ -2117,9 +2117,9 @@ body.menu-fijo #panel-ejer .panel-fijar{background:var(--c-ejer-t);color:var(--c
 .bloque-practica .inicio-pj{margin-left:auto}
 .bloque-practica{--c:var(--c-ejer-d);--ci:var(--c-ejer);--ct:var(--c-ejer-t)}
 .bloque-teoria{--c:var(--c-teoria-d);--ci:var(--c-teoria);--ct:var(--c-teoria-t)}
-.practica-lista{background:var(--card-bg);border:1px solid var(--border);border-radius:6px;overflow:hidden}
-.prac-fila{display:flex;align-items:center;gap:16px;padding:14px 20px;min-height:76px;box-sizing:border-box;text-decoration:none;transition:background .12s}
-.prac-fila + .prac-fila{border-top:1px solid var(--border)}
+.practica-lista{border-top:1px solid var(--raya);margin:0 -12px}
+.prac-fila{display:flex;align-items:center;gap:16px;padding:14px 12px;min-height:76px;box-sizing:border-box;text-decoration:none;transition:background .12s}
+.prac-fila{border-bottom:1px solid var(--raya)}
 .prac-fila[href]:hover,.prac-fila[href]:focus-visible{background:var(--ct)}
 .prac-ico{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:6px;
   background:var(--ct);color:var(--c);font-size:22px}
@@ -2139,8 +2139,35 @@ body.menu-fijo #panel-ejer .panel-fijar{background:var(--c-ejer-t);color:var(--c
 .prac-hoy:not([href]){cursor:default}
 .prac-hoy:not([href]) .prac-ico{background:var(--ct);color:var(--c);box-shadow:none}
 .prac-hoy:not([href]) .prac-ir{visibility:hidden}
+/* Las dos columnas son las dos hojas de un cuaderno abierto, con la
+   espiral en el centro (la misma idea que el cuaderno de los vídeos y el
+   bloc de la bienvenida): la práctica a la izquierda, con Lucía, y la
+   teoría a la derecha, con Javi. Las filas van sobre las rayas de la hoja. */
+.cuaderno-abierto{--raya:#dfe5f1;position:relative;gap:0;align-items:stretch;background:var(--card-bg);border-radius:6px;
+  box-shadow:0 12px 30px rgba(35,44,79,.13),0 2px 6px rgba(35,44,79,.07)}
+.cuaderno-abierto .inicio-bloque{padding:22px 40px 30px 34px}
+.cuaderno-abierto .bloque-teoria{padding:22px 34px 30px 40px}
+/* la curva de la hoja hacia la espiral */
+.cuaderno-abierto .bloque-practica{background:linear-gradient(to left,rgba(35,44,79,.07),rgba(35,44,79,0) 46px);border-radius:6px 0 0 6px}
+.cuaderno-abierto .bloque-teoria{background:linear-gradient(to right,rgba(35,44,79,.07),rgba(35,44,79,0) 46px);border-radius:0 6px 6px 0}
+.espiral-centro{position:absolute;top:14px;bottom:14px;left:50%;width:60px;margin-left:-30px;z-index:2;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2226%22%20viewBox%3D%220%200%2060%2026%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23c9ced9%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234f5568%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse%20cx%3D%229%22%20cy%3D%2216%22%20rx%3D%224.2%22%20ry%3D%223.6%22%20fill%3D%22rgba%2835%2C44%2C79%2C.42%29%22/%3E%3Cellipse%20cx%3D%2251%22%20cy%3D%2216%22%20rx%3D%224.2%22%20ry%3D%223.6%22%20fill%3D%22rgba%2835%2C44%2C79%2C.42%29%22/%3E%3Cpath%20d%3D%22M10%2019C15%209%2045%209%2050%2019%22%20fill%3D%22none%22%20stroke%3D%22rgba%2835%2C44%2C79%2C.12%29%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M9%2016C14%204%2046%204%2051%2016%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M13%2011.5C19%205.6%2041%205.6%2047%2011.5%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.8%29%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") center top / 60px 26px;background-repeat:no-repeat space}
+[data-theme="dark"] .cuaderno-abierto{--raya:#323947;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+[data-theme="dark"] .espiral-centro{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2226%22%20viewBox%3D%220%200%2060%2026%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e0e4ee%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237c849a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse%20cx%3D%229%22%20cy%3D%2216%22%20rx%3D%224.2%22%20ry%3D%223.6%22%20fill%3D%22rgba%280%2C0%2C0%2C.6%29%22/%3E%3Cellipse%20cx%3D%2251%22%20cy%3D%2216%22%20rx%3D%224.2%22%20ry%3D%223.6%22%20fill%3D%22rgba%280%2C0%2C0%2C.6%29%22/%3E%3Cpath%20d%3D%22M10%2019C15%209%2045%209%2050%2019%22%20fill%3D%22none%22%20stroke%3D%22rgba%280%2C0%2C0%2C.3%29%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M9%2016C14%204%2046%204%2051%2016%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M13%2011.5C19%205.6%2041%205.6%2047%2011.5%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.6%29%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E")}
+[data-theme="dark"] .cuaderno-abierto .bloque-practica{background:linear-gradient(to left,rgba(0,0,0,.28),rgba(0,0,0,0) 46px)}
+[data-theme="dark"] .cuaderno-abierto .bloque-teoria{background:linear-gradient(to right,rgba(0,0,0,.28),rgba(0,0,0,0) 46px)}
 @media(max-width:900px){
   .inicio-dos{grid-template-columns:minmax(0,1fr)}
+  /* en el móvil, una hoja debajo de otra, como un bloc: la espiral, arriba */
+  .cuaderno-abierto{margin-top:22px}
+  .espiral-centro{top:-16px;bottom:auto;left:14px;right:14px;width:auto;height:34px;margin:0;
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2226%22%20height%3D%2234%22%20viewBox%3D%220%200%2026%2034%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23c9ced9%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234f5568%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse%20cx%3D%2213%22%20cy%3D%2226%22%20rx%3D%224%22%20ry%3D%223.4%22%20fill%3D%22rgba%2835%2C44%2C79%2C.42%29%22/%3E%3Cpath%20d%3D%22M13%2026C8%2020%208%206%2013%203%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M11.2%2021C9.8%2016%209.8%209%2011.6%205.5%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.8%29%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") left top / 26px 34px;background-repeat:space no-repeat}
+  [data-theme="dark"] .espiral-centro{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2226%22%20height%3D%2234%22%20viewBox%3D%220%200%2026%2034%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e0e4ee%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237c849a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse%20cx%3D%2213%22%20cy%3D%2226%22%20rx%3D%224%22%20ry%3D%223.4%22%20fill%3D%22rgba%280%2C0%2C0%2C.6%29%22/%3E%3Cpath%20d%3D%22M13%2026C8%2020%208%206%2013%203%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M11.2%2021C9.8%2016%209.8%209%2011.6%205.5%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.6%29%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E")}
+  .cuaderno-abierto .bloque-practica{padding-top:30px}
+  .cuaderno-abierto .inicio-bloque,.cuaderno-abierto .bloque-teoria{padding:20px 20px 24px;background:none}
+  .cuaderno-abierto .bloque-teoria{border-top:1px solid var(--border)}
+  .practica-lista{margin:0 -8px}
+  .prac-fila{padding:14px 8px}
   .prac-txt > span{white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){
