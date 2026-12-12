@@ -85,7 +85,7 @@
     const pest = (k, icono, txt, n) =>
       '<button type="button" class="esc-pest" role="tab" id="esc-pest-' + k + '" aria-controls="esc-panel-' + k + '">' +
         '<i class="ti ' + icono + '" aria-hidden="true"></i> ' + esc(txt) + ' <span class="esc-pest-n">' + n + '</span></button>';
-    cont.innerHTML = '<h2>' + esc(T.eyebrow) + '</h2>' +
+    cont.innerHTML = '<h1>' + esc(T.eyebrow) + '</h1>' +
       '<div class="esc-pestanas" role="tablist">' +
         pest('dialogos', 'ti-headphones', T.dialogos, dialogos.length) +
         (nivDict.length ? pest('dictados', 'ti-pencil', T.dictados, nivDict.length) : '') + '</div>' +

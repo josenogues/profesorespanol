@@ -120,7 +120,7 @@
 
   function inicio(){
     resp = []; i = 0;
-    cont.innerHTML = '<h2>' + esc(T.titulo) + '</h2>' +
+    cont.innerHTML = '<h1>' + esc(T.titulo) + '</h1>' +
       '<div class="topic-card tn-intro">' +
         '<p>' + esc(T.intro) + '</p>' +
         '<p class="tn-consejo"><i class="ti ti-info-circle" aria-hidden="true"></i> ' + esc(T.consejo) + '</p>' +
@@ -148,7 +148,7 @@
         '<div class="tn-opciones">' + q.opciones.map(o =>
           '<button type="button" class="tn-op" data-v="' + esc(o) + '" aria-pressed="false" lang="es">' + esc(o) + '</button>').join('') + '</div>';
     }
-    cont.innerHTML = '<h2>' + esc(T.titulo) + '</h2>' +
+    cont.innerHTML = '<h1>' + esc(T.titulo) + '</h1>' +
       '<div class="tn-progreso" role="progressbar" aria-valuemin="1" aria-valuemax="' + Q.length + '" aria-valuenow="' + (i + 1) + '">' +
         '<span>' + (i + 1) + ' ' + esc(T.de) + ' ' + Q.length + '</span><span class="tn-nivel">' + q.nivel + '</span>' +
         '<div class="tn-barra"><div style="width:' + (100 * i / Q.length) + '%"></div></div></div>' +
@@ -238,7 +238,7 @@
         (q.tipo === 'escucha' ? '<p class="tn-r-trans" lang="es">«' + esc(q.lineas.map(l => l.es).join(' — ')) + '»</p>' : '') +
         '</div></li>';
     }).join('');
-    cont.innerHTML = '<h2>' + esc(T.titulo) + '</h2>' +
+    cont.innerHTML = '<h1>' + esc(T.titulo) + '</h1>' +
       '<div class="topic-card tn-res">' +
         '<p class="tn-res-eti">' + esc(T.tuNivel) + '</p>' +
         '<p class="tn-res-nivel">' + nivel + '</p>' +

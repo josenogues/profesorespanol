@@ -330,6 +330,7 @@ bueno; lo pequeño y claro, hacerlo.
   bienvenida: **solo se toca la española**). Quien ya eligió idioma salta a la
   suya; el botón de idioma usa los `hreflang`. Presentación para quien llega de
   fuera (sin «clases de Preply»; texto aprobado por José).
+- **`llms.txt`** (12 dic 2026, auditoría SEO/IA): resumen para las IAs (qué ofrece José, precios, horario del grupo, páginas clave). **Si cambia un precio, un horario o una red, cambiarlo también ahí.** Las páginas abiertas llevan `<h1>` y «Escuchar» y el test de nivel llevan su contenido escrito en el HTML (lo pone `abiertas.py`; el JavaScript lo sustituye al cargar).
 - **Ficha para Google** (schema.org, 4 dic 2026): `herramientas/datos_google.py`
   (profesor, clases, precios, redes) en la bienvenida y «Sobre mí», tres idiomas.
   **Si cambia un precio o una red, cambiarlo ahí también.** Sin estrellas de

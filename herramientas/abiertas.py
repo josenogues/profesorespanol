@@ -17,6 +17,11 @@ Qué hace en cada página de ABIERTAS (en sus tres idiomas, las que existan):
 - título y descripción pensados para búsquedas, canonical sin «.html»,
   `hreflang` a sus hermanas y la vista previa al compartir (Open Graph).
 Todo va entre dos comentarios «abiertas»: se rehace entero cada vez.
+- un `<h1>` (SEO, 12 dic 2026): en la teoría, el primer `<h2>` de la página
+  pasa a `<h1>` (se ve igual: styles.css los trata igual). En «Escuchar», que
+  se pinta con JavaScript, la lista de diálogos va escrita en el HTML dentro
+  de `#esc-cont` (escucha.js la sustituye al cargar: es lo mismo que se ve),
+  para que Google y las IAs que no ejecutan JavaScript lean la página.
 Y en robots.txt y sitemap.xml, el bloque entre «abiertas» y «/abiertas».
 
 Para abrir otra página: añadirla aquí (título en los tres idiomas) y pasar
@@ -241,7 +246,7 @@ def _texto(x):
 def descripcion(base, L, s):
     d = ABIERTAS[base].get("d", {}).get(L)
     if not d:
-        m = re.search(r"</h2>\s*(?:<[^p/][^>]*>\s*)*<p[^>]*>(.*?)</p>", s, re.S)
+        m = re.search(r"</h[12]>\s*(?:<[^p/][^>]*>\s*)*<p[^>]*>(.*?)</p>", s, re.S)
         d = _texto(m.group(1)) if m else ""
     if len(d) > 158:
         d = d[:155].rsplit(" ", 1)[0].rstrip(",;:—-– ") + "…"
@@ -276,6 +281,59 @@ def cabecera(base, L, s):
     return titulo, "\n".join(lineas)
 
 
+ESC_INI, ESC_FIN = "<!-- escuchas: lo pone herramientas/abiertas.py -->", "<!-- /escuchas -->"
+ESC_TXT = {
+    "es": ("Diálogos", "Dictados del A1 al B2: escuchas una frase y la escribes."),
+    "it": ("Dialoghi", "Dettati dall'A1 al B2: ascolti una frase e la scrivi."),
+    "en": ("Dialogues", "Dictations from A1 to B2: listen to a sentence and write it down."),
+}
+
+
+def _js_json(js, nombre):
+    import json
+    m = re.search(r"window\." + nombre + r" = (.*?\n[\]}]);", js, re.S)
+    return json.loads(m.group(1)) if m else None
+
+
+def escuchas_html(L):
+    """La lista de diálogos en HTML sencillo (lo mismo que pinta escucha.js)."""
+    js = open(os.path.join(REPO, "escuchas.js"), encoding="utf-8").read()
+    dial, acc = _js_json(js, "JN_ESCUCHAS") or [], _js_json(js, "JN_ACENTOS") or {}
+    a = html.escape
+    t = ABIERTAS["escucha"]
+    filas = []
+    for d in dial:
+        lugar = acc.get(d.get("acento"), {}).get("nombre", {}).get(L, "")
+        l0 = (d.get("lineas") or [{}])[0]
+        frase = a(l0.get("es", ""))
+        if L != "es" and l0.get(L):
+            frase += " (" + a(l0[L]) + ")"
+        filas.append(f'<li><a href="escucha-{L}.html?d={a(d["id"])}">{a(d["titulo"])}</a> · '
+                     f'{a(d.get("nivel", ""))} · {a(lugar)}: «{frase}»</li>')
+    h2, dict_txt = ESC_TXT[L]
+    return (f'{ESC_INI}\n<h1>{a(t[L])}</h1>\n<p class="subtitle">{a(t["d"][L])}</p>\n'
+            f'<h2>{h2}</h2>\n<ul>\n' + "\n".join(filas) + f'\n</ul>\n<p>{a(dict_txt)}</p>\n{ESC_FIN}')
+
+
+def pon_h1(base, L, s):
+    if base == "escucha":
+        return re.sub(r'(<section class="grammar-section esc" id="esc-cont">).*?(</section>)',
+                      lambda m: m.group(1) + "\n" + escuchas_html(L) + "\n" + m.group(2), s, count=1, flags=re.S)
+    if base == "test-nivel":
+        a = html.escape
+        t = ABIERTAS[base]
+        return re.sub(r'(<section class="grammar-section tn" id="tn-cont">).*?(</section>)',
+                      lambda m: m.group(1) + f'<h1>{a(t[L])}</h1><p class="subtitle">{a(t["d"][L])}</p>' + m.group(2),
+                      s, count=1, flags=re.S)
+    if "<h1" in s:
+        return s
+    # el primer título de la página (h2; en «Especial atención», un h3)
+    m = re.search(r'<section class="grammar-section">\s*(?:<(?!h[23])[^>]*>[^<]*(?:</[^>]+>)?\s*)*<(h[23])([^>]*)>(.*?)</\1>', s, re.S)
+    if not m:
+        return s
+    return s[:m.start(1) - 1] + "<h1" + m.group(2) + ">" + m.group(3) + "</h1>" + s[m.end():]
+
+
 def pon_pagina(base, L, f):
     ruta = os.path.join(REPO, f)
     s = open(ruta, encoding="utf-8").read()
@@ -283,6 +341,7 @@ def pon_pagina(base, L, f):
     titulo, bloque = cabecera(base, L, s2)
     s2 = re.sub(r"<title>.*?</title>", "<title>" + html.escape(titulo, quote=False) + "</title>", s2, count=1, flags=re.S)
     s2 = s2.replace("</title>\n", "</title>\n" + bloque + "\n", 1)
+    s2 = pon_h1(base, L, s2)
     if s2 != s:
         open(ruta, "w", encoding="utf-8").write(s2)
         return True
@@ -316,7 +375,7 @@ def main():
         real = REPO
         for _, _, f in paginas():
             shutil.copy(os.path.join(real, f), tmp)
-        for f in ("robots.txt", "sitemap.xml"):
+        for f in ("robots.txt", "sitemap.xml", "escuchas.js"):
             shutil.copy(os.path.join(real, f), tmp)
         REPO = tmp
     for base, L, f in paginas():
