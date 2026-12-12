@@ -44,6 +44,17 @@ bueno; lo pequeño y claro, hacerlo.
   José y no se quitan: el **título escrito a mano** (Caveat, en el color de su
   sección) arriba de cada página y la **puerta de entrada** con el degradado y
   su foto.
+- **La portada de alumnos (13 dic 2026, rehecha con José):** en el morado,
+  «Entrar a clase» (dorado el día de la clase), «Mis clases» y «Reservar otra
+  clase» (blancos; «Reservar clase» en dorado si aún no tiene ninguna). Debajo,
+  **un cuaderno abierto**: la práctica en la hoja izquierda y la teoría en la
+  derecha, cinco filas cada una sobre las rayas, la espiral en el centro con
+  aire a los dos lados (en el móvil, un bloc con la espiral arriba). «Cinco
+  minutos» es la primera fila de práctica, destaca solo por su icono dorado
+  lleno y dice qué toca («Repasa: …»); antes de la primera clase sale apagado
+  (para que no queden 4 filas contra 5). José descartó: tarjetas en cuadrícula
+  («secas, esquemáticas»), fondos dorados o rosas fuertes («agresivo»), Lucía
+  y Javi asomando, y la franja de «Sobre mí» (sobra para alumnos; está en el pie).
 - **Tres colores, uno por sección**, los del logo: violeta para «Mis clases»
   (`--c-clases`), dorado para los ejercicios (`--c-ejer`) y rosa para **toda**
   la teoría (`--c-teoria`), sin colores distintos por materia.
@@ -330,6 +341,7 @@ bueno; lo pequeño y claro, hacerlo.
   bienvenida: **solo se toca la española**). Quien ya eligió idioma salta a la
   suya; el botón de idioma usa los `hreflang`. Presentación para quien llega de
   fuera (sin «clases de Preply»; texto aprobado por José).
+- **`llms.txt`** (12 dic 2026, auditoría SEO/IA): resumen para las IAs (qué ofrece José, precios, horario del grupo, páginas clave). **Si cambia un precio, un horario o una red, cambiarlo también ahí.** Las páginas abiertas llevan `<h1>` y «Escuchar» y el test de nivel llevan su contenido escrito en el HTML (lo pone `abiertas.py`; el JavaScript lo sustituye al cargar).
 - **Ficha para Google** (schema.org, 4 dic 2026): `herramientas/datos_google.py`
   (profesor, clases, precios, redes) en la bienvenida y «Sobre mí», tres idiomas.
   **Si cambia un precio o una red, cambiarlo ahí también.** Sin estrellas de

@@ -1476,9 +1476,9 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
   // tres pistas. El ?v= de cada uno lo pone herramientas/versiones.py.
   const PARTES = {
     comun: 'search-index-comun.js?v=d27bb83e8b',
-    es: 'search-index-es.js?v=260f73aace',
-    it: 'search-index-it.js?v=9f100ebccb',
-    en: 'search-index-en.js?v=06b7ddae0c'
+    es: 'search-index-es.js?v=cb8ae1bf1a',
+    it: 'search-index-it.js?v=8da7a99740',
+    en: 'search-index-en.js?v=7c2dd3a9ba'
   };
   const pedidas = {};   // parte → promesa de su descarga
   function pide(parte){
