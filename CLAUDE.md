@@ -55,6 +55,13 @@ bueno; lo pequeño y claro, hacerlo.
   (para que no queden 4 filas contra 5). José descartó: tarjetas en cuadrícula
   («secas, esquemáticas»), fondos dorados o rosas fuertes («agresivo»), Lucía
   y Javi asomando, y la franja de «Sobre mí» (sobra para alumnos; está en el pie).
+- **«Mis clases» (13 dic 2026, rehecha con José):** las mismas piezas que la
+  portada: a la izquierda, una hoja blanca con todas las clases en filas (fecha
+  en cuadrado violeta, título y 3 temas en una línea, lectura/repaso en
+  pastillas doradas); a la derecha, «La próxima» (fecha, «Entrar a clase»,
+  dorado el día de la clase, «Cinco minutos» y reservar). José descartó:
+  etiquetas grises, columna violeta con números, texto suelto sobre las rayas y
+  una hoja con espiral encima del papel («un cuaderno encima de un cuaderno»).
 - **Tres colores, uno por sección**, los del logo: violeta para «Mis clases»
   (`--c-clases`), dorado para los ejercicios (`--c-ejer`) y rosa para **toda**
   la teoría (`--c-teoria`), sin colores distintos por materia.
