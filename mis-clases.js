@@ -39,7 +39,9 @@
       repTit: 'Repaso', lecTit: 'Lectura', lecBoton: 'Leer el texto',
       repHecho: 'Solo ejercicios. La teoría está en la clase donde la vimos.', repBoton: 'Hacer los ejercicios', repTeoria: 'Ver esa clase',
       hoyTit: 'Cinco minutos de tus clases',
-      hoySub: 'Seis ejercicios sacados solo de lo que hemos visto tú y yo en clase.', hoyIr: 'Empezar',
+      hoySub: 'Un repaso rápido de lo que hemos visto juntos', hoyIr: 'Empezar', hoyCorto: 'Cinco minutos',
+      proxTit: 'La próxima', hoyEs: 'Hoy', sinProx: 'Sin fecha todavía', sinProxSub: 'Reserva cuando te venga bien',
+      entrar: 'Entrar a clase', reservar: 'Reservar otra clase', reservarUna: 'Reservar clase', reservarSub: 'Elige día y hora',
       bajarTodo: 'Descargar todos mis apuntes'
     },
     it: {
@@ -67,7 +69,9 @@
       repTit: 'Ripasso', lecTit: 'Lettura', lecBoton: 'Leggi il testo',
       repHecho: 'Solo esercizi. La teoria è nella lezione dove l’abbiamo vista.', repBoton: 'Fai gli esercizi', repTeoria: 'Vedi quella lezione',
       hoyTit: 'Cinque minuti delle tue lezioni',
-      hoySub: 'Sei esercizi presi solo da quello che abbiamo visto io e te a lezione.', hoyIr: 'Inizia',
+      hoySub: 'Un ripasso veloce di quello che abbiamo visto insieme', hoyIr: 'Inizia', hoyCorto: 'Cinque minuti',
+      proxTit: 'La prossima', hoyEs: 'Oggi', sinProx: 'Ancora da fissare', sinProxSub: 'Prenota quando ti va',
+      entrar: 'Entra in aula', reservar: 'Prenota un’altra lezione', reservarUna: 'Prenota una lezione', reservarSub: 'Scegli giorno e ora',
       bajarTodo: 'Scarica tutti i miei appunti'
     },
     en: {
@@ -95,7 +99,9 @@
       repTit: 'Review', lecTit: 'Reading', lecBoton: 'Read the text',
       repHecho: 'Exercises only. The theory is in the class where we saw it.', repBoton: 'Do the exercises', repTeoria: 'See that class',
       hoyTit: 'Five minutes of your classes',
-      hoySub: 'Six exercises taken only from what you and I have covered in class.', hoyIr: 'Start',
+      hoySub: 'A quick review of what we’ve done together', hoyIr: 'Start', hoyCorto: 'Five minutes',
+      proxTit: 'Next class', hoyEs: 'Today', sinProx: 'Not booked yet', sinProxSub: 'Book whenever suits you',
+      entrar: 'Join the class', reservar: 'Book another class', reservarUna: 'Book a class', reservarSub: 'Pick a day and time',
       bajarTodo: 'Download all my notes'
     }
   }[track] || {};
@@ -153,33 +159,41 @@
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
 
-  function mesesDesde(iso){
-    const d = new Date(iso + 'T12:00:00');
-    if(isNaN(d)) return null;
-    const h = new Date();
-    return Math.max(1, (h.getFullYear() - d.getFullYear()) * 12 + (h.getMonth() - d.getMonth()));
+  // «2026-12-15» → «Martes, 15 de diciembre»: la próxima clase, entera
+  function fechaDia(iso){
+    const d = iso ? new Date(iso + 'T12:00:00') : null;
+    if(!d || isNaN(d)) return null;
+    const t = d.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
+    return t.charAt(0).toUpperCase() + t.slice(1);
   }
 
-  // Los números de «tu camino», uno por línea en la columna de la derecha
-  function tarjeta(n, etiqueta, apagada, id){
-    return '<div class="cl-num' + (apagada ? ' sin' : '') + '"' +
-           (id ? ' id="' + id + '"' : '') + '>' +
-           '<span class="n">' + esc(n) + '</span>' +
-           '<span class="t"><span class="l">' + esc(etiqueta) + '</span></span></div>';
+  // La columna de la derecha: lo que viene. La próxima clase, el botón de
+  // la sala, «Cinco minutos» y reservar otra. Mismas filas que la portada.
+  const AULA = 'https://meet.google.com/xhh-wujz-ywi';
+  const CITA = 'https://tidycal.com/hablaconjose';
+  function columna(hoyClase, proxima, hrefHoy){
+    const quien = hoyClase || proxima;
+    const cuando = hoyClase ? T.hoyEs : (proxima ? fechaDia(proxima.fecha) : T.sinProx);
+    const sub = quien ? quien.titulo : T.sinProxSub;
+    const fila = (cls, href, ico, b, sp, id, fuera) =>
+      '<' + (href ? 'a' : 'div') + ' class="prac-fila ' + cls + '"' + (id ? ' id="' + id + '"' : '') +
+      (href ? ' href="' + esc(href) + '"' : '') +
+      (fuera ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
+      '<span class="prac-ico"><i class="ti ' + ico + '" aria-hidden="true"></i></span>' +
+      '<span class="prac-txt"><b>' + esc(b) + '</b><span>' + esc(sp) + '</span></span>' +
+      (href ? '<i class="ti ti-arrow-right prac-ir" aria-hidden="true"></i>' : '') +
+      '</' + (href ? 'a' : 'div') + '>';
+    return '<h2 class="mc-mano">' + esc(T.proxTit) + '</h2>' +
+      '<div class="practica-lista">' +
+        fila('mc-prox' + (quien ? '' : ' sin'), null, 'ti-calendar-event', cuando, sub) +
+      '</div>' +
+      '<a class="mc-entrar' + (hoyClase ? ' hoy' : '') + '" href="' + AULA + '" target="_blank" rel="noopener noreferrer">' +
+        '<i class="ti ti-video" aria-hidden="true"></i>' + esc(T.entrar) + '</a>' +
+      '<div class="practica-lista mc-mas">' +
+        (hrefHoy ? fila('prac-hoy mc-oro', hrefHoy, 'ti-bolt', T.hoyCorto, T.hoySub, 'cl-hoy') : '') +
+        fila('cita-barra', CITA, 'ti-calendar', quien ? T.reservar : T.reservarUna, T.reservarSub, null, true) +
+      '</div>';
   }
-
-
-  // El contador de ejercicios puede subir después de pintar: cuando el alumno
-  // acierta uno en otra pestaña, o cuando la nube trae un número más alto que
-  // el del navegador. Así la tarjeta no se queda con un número viejo.
-  function refrescaEjercicios(){
-    const caja = document.getElementById('cl-ejercicios');
-    if(!caja) return;
-    const n = window.jnGetExerciseCount ? window.jnGetExerciseCount() : 0;
-    caja.querySelector('.n').textContent = n;
-    caja.querySelector('.l').textContent = n === 1 ? T.ejercicio : T.ejercicios;
-  }
-  document.addEventListener('jn-counter-updated', refrescaEjercicios);
 
   // la clave de los apuntes de cada clase vive en apuntes.js, que la usa
   // también el cuaderno para su lista de «Todos mis apuntes»
@@ -290,7 +304,7 @@
         '<h3 style="font-size:20px;margin-bottom:10px;color:var(--text)">' + esc(T.sinClases) + '</h3>' +
         '<p style="max-width:520px;margin:0 auto 22px;font-weight:400">' + esc(T.sinClasesP) + '</p>' +
         '<a href="ejercicios-' + track + '.html" class="button button-primary">' +
-        '<i class="ti ti-pencil"></i> ' + esc(T.irEj) + '</a></div>');
+        '<i class="ti ti-pencil"></i> ' + esc(T.irEj) + '</a></div>', '', columna(null, null, null));
       return;
     }
 
@@ -320,59 +334,21 @@
     const futuras = conF.filter(f => f.fecha > hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
     const proxima = futuras[0] || null;
 
-    const temas = new Set();
-    filas.forEach(f => f.etiquetas.forEach(t => temas.add(t)));
-    // debajo del buscador, unas cuantas etiquetas para tocar: las que más
-    // se repiten en sus clases, que es de lo que más hemos hablado
-    // (a igualdad, las de la clase más reciente)
-    const cuantas = {}, primera = {};
-    orden.forEach((f, i) => f.etiquetas.forEach(t => {
-      cuantas[t] = (cuantas[t] || 0) + 1;
-      if(!(t in primera)) primera[t] = i;
-    }));
-    const sugeridas = Object.keys(cuantas)
-      .sort((a, b) => cuantas[b] - cuantas[a] || primera[a] - primera[b]).slice(0, 6);
-
     // «Cinco minutos de tus clases»: lo que ya se ha dado (ver jnVisto en clases.js)
     const visto = window.jnVisto(asignadas, hoy);
-    const tarjetaHoy = visto.length
-      ? '<a class="cl-hoy" id="cl-hoy" href="ejercicios-' + track + '.html?hoy=' +
-        esc(visto.join(',')) + '">' +
-        '<span class="cl-hoy-cab"><i class="ti ti-clock" aria-hidden="true"></i><b>' + esc(T.hoyTit) + '</b></span>' +
-        '<span class="cl-hoy-sub">' + esc(T.hoySub) + '</span>' +
-        '<span class="cl-hoy-ir">' + esc(T.hoyIr) +
-        ' <i class="ti ti-arrow-right" aria-hidden="true"></i></span></a>'
-      : '';
-
-    const masAntigua = conF.length ? conF[conF.length - 1].fecha : null;
-    const meses = masAntigua ? mesesDesde(masAntigua) : null;
-
-    // los repasos y las lecturas no son clases: no cuentan como tales
-    const nClases = filas.filter(f => !f.tipo).length;
-    let nums = tarjeta(nClases, nClases === 1 ? T.clase : T.clases) +
-               tarjeta(temas.size, temas.size === 1 ? T.tema : T.temas);
-    nums += meses ? tarjeta(meses, meses === 1 ? T.mes : T.meses)
-                  : tarjeta('—', T.sinFecha, true);
-    // los ejercicios acertados, junto a las clases y los meses: es el número
-    // que el alumno puede subir él solo, y aquí lo tiene a la vista cada vez
-    // que entra a mirar sus clases
-    const hechos = window.jnGetExerciseCount ? window.jnGetExerciseCount() : 0;
-    nums += tarjeta(hechos, hechos === 1 ? T.ejercicio : T.ejercicios, false, 'cl-ejercicios');
-
-    const prox = proxima
-      ? '<p class="cl-prox"><i class="ti ti-calendar-event" aria-hidden="true"></i> <b>' +
-        esc(T.proxima) + '</b> ' + esc(proxima.titulo) +
-        ' &nbsp;<span class="cl-cuando">' + esc(fechaLarga(proxima.fecha)) + '</span></p>'
-      : '<p class="cl-prox sin"><i class="ti ti-calendar-event" aria-hidden="true"></i> <b>' +
-        esc(T.proxima) + '</b> ' + esc(T.porDefinir) + '</p>';
+    const hrefHoy = visto.length ? 'ejercicios-' + track + '.html?hoy=' + visto.join(',') : null;
+    const hoyClase = conF.find(f => f.fecha === hoy && !f.tipo) || null;
 
     const lista = vista.map(f => {
       // se ven las tres primeras (el resto lo esconde la hoja de estilos) y
       // se cuenta lo que queda; el buscador sigue mirando todas
       // cada etiqueta busca las demás clases que la llevan
-      const chips = f.etiquetas.map(t => '<span class="cl-chip" role="button" tabindex="-1" data-etiqueta="' +
-        esc(t) + '" title="' + esc(T.buscaEsto(t)) + '">' + esc(t) + '</span>').join('') +
-        (f.etiquetas.length > 3 ? '<span class="cl-mas">' + esc(T.mas(f.etiquetas.length - 3)) + '</span>' : '');
+      // los temas, en una línea de texto (sin etiquetas): cada uno se puede
+      // tocar para buscarlo; si no caben, se cortan con «…»
+      // (solo los tres primeros: el buscador sigue mirando todos)
+      const chips = f.etiquetas.slice(0, 3).map(t => '<span class="cl-chip" role="button" tabindex="-1" data-etiqueta="' +
+        esc(t) + '" title="' + esc(T.buscaEsto(t)) + '">' + esc(t) + '</span>').join(', ') +
+        (f.etiquetas.length > 3 ? '…' : '');
       // lo que no es texto de dentro: va en la fila y se busca al instante
       const yHijas = [f].concat(f.hijas || []);
       const busca = yHijas.map(h => [h.titulo, fechaBusca(h.fecha)].concat(h.meta || [], h.etiquetas)
@@ -429,7 +405,7 @@
     pinta(
       '<div class="cl-lista" id="cl-lista">' + lista + '</div>' +
       (filas.some(f => f.conApuntes)
-        ? '<p style="margin:16px 0 0"><button type="button" id="cl-bajar" ' +
+        ? '<p class="mc-bajar"><button type="button" id="cl-bajar" ' +
           'class="button button-secondary"><i class="ti ti-download"></i> ' +
           esc(T.bajarTodo) + '</button></p>'
         : '') +
@@ -439,13 +415,8 @@
       '" autocomplete="off" enterkeyhint="search">' +
       '<button type="button" class="cl-borrar" id="cl-borrar" hidden aria-label="' + esc(T.borrar) + '">' +
       '<i class="ti ti-x" aria-hidden="true"></i></button></div>' +
-      '<p class="mc-nota">' + esc(T.buscarNota) + '</p>' +
-      (sugeridas.length
-        ? '<p class="cl-prueba"><span>' + esc(T.prueba) + '</span>' + sugeridas.map(t =>
-            '<button type="button" class="cl-chip" data-etiqueta="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</p>'
-        : ''),
-      tarjetaHoy + prox +
-      '<h4>' + esc(T.recorrido) + '</h4><div class="cl-nums">' + nums + '</div>'
+      '',
+      columna(hoyClase, proxima, hrefHoy)
     );
     const bajar = document.getElementById('cl-bajar');
     if(bajar) bajar.addEventListener('click', function(){

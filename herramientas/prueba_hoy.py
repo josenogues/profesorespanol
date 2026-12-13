@@ -98,18 +98,18 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1200)
     boton = pg.locator("#cl-hoy")
     comprueba(boton.count() == 1 and boton.is_visible(), "con clases dadas, sale el botón")
-    comprueba("Cinque minuti delle tue lezioni" in boton.inner_text(), "y en su idioma")
+    comprueba("Cinque minuti" in boton.inner_text(), "y en su idioma")
     href = boton.get_attribute("href") or ""
     lista = href.split("?hoy=")[1].split(",") if "?hoy=" in href else []
     comprueba(href.startswith("ejercicios-it.html?hoy="), "lleva al hub de su pista")
     comprueba(lista == ["si-tuviera", "t:por-para", "gustar", "motor"],
               "con lo dado, de lo último a lo más antiguo (%s)" % ",".join(lista))
     comprueba("cuando-llegues" not in lista, "y sin la clase que todavía no se ha dado")
-    antes_de = pg.evaluate("""() => { const h = document.getElementById('cl-hoy'), n = document.querySelector('.cl-nums');
-      return h.getBoundingClientRect().top < n.getBoundingClientRect().top; }""")
-    comprueba(antes_de, "va arriba, antes de los números")
+    antes_de = pg.evaluate("""() => { const h = document.getElementById('cl-hoy'), n = document.querySelector('.cita-barra');
+      return !!h.closest('#mc-lado') && h.getBoundingClientRect().top < n.getBoundingClientRect().top; }""")
+    comprueba(antes_de, "va en la columna de lo que viene, antes de reservar")
     # el fondo puede ser un color liso o un degradado: vale cualquiera de los dos
-    fondo = pg.evaluate("""(() => { const c = getComputedStyle(document.getElementById('cl-hoy'));
+    fondo = pg.evaluate("""(() => { const c = getComputedStyle(document.querySelector('#cl-hoy .prac-ico'));
       return c.backgroundImage !== 'none' ? 'degradado' : c.backgroundColor; })()""")
     comprueba(fondo not in ("rgba(0, 0, 0, 0)", "transparent"), "y tiene fondo propio (%s)" % fondo)
 
@@ -314,7 +314,7 @@ with sync_playwright() as p:
         c.close()
 
     print("\n═══ en español y en inglés ═══")
-    for pista, titulo in (("es", "Cinco minutos de tus clases"), ("en", "Five minutes of your classes")):
+    for pista, titulo in (("es", "Cinco minutos"), ("en", "Five minutes")):
         c, pg = entra(br, "anna@x.com", pista)
         pg.goto(B + "/mis-clases-%s.html" % pista, wait_until="load")
         pg.wait_for_timeout(1200)

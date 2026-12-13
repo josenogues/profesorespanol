@@ -88,7 +88,7 @@ with sync_playwright() as p:
     pg, errs = abre('it@x.com', 'it')
     todas = visibles(pg)
     ok(len(todas) == 6, 'sin buscar, sus seis filas: %s' % todas)
-    ok(pg.locator('.cl-prueba .cl-chip').count() > 0, 'debajo, etiquetas para tocar')
+    ok(pg.locator('.cl-prueba').count() == 0, 'sin etiquetas sueltas debajo del buscador (José, 13 dic)')
     r = busca(pg, 'congiuntivo')
     ok(len(r) >= 1 and all(t in todas for t in r), '«congiuntivo» (tiempo verbal, en italiano): %s' % r)
     r = busca(pg, 'subjuntivo')

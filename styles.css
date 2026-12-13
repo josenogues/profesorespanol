@@ -1191,127 +1191,130 @@ body[data-category="clases"] .eyebrow{background:var(--c-clases-t);color:var(--c
 .par-h{font-family:var(--font-head);font-size:16px;margin:16px 0 0;color:var(--pc)}
 
 
-/* ---------- «Mis clases»: la lista del alumno (noviembre 2026) ----------
-   Una agenda, no un montón de tarjetas: cada clase es una fila sobre una
-   hoja blanca, con el día en grande. En el ordenador, a la derecha va una
-   columna con lo que se consulta de vez en cuando (cinco minutos, la
-   próxima clase, los números), que se queda a la vista al bajar. */
-.mc-grid{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:30px;align-items:start}
+/* ---------- «Mis clases»: la lista del alumno (rehecha el 13 dic 2026) ----------
+   Con las mismas piezas que la portada (José: «ordenada, limpia y clara»):
+   dos hojas blancas con filas. A la izquierda, todas las clases: la fecha en
+   un cuadrado violeta donde la portada pone el icono, el título y los temas
+   en una sola línea de texto. A la derecha, lo que viene: la próxima clase,
+   la sala, «Cinco minutos» y reservar. Descartado por José: etiquetas grises,
+   la columna violeta con números, texto suelto sobre las rayas, una hoja con
+   espiral encima del papel («un cuaderno encima de un cuaderno»). */
+.mc-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
 .mc-izq{min-width:0}
-.mc-lado{position:sticky;top:24px;background:var(--c-clases-t);padding:20px 18px 14px}
+.mc-hoja{--raya:#e6eaf2;--c:var(--c-clases);--ci:var(--c-clases);--ct:var(--c-clases-t);
+  background:var(--card-bg);border-radius:6px;padding:22px 30px 18px;
+  box-shadow:0 12px 30px rgba(35,44,79,.13),0 2px 6px rgba(35,44,79,.07)}
+[data-theme="dark"] .mc-hoja{--raya:#323947;--c:#a59cf0;--ct:rgba(91,79,184,.22);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.mc-lado{position:sticky;top:24px}
 .mc-lado[hidden]{display:none}
-/* arriba: el buscador y, a su derecha, el botón de la sala, discreto */
-.mc-barra{display:flex;align-items:flex-start;gap:16px;margin:0 0 18px}
-.mc-bus{flex:1;min-width:0}
-.mc-nota{margin:7px 2px 0;font-size:13.5px;color:var(--muted)}
-.aula-boton{flex:none;display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:6px;
-  border:1px solid var(--border);background:var(--card-bg);color:var(--primary-dark);text-decoration:none;
-  font-family:var(--font-head);font-weight:700;font-size:15px;white-space:nowrap;transition:border-color .12s}
-.aula-boton .ti{font-size:18px;margin:0;color:var(--c-clases)}
-.aula-boton:hover,.aula-boton:focus-visible{border-color:var(--primary-light)}
+.mc-cab{display:flex;align-items:center;gap:16px;min-height:42px;margin:0 0 12px}
+.mc-mano{font-family:'Caveat',cursive;font-weight:700;font-size:36px;line-height:1;margin:0;color:var(--c)}
+.mc-cab .mc-mano{flex:1;min-width:0}
+.mc-lado .mc-mano{min-height:42px;display:flex;align-items:center;margin:0 0 12px}
+.mc-bus{flex:none;width:270px}
+.mc-bajar{margin:16px 0 4px}
 .cl-buscar{position:relative}
-.cl-buscar i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.cl-buscar input{width:100%;padding:12px 14px 12px 40px;border-radius:6px;border:1px solid var(--border);
-  background:var(--card-bg);color:var(--text);font-family:var(--font-body);font-size:15.5px}
+.cl-buscar i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.cl-buscar input{width:100%;height:40px;padding:0 38px 0 38px;border-radius:6px;border:1px solid var(--border);
+  background:var(--card-bg);color:var(--text);font-family:var(--font-body);font-size:15px}
 .cl-buscar input:focus{outline:none;border-color:var(--primary-light)}
-.cl-buscar input{padding-right:40px}
 .cl-buscar input::-webkit-search-cancel-button{display:none}
-.cl-buscar .cl-borrar{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;
+.cl-buscar .cl-borrar{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;
   display:flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:none;
   color:var(--muted);cursor:pointer}
 .cl-buscar .cl-borrar i{position:static;transform:none;font-size:17px}
 .cl-buscar .cl-borrar:hover{background:var(--tint);color:var(--text)}
 .cl-buscar .cl-borrar[hidden]{display:none}
-/* debajo del buscador: unas etiquetas para tocar */
-.cl-prueba{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:9px 2px 0;font-size:13.5px;color:var(--muted)}
-.cl-prueba span{margin-right:2px}
-.cl-prueba .cl-chip{border:0;font-family:var(--font-body);cursor:pointer}
-.cl-prueba .cl-chip:nth-child(n+4){display:inline}
-.cl-chip[data-etiqueta]{cursor:pointer;transition:background .12s,color .12s}
-.cl-chip[data-etiqueta]:hover{background:var(--c-clases-t);color:var(--c-clases-d)}
 /* lo que se buscaba solo estaba dentro de la clase: el trozo donde sale */
-.cl-donde{grid-column:2;grid-row:3;margin-top:8px;font-size:14px;line-height:1.45;color:var(--text-secondary)}
+.cl-donde{grid-column:2;grid-row:3;margin-top:6px;font-size:14px;line-height:1.45;color:var(--text-secondary)}
 .cl-donde[hidden]{display:none}
 .cl-donde b{background:var(--c-ejer-t);color:var(--text);border-radius:3px;padding:0 2px;font-weight:700}
-/* la lista: filas separadas por una línea fina */
-.cl-lista{display:flex;flex-direction:column;background:var(--card-bg);border-top:1px solid var(--border)}
-.cl-row{display:grid;grid-template-columns:64px 1fr auto;gap:2px 18px;align-items:center;
-  background:var(--card-bg);border-bottom:1px solid var(--border);padding:16px 10px;text-decoration:none;transition:background .12s}
-.cl-row:hover{background:var(--tint)}
-.cl-fecha{grid-column:1;grid-row:1/3;display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--c-clases)}
-.cl-fecha b{font-family:var(--font-head);font-size:28px;font-weight:800}
-.cl-fecha span{margin-top:4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.cl-fecha.sin{font-size:13px;font-weight:700;color:var(--muted);text-align:center}
-/* la que todavía no se ha dado: el día en gris, para que no parezca hecha */
-.cl-prox-row .cl-fecha b{color:var(--muted)}
-.cl-tit{grid-column:2;grid-row:1;font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--text)}
-.cl-temas{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
-/* solo las tres primeras, todas iguales; el resto se cuenta */
-.cl-chip{background:#F2F1EC;color:#5c5a54;font-size:13px;font-weight:600;padding:2px 9px;border-radius:4px;white-space:nowrap}
-.cl-chip:nth-child(n+4){display:none}
-[data-theme="dark"] .cl-chip{background:#262b33;color:#bdb9b0}
-.cl-mas{margin-left:4px;font-size:13px;color:var(--muted);white-space:nowrap}
-.cl-flecha{grid-column:3;grid-row:1/3;justify-self:end;color:var(--muted);font-size:20px;
-  width:20px;text-align:center}
-/* la columna de la derecha */
-.mc-lado .cl-prox{margin:0;padding:16px 0;border-bottom:1px solid rgba(91,79,184,.15);font-size:15px;color:var(--text)}
-.mc-lado .cl-prox i{color:var(--c-clases);font-size:18px;vertical-align:-2px;margin-right:4px}
-.mc-lado .cl-prox.sin{color:var(--muted)}
-.mc-lado h4{margin:18px 0 2px;font-family:var(--font-body);font-size:12px;font-weight:800;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--c-clases-d)}
-.cl-nums{display:flex;flex-direction:column}
-.cl-num{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid rgba(91,79,184,.1);color:inherit}
-.cl-num:last-child{border-bottom:0}
-.cl-num .n{min-width:48px;font-family:var(--font-head);font-size:28px;font-weight:700;color:var(--c-clases);line-height:1}
-.cl-num .l{font-size:14.5px;line-height:1.25;color:var(--text-secondary)}
-.cl-num.sin .n{color:var(--muted)}
-.cl-cuando{color:var(--muted);font-size:13.5px}
+/* la lista: filas como las de la portada */
+.cl-lista{display:flex;flex-direction:column;border-top:1px solid var(--raya);margin:0 -12px}
+.cl-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:1px 16px;align-items:center;min-height:76px;
+  border-bottom:1px solid var(--raya);padding:14px 12px;box-sizing:border-box;text-decoration:none;color:inherit;transition:background .12s}
+.cl-row:hover{background:var(--ct)}
+.cl-fecha{grid-column:1;grid-row:1/3;width:44px;height:44px;border-radius:6px;background:var(--ct);color:var(--c);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transition:background .12s,color .12s}
+.cl-fecha b{font-family:var(--font-head);font-size:18px;font-weight:900}
+.cl-fecha span{margin-top:2px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.cl-fecha.sin{font-size:10.5px;font-weight:800;color:var(--muted);text-align:center}
+.cl-row:hover .cl-fecha{background:var(--ci);color:#fff}
+/* la que todavía no se ha dado: el cuadrado en blanco, con borde, para que no parezca hecha */
+.cl-prox-row .cl-fecha{background:transparent;border:1.5px dashed var(--c);box-sizing:border-box}
+.cl-tit{grid-column:2;grid-row:1;align-self:end;font-family:var(--font-head);font-size:17px;font-weight:800;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-temas{grid-column:2;grid-row:2;align-self:start;margin-top:1px;font-size:14px;color:var(--text-secondary);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-temas:empty{display:none}
+.cl-chip{cursor:pointer}
+.cl-chip:hover{color:var(--c);text-decoration:underline}
+.cl-flecha{grid-column:3;grid-row:1/3;justify-self:end;color:#c3c1bb;font-size:20px;width:20px;text-align:center;transition:color .12s,transform .15s}
+.cl-row:hover .cl-flecha{color:var(--c)}
+/* la columna de la derecha: filas de la portada (prac-fila) */
+.mc-lado .practica-lista{margin:0 -12px}
+.mc-lado .prac-fila{min-height:72px}
+.mc-lado .prac-txt > span{white-space:normal}
+.mc-lado .prac-ir{opacity:1;color:#c3c1bb}
+.mc-lado .prac-fila[href]:hover .prac-ir{color:var(--c)}
+.mc-prox.sin .prac-txt b{color:var(--muted)}
+.mc-mas{border-top:0}
+.mc-mas .prac-fila:last-child{border-bottom:0}
+.mc-oro{--c:var(--c-ejer-d);--ci:var(--c-ejer);--ct:var(--c-ejer-t)}
+.mc-entrar{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;margin:14px 0 6px;border-radius:6px;
+  background:var(--primary);color:#fff;text-decoration:none;font-family:var(--font-head);font-weight:800;font-size:16px;transition:background .12s}
+.mc-entrar:hover,.mc-entrar:focus-visible{background:var(--primary-dark);color:#fff}
+.mc-entrar .ti{font-size:19px;margin:0}
+/* el día de la clase, dorado (como en la portada) */
+.mc-entrar.hoy{background:var(--gold);color:#232220}
+.mc-entrar.hoy:hover{background:#e39a12;color:#232220}
+[data-theme="dark"] .mc-entrar{background:#4b5894}
+[data-theme="dark"] .mc-entrar.hoy{background:var(--gold);color:#232220}
 @media(max-width:1099px){
-  /* sin sitio para dos columnas: una sola, con «cinco minutos» lo primero
-     y la próxima clase y los números al final */
-  .mc-grid{display:flex;flex-direction:column;gap:0}
-  .mc-izq,.mc-lado{display:contents}
-  .mc-lado .cl-hoy{order:-1;margin-bottom:18px}
-  .mc-lado .cl-prox{order:2;margin-top:22px;padding:0 0 12px}
-  .mc-lado h4{order:3}
-  .mc-lado .cl-nums{order:4;display:grid;grid-template-columns:1fr 1fr}
-  .mc-izq > *{order:1}
+  /* una sola columna: lo que viene, arriba; la lista, debajo */
+  .mc-grid{grid-template-columns:minmax(0,1fr)}
+  .mc-lado{order:-1;position:static}
 }
 @media(max-width:620px){
-  .cl-row{grid-template-columns:52px 1fr;padding:14px 4px;gap:2px 14px}
-  .cl-fecha{grid-row:1/3}
+  .mc-hoja{padding:16px 16px 10px}
+  .mc-mano{font-size:32px}
+  .mc-cab{flex-wrap:wrap;gap:12px}
+  .mc-bus{width:auto;flex:1 1 100%}
+  .cl-lista,.mc-lado .practica-lista{margin:0 -6px}
+  .cl-row{padding:12px 6px;gap:1px 14px}
   .cl-flecha{display:none}
-  .mc-barra{gap:10px}
-  .aula-boton{padding:11px 12px;font-size:14px}
+  .cl-row{grid-template-columns:44px minmax(0,1fr) auto}
 }
 
 /* El repaso y la lectura de una clase: botones a la derecha de su fila, en
    el dorado de los ejercicios. La fila entera lleva a la clase: el enlace es
    el título, estirado a toda la fila; los botones van por encima. */
 .cl-row{position:relative}
-.cl-con-hijas,.cl-suelta{grid-template-columns:64px 1fr auto auto}
+.cl-con-hijas,.cl-suelta{grid-template-columns:44px minmax(0,1fr) auto auto}
 .cl-con-hijas .cl-flecha,.cl-suelta .cl-flecha{grid-column:4}
 .cl-enlace{color:inherit;text-decoration:none}
 .cl-enlace::after{content:"";position:absolute;inset:0}
 .cl-enlace:focus-visible{outline:none}
 .cl-enlace:focus-visible::after{outline:2px solid var(--primary-light);outline-offset:-2px}
 .cl-hijas{grid-column:3;grid-row:1/3;position:relative;z-index:1;display:flex;gap:8px}
-.cl-hija{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:86px;padding:7px 10px;
-  border:1px solid var(--border);border-radius:6px;background:var(--card-bg);color:var(--text);
-  text-decoration:none;line-height:1.25;transition:border-color .12s,background .12s}
-.cl-hija:hover{border-color:var(--c-ejer);background:var(--c-ejer-t);color:var(--text)}
-.cl-hija .ti{font-size:19px;color:var(--c-ejer)}
-.cl-hija b{font-size:13.5px;font-weight:700}
-.cl-hija small{font-size:12px;font-weight:600;color:var(--muted)}
+.cl-hija{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:6px;
+  background:var(--c-ejer-t);color:#8a5b0a;text-decoration:none;font-size:13.5px;font-weight:700;white-space:nowrap;
+  transition:background .12s,color .12s}
+.cl-hija:hover,.cl-hija:focus-visible{background:var(--c-ejer);color:#fff}
+.cl-hija .ti{font-size:16px;color:inherit}
+.cl-hija b{font-weight:700}
+.cl-hija small{display:none}
+.cl-hija.pend{opacity:.6}
+[data-theme="dark"] .cl-hija{background:rgba(227,154,18,.16);color:#f2c46a}
+[data-theme="dark"] .cl-hija:hover{background:var(--c-ejer);color:#232220}
 /* un repaso o una lectura sin su clase en la lista: fila propia con etiqueta */
 .cl-tipo{grid-column:3;grid-row:1/3;display:flex;align-items:center;gap:8px;font-size:12.5px;
   font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .cl-tipo .ti{font-size:20px;color:var(--c-ejer)}
 @media(max-width:620px){
-  .cl-con-hijas{grid-template-columns:52px 1fr}
-  .cl-hijas{grid-column:2;grid-row:3;margin-top:10px}
-  .cl-con-hijas .cl-donde{grid-row:4}
-  .cl-suelta{grid-template-columns:52px 1fr auto}
+  .cl-con-hijas,.cl-suelta{grid-template-columns:44px minmax(0,1fr) auto}
+  .cl-hija{padding:0 9px}
+  .cl-hija b{display:none}
   .cl-tipo{grid-row:1;align-self:start;padding-top:3px}
   .cl-tipo > span{display:none}
 }

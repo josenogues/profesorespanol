@@ -78,7 +78,8 @@ with sync_playwright() as p:
     clase=pg2.locator('.cl-row', has_text='Il presente')
     ok(clase.count()==1, 'el repaso no sale como fila aparte de su clase')
     boton=clase.first.locator('.cl-hija')
-    ok(boton.count()==1 and 'Ripasso' in boton.inner_text() and '2 nov' in boton.inner_text(),
+    # la fecha ya no se ve en la pastilla (13 dic 2026), pero se lee en voz alta
+    ok(boton.count()==1 and 'Ripasso' in boton.inner_text() and '2 nov' in (boton.get_attribute('aria-label') or ''),
        'sale como botón dentro de su clase, en su idioma y con su fecha: ' + boton.inner_text().replace('\n',' '))
     ok(boton.get_attribute('href')=='ejercicios-it.html?repaso=presente',
        'el botón abre el repaso: '+str(boton.get_attribute('href')))
