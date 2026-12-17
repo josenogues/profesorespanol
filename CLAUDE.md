@@ -178,6 +178,12 @@ bueno; lo pequeño y claro, hacerlo.
   a cualquier dirección inventada y el botón de idioma saltaba a la portada en
   las clases de un solo idioma. Lleva a la portada; no quitarla.
 
+**Frases para traducir (17 dic 2026, José):** los ejercicios «Say it in Spanish / Dillo in
+spagnolo / Dilo en español» no marcan error: si lo escrito no coincide con ninguna forma de
+`data-answer`, sale «Una forma de decirlo: …» con dos formas para comparar (`script.js`,
+`esTraduccionLibre`; también con `data-libre`). `data-nota` en un ejercicio añade una aclaración
+al acertar (p. ej. «llovía / estaba lloviendo» en la 440). Aun así, poner variantes razonables.
+
 **Test de nivel (10 dic 2026, idea de José para la lista de espera de grupos)**
 - `test-nivel-XX.html` (abierta, en `abiertas.py`): 15 preguntas, 3 por nivel A1–C1
   (elegir, hueco, lectura, escucha), una por pantalla, sin corregir hasta el final y con

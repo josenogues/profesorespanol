@@ -350,6 +350,8 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
       ok: ['¡Muy bien!','¡Perfecto!','¡Excelente!','¡Así se hace!','¡Genial, sigue así!','¡Correcto!'],
       ko: ['Casi, prueba otra vez','No es eso, ¡tú puedes!','Sigue intentando','Revísalo con calma'],
       answer: 'respuesta',
+      libre: 'Una forma de decirlo: {r}. Si lo has dicho de otra manera, puede estar bien también: compáralo.',
+      libreO: 'o',
       racha0: 'Todavía no has hecho ningún ejercicio.',
       racha1: 'Llevas {n} ejercicio hecho.',
       rachaN: 'Llevas {n} ejercicios hechos.',
@@ -361,6 +363,8 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
       ok: ['Molto bene!','Perfetto!','Eccellente!','Così si fa!','Ottimo, continua così!','Corretto!'],
       ko: ['Ci sei quasi, riprova','Non è questo, ce la fai!','Continua a provare','Rileggilo con calma'],
       answer: 'risposta',
+      libre: 'Un modo di dirlo: {r}. Se l’hai detto in un altro modo, può andare bene lo stesso: confrontalo.',
+      libreO: 'o',
       racha0: 'Non hai ancora fatto nessun esercizio.',
       racha1: 'Sei a {n} esercizio fatto.',
       rachaN: 'Sei a {n} esercizi fatti.',
@@ -377,7 +381,9 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
       rachaPie: 'Do a few more and push the number up. Pick a topic or a level, or I’ll mix them for you.',
       rachaPie0: 'Start with a handful: the number goes up on its own with every one you get right.',
       rachaBtn: 'More exercises',
-      answer: 'answer'
+      answer: 'answer',
+      libre: 'One way to say it: {r}. If you put it another way, it may be right too: compare them.',
+      libreO: 'or'
     }
   };
   function msgs(){ return MSGS[window.jnIdioma()] || MSGS.es; }
@@ -428,12 +434,23 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
   // equivocarse una vez, leer la solución y pulsarla para dar el ejercicio
   // por bueno, así que se podía recorrer un curso entero sin saber nada.
   // Devuelve true si esta vez sí se ha revelado la respuesta.
+  // data-nota: una aclaración que sale debajo al acertar (o al ver la
+  // forma de decirlo), p. ej. por qué valen «llovía» y «estaba lloviendo»
+  function ponNota(block){
+    const fb = block.querySelector('.exercise-feedback');
+    if(!block.dataset.nota || !fb || block.querySelector('.exercise-nota')) return;
+    const p = document.createElement('p');
+    p.className = 'exercise-nota';
+    p.textContent = block.dataset.nota;
+    fb.after(p);
+  }
   function showFeedback(block, ok){
     const fb = block.querySelector('.exercise-feedback');
     if(!fb) return false;
     if(ok){
       fb.textContent = randomOf(msgs().ok);
       fb.className = 'exercise-feedback correct';
+      ponNota(block);
       block.classList.add('is-done');
       block.dataset.tries = '0';
       if(markDone(block.dataset.exid)) window.jnCountExercise();
@@ -517,7 +534,43 @@ document.addEventListener("jn-modo", e => marcaModo(e.detail));
     if(!input) return;
     const accepted = block.dataset.answer.split('|').map(s => normalizeAnswer(s));
     const val = normalizeAnswer(input.value);
+    if(!accepted.includes(val) && esTraduccionLibre(block)){
+      if(val) muestraUnaForma(block);
+      return;
+    }
     showFeedback(block, accepted.includes(val));
+  }
+
+  // Las frases para traducir («Say it in Spanish: …») se pueden decir de
+  // muchas maneras: si no coincide con ninguna de las guardadas, no se marca
+  // «error» (José, 17 dic 2026), se enseña una forma de decirlo para comparar.
+  const LIBRE_RE = /^\s*(say it in spanish|dillo in spagnolo|dilo en español)/i;
+  function esTraduccionLibre(block){
+    if(block.dataset.libre) return true;
+    const p = block.querySelector('.exercise-prompt');
+    return !!p && LIBRE_RE.test(p.textContent);
+  }
+  function muestraUnaForma(block){
+    const fb = block.querySelector('.exercise-feedback');
+    if(!fb) return;
+    const plano = t => normalizeAnswer(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[,;:]/g, '');
+    // la primera y, si hay, la otra que más se le aleje (no la misma sin coma)
+    const todas = block.dataset.answer.split('|').map(t => t.trim());
+    const formas = [todas[0]];
+    const pal = new Set(plano(todas[0]).split(/\s+/));
+    let otra = null, dif = 0;
+    todas.forEach(t => {
+      const d = plano(t).split(/\s+/).filter(w => !pal.has(w)).length;
+      if(d > dif){ dif = d; otra = t; }
+    });
+    if(otra) formas.push(otra);
+    const m = msgs();
+    fb.textContent = m.libre.replace('{r}', formas.map(f => '«' + f + '»').join(' ' + m.libreO + ' '));
+    fb.className = 'exercise-feedback libre';
+    ponNota(block);
+    block.classList.add('is-done');
+    block.dataset.tries = '0';
+    if(markDone(block.dataset.exid)) window.jnCountExercise();
   }
 
   function orderAnswerText(block){

@@ -289,6 +289,8 @@ body:has(.apu-boton) footer,body:has(.cita-boton) footer{padding-bottom:96px}
 .exercise-theory-link i{font-size:13px}
 .exercise-feedback.correct{color:#1c6b32}
 .exercise-feedback.incorrect{color:#a3302d}
+.exercise-feedback.libre{color:inherit;font-weight:600}
+.exercise-nota{margin:6px 0 0;font-size:14.5px;line-height:1.45;opacity:.85}
 [data-theme="dark"] .exercise-feedback.correct,[data-theme="dark"] .exercise-done-badge{color:#7be39a}
 [data-theme="dark"] .exercise-feedback.incorrect{color:#f2a09d}
 
