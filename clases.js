@@ -567,13 +567,13 @@ window.JN_CLASES = [
     nivel: 'A2–B1',
     perfil: 'cualquiera',
     titulo: {
-      es: 'Las formas del pasado',
-      it: 'Le forme del passato',
-      en: 'The forms of the past'
+      es: 'Los verbos irregulares en pasado',
+      it: 'I verbi irregolari al passato',
+      en: 'Irregular verbs in the past'
     },
-    etiquetas: ['conjugación del pasado', 'participios irregulares',
-                'verbos irregulares', 'fui', 'hice', 'dije',
-                'busqué', 'leyó', 'durmió']
+    etiquetas: ['verbos irregulares', 'indefinido irregular', 'pasados fuertes',
+                'participios irregulares', 'fui', 'estuve', 'tuve', 'hice', 'dije',
+                'pidió', 'durmió', 'leyó', 'era, iba, veía']
   },
   {
     num: 435,

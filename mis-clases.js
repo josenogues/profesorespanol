@@ -522,9 +522,9 @@
   // alumno toca el buscador, y cuando llega se vuelve a buscar. Si lo que
   // busca solo está dentro, debajo del título sale el trozo donde aparece.
   const TEXTOS = {
-    es: 'clases-texto-es.js?v=3ec066e680',
-    it: 'clases-texto-it.js?v=a6c1c80893',
-    en: 'clases-texto-en.js?v=9375957101'
+    es: 'clases-texto-es.js?v=0a3bcf862c',
+    it: 'clases-texto-it.js?v=5508979133',
+    en: 'clases-texto-en.js?v=2305370507'
   };
   const LECTURAS = 'lecturas.js?v=2f4ee272c3';
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
